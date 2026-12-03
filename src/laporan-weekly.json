@@ -1,0 +1,202 @@
+{
+  "faisal": {
+    "ringkasan": "Head PMO - Jira 2026-12-03: 96 issue, 59 Done (61.5%). Data Jira real dari 5174.",
+    "menunggu": [
+      "Status: working - update 2026-12-03"
+    ],
+    "angka": [
+      {
+        "label": "Total issue",
+        "nilai": "96 issue"
+      },
+      {
+        "label": "Done",
+        "nilai": "59 issue (61.5%)"
+      },
+      {
+        "label": "To Do",
+        "nilai": "21 issue"
+      },
+      {
+        "label": "In Progress",
+        "nilai": "16 issue"
+      },
+      {
+        "label": "Faisal Done",
+        "nilai": "59 tugas"
+      },
+      {
+        "label": "Faisal Total",
+        "nilai": "96 tugas"
+      },
+      {
+        "label": "Periode",
+        "nilai": "WEEKLY - 7 HARI TERAKHIR"
+      },
+      {
+        "label": "Data Jira",
+        "nilai": "Live dari 5174"
+      }
+    ]
+  },
+  "ina": {
+    "ringkasan": "PM - Jira 2026-12-03: 96 issue SCRUM, 59 Done, 21 To Do, 16 In Progress.",
+    "menunggu": [
+      "Review 96 issue SCRUM - WEEKLY - 7 HARI TERAKHIR"
+    ],
+    "angka": [
+      {
+        "label": "Total issue",
+        "nilai": "96 issue"
+      },
+      {
+        "label": "Done",
+        "nilai": "59 issue"
+      },
+      {
+        "label": "To Do",
+        "nilai": "21 issue"
+      },
+      {
+        "label": "In Progress",
+        "nilai": "16 issue"
+      },
+      {
+        "label": "Ina Done",
+        "nilai": "0 tugas"
+      },
+      {
+        "label": "Ina Total",
+        "nilai": "0 tugas"
+      },
+      {
+        "label": "Periode",
+        "nilai": "WEEKLY - 7 HARI TERAKHIR"
+      },
+      {
+        "label": "Data Jira",
+        "nilai": "Live dari 5174"
+      }
+    ]
+  },
+  "jojo": {
+    "ringkasan": "PM - Jira 2026-12-03: 96 issue SCRUM, 59 Done, 21 To Do, 16 In Progress.",
+    "menunggu": [
+      "Review 96 issue SCRUM - WEEKLY - 7 HARI TERAKHIR"
+    ],
+    "angka": [
+      {
+        "label": "Total issue",
+        "nilai": "96 issue"
+      },
+      {
+        "label": "Done",
+        "nilai": "59 issue"
+      },
+      {
+        "label": "To Do",
+        "nilai": "21 issue"
+      },
+      {
+        "label": "In Progress",
+        "nilai": "16 issue"
+      },
+      {
+        "label": "Jojo Done",
+        "nilai": "0 tugas"
+      },
+      {
+        "label": "Jojo Total",
+        "nilai": "0 tugas"
+      },
+      {
+        "label": "Periode",
+        "nilai": "WEEKLY - 7 HARI TERAKHIR"
+      },
+      {
+        "label": "Data Jira",
+        "nilai": "Live dari 5174"
+      }
+    ]
+  },
+  "ian": {
+    "ringkasan": "PM - Jira 2026-12-03: 96 issue SCRUM, 59 Done, 21 To Do, 16 In Progress.",
+    "menunggu": [
+      "Review 96 issue SCRUM - WEEKLY - 7 HARI TERAKHIR"
+    ],
+    "angka": [
+      {
+        "label": "Total issue",
+        "nilai": "96 issue"
+      },
+      {
+        "label": "Done",
+        "nilai": "59 issue"
+      },
+      {
+        "label": "To Do",
+        "nilai": "21 issue"
+      },
+      {
+        "label": "In Progress",
+        "nilai": "16 issue"
+      },
+      {
+        "label": "Ian Done",
+        "nilai": "0 tugas"
+      },
+      {
+        "label": "Ian Total",
+        "nilai": "0 tugas"
+      },
+      {
+        "label": "Periode",
+        "nilai": "WEEKLY - 7 HARI TERAKHIR"
+      },
+      {
+        "label": "Data Jira",
+        "nilai": "Live dari 5174"
+      }
+    ]
+  },
+  "budi": {
+    "ringkasan": "PM - Jira 2026-12-03: 96 issue SCRUM, 59 Done, 21 To Do, 16 In Progress.",
+    "menunggu": [
+      "Review 96 issue SCRUM - WEEKLY - 7 HARI TERAKHIR"
+    ],
+    "angka": [
+      {
+        "label": "Total issue",
+        "nilai": "96 issue"
+      },
+      {
+        "label": "Done",
+        "nilai": "59 issue"
+      },
+      {
+        "label": "To Do",
+        "nilai": "21 issue"
+      },
+      {
+        "label": "In Progress",
+        "nilai": "16 issue"
+      },
+      {
+        "label": "Budi Done",
+        "nilai": "0 tugas"
+      },
+      {
+        "label": "Budi Total",
+        "nilai": "0 tugas"
+      },
+      {
+        "label": "Periode",
+        "nilai": "WEEKLY - 7 HARI TERAKHIR"
+      },
+      {
+        "label": "Data Jira",
+        "nilai": "Live dari 5174"
+      }
+    ]
+  }
+}
