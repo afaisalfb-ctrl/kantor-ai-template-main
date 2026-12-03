@@ -1,33 +1,213 @@
 {
+  "ina": {
+    "ringkasan": "PM - Ambil data dari Jira - Jira 2026-12-03: 12 issue, 11 Done (91.7%). Data Jira real dari 9130.",
+    "menunggu": [
+      "Verifikasi identitas, kewenangan, dan bukti sebelum mencatat persetujuan tugas"
+    ],
+    "angka": [
+      {
+        "label": "Total issue",
+        "nilai": "12 issue"
+      },
+      {
+        "label": "Done",
+        "nilai": "11 issue (91.7%)"
+      },
+      {
+        "label": "To Do",
+        "nilai": "0 issue"
+      },
+      {
+        "label": "In Progress",
+        "nilai": "0 issue"
+      },
+      {
+        "label": "Blocked",
+        "nilai": "1 issue"
+      },
+      {
+        "label": "Ina Done",
+        "nilai": "11 tugas"
+      },
+      {
+        "label": "Ina Total",
+        "nilai": "12 tugas"
+      },
+      {
+        "label": "Periode",
+        "nilai": "Harian"
+      },
+      {
+        "label": "Data Jira",
+        "nilai": "Live dari 9130"
+      }
+    ]
+  },
+  "jojo": {
+    "ringkasan": "PM - Jira 2026-12-03: 8 issue, 7 Done (87.5%). Data Jira real dari 9130.",
+    "menunggu": [
+      "Tinjau dan setujui hasil analisis kebutuhan"
+    ],
+    "angka": [
+      {
+        "label": "Total issue",
+        "nilai": "8 issue"
+      },
+      {
+        "label": "Done",
+        "nilai": "7 issue (87.5%)"
+      },
+      {
+        "label": "To Do",
+        "nilai": "1 issue"
+      },
+      {
+        "label": "In Progress",
+        "nilai": "0 issue"
+      },
+      {
+        "label": "Blocked",
+        "nilai": "0 issue"
+      },
+      {
+        "label": "Jojo Done",
+        "nilai": "7 tugas"
+      },
+      {
+        "label": "Jojo Total",
+        "nilai": "8 tugas"
+      },
+      {
+        "label": "Periode",
+        "nilai": "Harian"
+      },
+      {
+        "label": "Data Jira",
+        "nilai": "Live dari 9130"
+      }
+    ]
+  },
+  "ian": {
+    "ringkasan": "PM - Jira 2026-12-03: 4 issue, 4 Done (100.0%). Data Jira real dari 9130.",
+    "menunggu": [
+      "Status: idle - update 2026-12-03"
+    ],
+    "angka": [
+      {
+        "label": "Total issue",
+        "nilai": "4 issue"
+      },
+      {
+        "label": "Done",
+        "nilai": "4 issue (100.0%)"
+      },
+      {
+        "label": "To Do",
+        "nilai": "0 issue"
+      },
+      {
+        "label": "In Progress",
+        "nilai": "0 issue"
+      },
+      {
+        "label": "Blocked",
+        "nilai": "0 issue"
+      },
+      {
+        "label": "Ian Done",
+        "nilai": "4 tugas"
+      },
+      {
+        "label": "Ian Total",
+        "nilai": "4 tugas"
+      },
+      {
+        "label": "Periode",
+        "nilai": "Harian"
+      },
+      {
+        "label": "Data Jira",
+        "nilai": "Live dari 9130"
+      }
+    ]
+  },
+  "budi": {
+    "ringkasan": "PM - Jira 2026-12-03: 5 issue, 4 Done (80.0%). Data Jira real dari 9130.",
+    "menunggu": [
+      "JUDUL BENERAN LO DI SINI"
+    ],
+    "angka": [
+      {
+        "label": "Total issue",
+        "nilai": "5 issue"
+      },
+      {
+        "label": "Done",
+        "nilai": "4 issue (80.0%)"
+      },
+      {
+        "label": "To Do",
+        "nilai": "0 issue"
+      },
+      {
+        "label": "In Progress",
+        "nilai": "0 issue"
+      },
+      {
+        "label": "Blocked",
+        "nilai": "1 issue"
+      },
+      {
+        "label": "Budi Done",
+        "nilai": "4 tugas"
+      },
+      {
+        "label": "Budi Total",
+        "nilai": "5 tugas"
+      },
+      {
+        "label": "Periode",
+        "nilai": "Harian"
+      },
+      {
+        "label": "Data Jira",
+        "nilai": "Live dari 9130"
+      }
+    ]
+  },
   "faisal": {
-    "ringkasan": "Head PMO - Jira 2026-12-03: 100 issue, 61 Done (61.0%). Data Jira real dari 5174.",
+    "ringkasan": "Head PMO - Jira 2026-12-03: 4 issue, 4 Done (100.0%). Data Jira real dari 9130.",
     "menunggu": [
       "Status: working - update 2026-12-03"
     ],
     "angka": [
       {
         "label": "Total issue",
-        "nilai": "100 issue"
+        "nilai": "4 issue"
       },
       {
         "label": "Done",
-        "nilai": "61 issue (61.0%)"
+        "nilai": "4 issue (100.0%)"
       },
       {
         "label": "To Do",
-        "nilai": "23 issue"
+        "nilai": "0 issue"
       },
       {
         "label": "In Progress",
-        "nilai": "16 issue"
+        "nilai": "0 issue"
+      },
+      {
+        "label": "Blocked",
+        "nilai": "0 issue"
       },
       {
         "label": "Faisal Done",
-        "nilai": "61 tugas"
+        "nilai": "4 tugas"
       },
       {
         "label": "Faisal Total",
-        "nilai": "100 tugas"
+        "nilai": "4 tugas"
       },
       {
         "label": "Periode",
@@ -35,167 +215,7 @@
       },
       {
         "label": "Data Jira",
-        "nilai": "Live dari 5174"
-      }
-    ]
-  },
-  "ina": {
-    "ringkasan": "PM - Jira 2026-12-03: 100 issue SCRUM, 61 Done, 23 To Do, 16 In Progress.",
-    "menunggu": [
-      "Review 100 issue SCRUM - Harian"
-    ],
-    "angka": [
-      {
-        "label": "Total issue",
-        "nilai": "100 issue"
-      },
-      {
-        "label": "Done",
-        "nilai": "61 issue"
-      },
-      {
-        "label": "To Do",
-        "nilai": "23 issue"
-      },
-      {
-        "label": "In Progress",
-        "nilai": "16 issue"
-      },
-      {
-        "label": "Ina Done",
-        "nilai": "0 tugas"
-      },
-      {
-        "label": "Ina Total",
-        "nilai": "0 tugas"
-      },
-      {
-        "label": "Periode",
-        "nilai": "Harian"
-      },
-      {
-        "label": "Data Jira",
-        "nilai": "Live dari 5174"
-      }
-    ]
-  },
-  "jojo": {
-    "ringkasan": "PM - Jira 2026-12-03: 100 issue SCRUM, 61 Done, 23 To Do, 16 In Progress.",
-    "menunggu": [
-      "Review 100 issue SCRUM - Harian"
-    ],
-    "angka": [
-      {
-        "label": "Total issue",
-        "nilai": "100 issue"
-      },
-      {
-        "label": "Done",
-        "nilai": "61 issue"
-      },
-      {
-        "label": "To Do",
-        "nilai": "23 issue"
-      },
-      {
-        "label": "In Progress",
-        "nilai": "16 issue"
-      },
-      {
-        "label": "Jojo Done",
-        "nilai": "0 tugas"
-      },
-      {
-        "label": "Jojo Total",
-        "nilai": "0 tugas"
-      },
-      {
-        "label": "Periode",
-        "nilai": "Harian"
-      },
-      {
-        "label": "Data Jira",
-        "nilai": "Live dari 5174"
-      }
-    ]
-  },
-  "ian": {
-    "ringkasan": "PM - Jira 2026-12-03: 100 issue SCRUM, 61 Done, 23 To Do, 16 In Progress.",
-    "menunggu": [
-      "Review 100 issue SCRUM - Harian"
-    ],
-    "angka": [
-      {
-        "label": "Total issue",
-        "nilai": "100 issue"
-      },
-      {
-        "label": "Done",
-        "nilai": "61 issue"
-      },
-      {
-        "label": "To Do",
-        "nilai": "23 issue"
-      },
-      {
-        "label": "In Progress",
-        "nilai": "16 issue"
-      },
-      {
-        "label": "Ian Done",
-        "nilai": "0 tugas"
-      },
-      {
-        "label": "Ian Total",
-        "nilai": "0 tugas"
-      },
-      {
-        "label": "Periode",
-        "nilai": "Harian"
-      },
-      {
-        "label": "Data Jira",
-        "nilai": "Live dari 5174"
-      }
-    ]
-  },
-  "budi": {
-    "ringkasan": "PM - Jira 2026-12-03: 100 issue SCRUM, 61 Done, 23 To Do, 16 In Progress.",
-    "menunggu": [
-      "Review 100 issue SCRUM - Harian"
-    ],
-    "angka": [
-      {
-        "label": "Total issue",
-        "nilai": "100 issue"
-      },
-      {
-        "label": "Done",
-        "nilai": "61 issue"
-      },
-      {
-        "label": "To Do",
-        "nilai": "23 issue"
-      },
-      {
-        "label": "In Progress",
-        "nilai": "16 issue"
-      },
-      {
-        "label": "Budi Done",
-        "nilai": "0 tugas"
-      },
-      {
-        "label": "Budi Total",
-        "nilai": "0 tugas"
-      },
-      {
-        "label": "Periode",
-        "nilai": "Harian"
-      },
-      {
-        "label": "Data Jira",
-        "nilai": "Live dari 5174"
+        "nilai": "Live dari 9130"
       }
     ]
   }
