@@ -65,11 +65,18 @@ export default function App() {
     return () => window.clearInterval(id);
   }, [p.rec]);
 
-  // SYNC: ambil status tim live dari 9130 (sumber yang sama dengan 8000/it.html), polling 10 detik. Gagal = fallback ke jadwal statis.
+  // SYNC: Jira real langsung dari 5174 (/laporan.json), tanpa 9130. Polling 10 detik.
   useEffect(() => {
     let stop = false;
     const ambil = async () => {
       try {
+        try {
+          const r = await fetch('/api/jira-live', { cache: 'no-store' });
+          if (!r.ok) throw new Error('5174 off');
+          const j = await r.json();
+          if (typeof j?.dashboard?.total !== 'number') throw new Error('format 5174 beda');
+          if (!stop) { setLiveOk(true); return; }
+        } catch {}
         const data = await liveList<Team>('/api/team-status', 'teams', ['profile', 'status']);
         if (!stop) { setTeams(data); setLiveOk(true); }
       } catch { if (!stop) setLiveOk(false); }
