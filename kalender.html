@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Kalender - Dec 2026 | Jira</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#fff;color:#172b4d;display:flex}
+.side{width:260px;border-right:1px solid #eef0f5;min-height:100vh;padding:14px;position:fixed;background:#fff}
+.logo{font-weight:800;font-size:20px;color:#0052cc}.logo span{font-size:11px;background:#eef2ff;padding:4px 8px;border-radius:20px}
+.side a{display:flex;gap:10px;padding:9px 10px;border-radius:8px;color:#42526e;text-decoration:none;font-size:14px}
+.side a.active{background:#eaf0ff;color:#0052cc;font-weight:600}
+.main{margin-left:260px;flex:1;padding:14px 16px}
+.top{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.top input{padding:8px 12px;border:1px solid #dfe1e6;border-radius:8px;width:220px}
+.pill{font-size:13px;padding:7px 12px;border-radius:8px;background:#fff;border:1px solid #dfe1e6;cursor:pointer}
+.ava{width:28px;height:28px;border-radius:50%;display:inline-grid;place-items:center;color:#fff;font-size:11px;font-weight:700;margin-left:-6px;border:2px solid #fff}
+.cal{display:grid;grid-template-columns:repeat(5,1fr);border:1px solid #dfe1e6;border-radius:12px;overflow:hidden;margin-top:14px}
+.h{font-weight:700;text-align:center;padding:10px;background:#f8fafc;border-bottom:1px solid #dfe1e6;border-right:1px solid #eef0f5}
+.day{min-height:110px;padding:8px;border-right:1px solid #eef0f5;border-bottom:1px solid #eef0f5;position:relative;cursor:pointer}.day:hover{background:#f8fafc}.day.today{background:#f0f7ff}.num{font-size:13px;color:#42526e}.today-num{background:#dbeafe;color:#0052cc;padding:2px 6px;border-radius:4px;font-weight:700}
+.ev{font-size:12px;padding:5px 6px;border-radius:6px;margin:4px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;gap:6px;align-items:center}.ev.s6{background:#d1fae5}.ev.s7{background:#dbeafe}.ev.issue{background:#eef2ff}
+.more{font-size:12px;color:#42526e;margin-top:4px}.plus{position:absolute;top:6px;right:6px;display:none;background:#fff;border:1px solid #dfe1e6;border-radius:50%;width:22px;height:22px}.day:hover .plus{display:block}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.4);display:none;place-items:center;z-index:99}.modal.open{display:grid}.box{background:#fff;border-radius:14px;padding:18px;width:400px}.box input,.box select{width:100%;padding:9px;border:1px solid #dfe1e6;border-radius:8px;margin:6px 0}.btn{background:#0052cc;color:#fff;border:0;padding:9px 14px;border-radius:8px;font-weight:700}
+</style>
+</head>
+<body>
+<div class="side">
+<div class="logo">◆ Jira <span>5173</span></div>
+<div style="margin:12px 0;background:#f4f5f7;padding:9px;border-radius:8px;font-size:13px;color:#8993a4">🔍 Search</div>
+<a href="dashboard-jira-baru.html">🏠 Beranda</a>
+<a href="board.html">📋 Board Saya</a>
+<a href="proyek.html">📁 Proyek</a>
+<a href="scrum.html">📊 SCRUM</a>
+<a href="laporan.html">📄 Laporan</a>
+<a href="analitik.html">📈 Analitik</a>
+<a class="active" href="kalender.html">📅 Kalender</a>
+<a href="tim.html">👥 Tim</a>
+</div>
+<div class="main">
+<div class="top"><input id="q" placeholder="🔍 Search" oninput="doSearch()"><span style="display:flex"><span class="ava" style="background:#f97316">A</span><span class="ava" style="background:#16a34a">J</span><span class="ava" style="background:#a855f7">M</span></span><button class="pill" onclick="alert('Filter: Semua / Sprint / Issue / Done')">Filter ▾</button><button class="pill" onclick="goToday()">Today</button><button class="pill" onclick="chgMonth(-1)">‹</button><button class="pill" onclick="chgMonth(1)">›</button><b id="mtitle">Dec 2026</b><button class="pill" onclick="alert('View: Month / Week / Day')">Month ▾</button><span style="margin-left:auto"><span class="ava" style="background:#2563eb">A</span> <b>SCRUM-843</b> • <b>8 items</b></span></div>
+<div class="cal" id="cal">
+<div class="h">Monday</div><div class="h">Tuesday</div><div class="h">Wednesday</div><div class="h">Thursday</div><div class="h">Friday</div>
+<div class="day" data-d="30"><span class="num">30</span><button class="plus" onclick="addEv(30)">+</button><div class="ev s6" onclick="openEv(this)">SCRUM Sprint 6</div><div class="ev issue"><input type="checkbox"> SCRUM-843 <span class="ava" style="width:18px;height:18px;font-size:9px;background:#f97316">A</span></div><div class="ev issue"><input type="checkbox" checked> SCRUM-859</div><div class="more">13 more</div></div>
+<div class="day" data-d="1"><span class="num">1</span><button class="plus" onclick="addEv(1)">+</button><div class="ev s6">SCRUM Sprint 6</div><div class="ev issue"><input type="checkbox"> SCRUM-844</div><div class="more">14 more</div></div>
+<div class="day" data-d="2"><span class="num">2</span><button class="plus" onclick="addEv(2)">+</button><div class="ev s6">SCRUM Sprint 6</div><div class="ev issue"><input type="checkbox"> SCRUM-845</div></div>
+<div class="day" data-d="3"><span class="num">3</span><button class="plus" onclick="addEv(3)">+</button><div class="ev s6">SCRUM Sprint 6</div></div>
+<div class="day" data-d="4"><span class="num">4</span><button class="plus" onclick="addEv(4)">+</button><div class="ev s6">SCRUM Sprint 6</div></div>
+<div class="day" data-d="7"><span class="num">7</span><button class="plus" onclick="addEv(7)">+</button><div class="ev s7">SCRUM Sprint 7</div><div class="ev issue"><input type="checkbox"> SCRUM-846</div></div>
+<div class="day" data-d="8"><span class="num">8</span><button class="plus" onclick="addEv(8)">+</button><div class="ev s7">SCRUM Sprint 7</div></div>
+<div class="day" data-d="9"><span class="num">9</span><button class="plus" onclick="addEv(9)">+</button><div class="ev s7">SCRUM Sprint 7</div><div class="ev issue"><input type="checkbox"> SCRUM-847</div><div class="more">9 more</div></div>
+<div class="day" data-d="10"><span class="num">10</span><button class="plus" onclick="addEv(10)">+</button><div class="ev s7">SCRUM Sprint 7</div></div>
+<div class="day today" data-d="11"><span class="num today-num">11</span><button class="plus" onclick="addEv(11)">+</button><div class="ev s7">SCRUM Sprint 7</div><div class="ev issue"><input type="checkbox"> SCRUM-848 • Review</div><div class="more">5 more</div></div>
+<div class="day" data-d="14"><span class="num">14</span><button class="plus" onclick="addEv(14)">+</button><div class="ev s7">SCRUM Sprint 7</div></div>
+<div class="day" data-d="15"><span class="num">15</span><button class="plus" onclick="addEv(15)">+</button><div class="ev s7">SCRUM Sprint 7</div></div>
+<div class="day" data-d="16"><span class="num">16</span><button class="plus" onclick="addEv(16)">+</button><div class="ev s7">SCRUM Sprint 7</div></div>
+<div class="day" data-d="17"><span class="num">17</span><button class="plus" onclick="addEv(17)">+</button><div class="ev s7">SCRUM Sprint 7</div></div>
+<div class="day" data-d="18"><span class="num">18</span><button class="plus" onclick="addEv(18)">+</button><div class="ev s7">SCRUM Sprint 7</div></div>
+<div class="day" data-d="21"><span class="num">21</span><button class="plus" onclick="addEv(21)">+</button></div>
+<div class="day" data-d="22"><span class="num">22</span><button class="plus" onclick="addEv(22)">+</button></div>
+<div class="day" data-d="23"><span class="num">23</span><button class="plus" onclick="addEv(23)">+</button></div>
+<div class="day" data-d="24"><span class="num">24</span><button class="plus" onclick="addEv(24)">+</button></div>
+<div class="day" data-d="25"><span class="num">25</span><button class="plus" onclick="addEv(25)">+</button></div>
+</div>
+</div>
+<div class="modal" id="modal"><div class="box"><h3 id="mTitle">Tambah Event</h3><input id="mInput" placeholder="Nama event / SCRUM-xxx..."><select id="mType"><option value="issue">Issue (ungu)</option><option value="s6">Sprint 6 (hijau)</option><option value="s7">Sprint 7 (biru)</option></select><div style="display:flex;gap:8px;margin-top:10px"><button class="btn" onclick="saveEv()">Simpan</button><button class="pill" onclick="closeModal()">Tutup</button></div></div></div>
+<script>
+let curDay=11,months=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],mi=11,yi=2026;
+function addEv(d){curDay=d;document.getElementById('mTitle').textContent='Tambah Event - '+d+' Dec 2026';document.getElementById('mInput').value='';document.getElementById('modal').classList.add('open')}
+function closeModal(){document.getElementById('modal').classList.remove('open')}
+function saveEv(){const t=document.getElementById('mInput').value||'Event baru';const ty=document.getElementById('mType').value;const day=document.querySelector('.day[data-d="'+curDay+'"]');const e=document.createElement('div');e.className='ev '+ty;e.innerHTML='<input type="checkbox"> '+t;day.appendChild(e);closeModal()}
+function openEv(el){alert(el.textContent.trim()+'\nKlik checkbox di issue untuk tandai selesai.')}
+function doSearch(){const q=document.getElementById('q').value.toLowerCase();document.querySelectorAll('.ev').forEach(e=>{e.style.display=e.textContent.toLowerCase().includes(q)?'flex':'none'})}
+function goToday(){document.querySelectorAll('.day').forEach(d=>d.classList.remove('today'));document.querySelector('.day[data-d="11"]').classList.add('today');document.querySelector('.day[data-d="11"]').scrollIntoView({behavior:'smooth',block:'center'});alert('Hari ini: Jumat, 11 Dec 2026')}
+function chgMonth(n){mi+=n;if(mi<0){mi=11;yi--}if(mi>11){mi=0;yi++}document.getElementById('mtitle').textContent=months[mi]+' '+yi}
+</script>
+</body>
+</html>

@@ -1,0 +1,152 @@
+{
+  "faisal": {
+    "ringkasan": "Proyek SCRUM WEEKLY - 7 HARI TERAKHIR: 59 issue dari Jira 2026-12-01 - Done 56/59 (94.9%). History tersedia 7 hari, bukan 7 hari penuh.",
+    "menunggu": [
+      "Review 59 issue SCRUM - WEEKLY - 7 HARI TERAKHIR"
+    ],
+    "angka": [
+      {
+        "label": "Total issue",
+        "nilai": "59 issue"
+      },
+      {
+        "label": "Done",
+        "nilai": "56 issue"
+      },
+      {
+        "label": "To Do",
+        "nilai": "1 issue"
+      },
+      {
+        "label": "In Progress",
+        "nilai": "2 issue"
+      },
+      {
+        "label": "Data Jira",
+        "nilai": "7 file harian"
+      },
+      {
+        "label": "Periode",
+        "nilai": "7 hari"
+      }
+    ]
+  },
+  "ina": {
+    "ringkasan": "PM - Jira 2026-12-01: 59 issue SCRUM, 56 Done, 1 To Do, 2 In Progress.",
+    "menunggu": [
+      "Cek data Jira hari ini"
+    ],
+    "angka": [
+      {
+        "label": "Data Jira",
+        "nilai": "2026-12-01"
+      }
+    ]
+  },
+  "budi": {
+    "ringkasan": "IT Dev - 2 In Progress, 1 To Do, 56 Done dari Jira.",
+    "menunggu": [
+      "Review hasil development hari ini"
+    ],
+    "angka": [
+      {
+        "label": "Task dev",
+        "nilai": "59 task"
+      }
+    ]
+  },
+  "ian": {
+    "ringkasan": "Design - Belum ada issue Design di Jira SCRUM latest Unassigned.",
+    "menunggu": [
+      "Mapping assignee Jira ke agen Design"
+    ],
+    "angka": [
+      {
+        "label": "Desain selesai",
+        "nilai": "0 - belum ter-mapping"
+      }
+    ]
+  },
+  "jojo": {
+    "ringkasan": "Analys - 7 file harian Jira tersedia: 2026-11-27, 2026-11-30, 2026-12-01",
+    "menunggu": [
+      "Setujui hasil analisa kebutuhan"
+    ],
+    "angka": [
+      {
+        "label": "File harian",
+        "nilai": "7 file"
+      }
+    ]
+  },
+  "_periode": "WEEKLY - 7 HARI TERAKHIR",
+  "_generated": "2026-12-01T15:19:10.650266",
+  "_source": "2026-12-01-full.json 2026-12-01 + 7 file daily-jira",
+  "_jira_issues": [
+    "SCRUM-138",
+    "SCRUM-548",
+    "SCRUM-714",
+    "SCRUM-733",
+    "SCRUM-741",
+    "SCRUM-742",
+    "SCRUM-743",
+    "SCRUM-744",
+    "SCRUM-745",
+    "SCRUM-746",
+    "SCRUM-748",
+    "SCRUM-755",
+    "SCRUM-756",
+    "SCRUM-759",
+    "SCRUM-761",
+    "SCRUM-762",
+    "SCRUM-763",
+    "SCRUM-764",
+    "SCRUM-765",
+    "SCRUM-767",
+    "SCRUM-768",
+    "SCRUM-782",
+    "SCRUM-785",
+    "SCRUM-786",
+    "SCRUM-787",
+    "SCRUM-788",
+    "SCRUM-789",
+    "SCRUM-790",
+    "SCRUM-794",
+    "SCRUM-795",
+    "SCRUM-796",
+    "SCRUM-797",
+    "SCRUM-798",
+    "SCRUM-799",
+    "SCRUM-800",
+    "SCRUM-803",
+    "SCRUM-804",
+    "SCRUM-805",
+    "SCRUM-806",
+    "SCRUM-807",
+    "SCRUM-808",
+    "SCRUM-816",
+    "SCRUM-817",
+    "SCRUM-818",
+    "SCRUM-819",
+    "SCRUM-820",
+    "SCRUM-821",
+    "SCRUM-822",
+    "SCRUM-823",
+    "SCRUM-824",
+    "SCRUM-825",
+    "SCRUM-826",
+    "SCRUM-827",
+    "SCRUM-828",
+    "SCRUM-829",
+    "SCRUM-830",
+    "SCRUM-831",
+    "SCRUM-832",
+    "SCRUM-833"
+  ],
+  "_counts": {
+    "total": 59,
+    "done": 56,
+    "todo": 1,
+    "inprog": 2
+  }
+}

@@ -157,5 +157,9 @@ export const ROBLOX_COLORS: Record<string, { shirt: string; pants: string; hair:
   budi: { shirt: '#0984e3', pants: '#2d3436', hair: '#2d1a0e', skin: '#e8b88a' },
   ian: { shirt: '#00b894', pants: '#2d3436', hair: '#4a2c14', skin: '#fcd7b0' },
   jojo: { shirt: '#6c5ce7', pants: '#2d3436', hair: '#0a0a0a', skin: '#c98a5a' },
+  alya: { shirt: '#ef4444', pants: '#2d3436', hair: '#1a0f0a', skin: '#ffd9b3' },
+  sarah: { shirt: '#16a34a', pants: '#2d3436', hair: '#2d1a0e', skin: '#fcd7b0' },
+  raka: { shirt: '#2563eb', pants: '#0f172a', hair: '#0a0a0a', skin: '#e8b88a' },
+  dimas: { shirt: '#8b5cf6', pants: '#334155', hair: '#0a0a0a', skin: '#c98a5a' },
   default: { shirt: '#f97316', pants: '#334155', hair: '#78350f', skin: '#fcd7b0' },
 };

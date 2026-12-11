@@ -1,0 +1,20 @@
+import json, datetime
+# BACA DAILY - TIDAK DIUBAH
+with open("src/laporan.json") as f:
+    daily = json.load(f)
+
+# WEEKLY = copy daily + label periode
+weekly = dict(daily)
+weekly["_periode"] = "WEEKLY - 7 HARI TERAKHIR"
+weekly["_generated"] = datetime.datetime.now().isoformat()
+with open("src/laporan-weekly.json","w") as f:
+    json.dump(weekly, f, indent=2, ensure_ascii=False)
+
+# MONTHLY = copy daily + label periode
+monthly = dict(daily)
+monthly["_periode"] = "MONTHLY - 30 HARI TERAKHIR"
+monthly["_generated"] = datetime.datetime.now().isoformat()
+with open("src/laporan-monthly.json","w") as f:
+    json.dump(monthly, f, indent=2, ensure_ascii=False)
+
+print("✅ weekly + monthly ter-generate dari laporan.json (daily aman)")

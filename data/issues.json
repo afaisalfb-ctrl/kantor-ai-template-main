@@ -1,0 +1,7 @@
+{
+  "sprint": "Sprint 24",
+  "issues": [
+    {"key":"SCRUM-843","title":"Redesign dashboard","status":"To Do"},
+    {"key":"SCRUM-844","title":"Fix login bug","status":"In Progress"}
+  ]
+}

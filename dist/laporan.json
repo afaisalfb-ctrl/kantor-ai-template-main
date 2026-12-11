@@ -1,0 +1,1494 @@
+{
+  "updated_at": "2026-12-11T15:00:24.645706",
+  "source": "5174 / run_daily.sh",
+  "active_tasks": [
+    {
+      "id": "SCRUM-548",
+      "title": "Integrasi",
+      "status": "In Progress",
+      "assignee": "Samsud Dhuha",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-714",
+      "title": "UAT",
+      "status": "To Do",
+      "assignee": "Samsud Dhuha",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-733",
+      "title": "SIT",
+      "status": "Done",
+      "assignee": "rafif.taqiuddin",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-756",
+      "title": "Integrasi Apps",
+      "status": "In Progress",
+      "assignee": "Samsud Dhuha",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-782",
+      "title": "36/BAU/XI-2026 - UAT Danamon disburse",
+      "status": "Done",
+      "assignee": "Andrean Revaldi",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-810",
+      "title": "Integrasi- Config",
+      "status": "Done",
+      "assignee": "fransiscus.deddy",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-811",
+      "title": "SIT",
+      "status": "Done",
+      "assignee": "fransiscus.deddy",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-812",
+      "title": "UAT",
+      "status": "Done",
+      "assignee": "fransiscus.deddy",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-814",
+      "title": "BI Snap",
+      "status": "Done",
+      "assignee": "fransiscus.deddy",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-841",
+      "title": "56/BAU?XII-2026 - data nobu nanas",
+      "status": "Done",
+      "assignee": "arif.amru",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-842",
+      "title": "57/BAU/XII-2026 - reporting disbursment ulfah",
+      "status": "Done",
+      "assignee": "arif.amru",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-843",
+      "title": "58/BAU/XII-2026 - reporting BI compliance",
+      "status": "Done",
+      "assignee": "arif.amru",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-844",
+      "title": "59/BAU/XII-2026 - \u2060\u2060reporting TGP ",
+      "status": "Done",
+      "assignee": "arif.amru",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-845",
+      "title": "60/BAU/XII-2026 - reporting HG",
+      "status": "Done",
+      "assignee": "arif.amru",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-846",
+      "title": "61/BAU/XII-2026 - reporting Gita transaksi <100K n >100K ",
+      "status": "Done",
+      "assignee": "arif.amru",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-859",
+      "title": "54/HF/XII-2026 - refresh balance cards after balance-changing actions & speed up dashboard balance queries",
+      "status": "Done",
+      "assignee": "muhammad.ikhsanul",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-860",
+      "title": "55/HF/XII-2026 - Accept quoted values for withdrawal IP age guard env",
+      "status": "Done",
+      "assignee": "muhammad.ikhsanul",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-861",
+      "title": "56/HF/XII-2026- make withdrawal IP age guard configurable via env",
+      "status": "Done",
+      "assignee": "muhammad.ikhsanul",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-862",
+      "title": "57/HF/XII-2026 - hide IP age rule from blocked withdrawal message",
+      "status": "Done",
+      "assignee": "muhammad.ikhsanul",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-866",
+      "title": "Integrasi Config",
+      "status": "Done",
+      "assignee": "fransiscus.deddy",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-867",
+      "title": "SIT",
+      "status": "Done",
+      "assignee": "fransiscus.deddy",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-868",
+      "title": "UAT",
+      "status": "Done",
+      "assignee": "fransiscus.deddy",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-869",
+      "title": "BI SNAP",
+      "status": "Done",
+      "assignee": "fransiscus.deddy",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-872",
+      "title": "54/HF/XII-2026 - Callback Nobu",
+      "status": "Done",
+      "assignee": "fransiscus.deddy",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-873",
+      "title": "UAT",
+      "status": "Done",
+      "assignee": "rafif.taqiuddin",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-874",
+      "title": "Development BE",
+      "status": "Done",
+      "assignee": "muhammad.ikhsanul",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-875",
+      "title": "Integrasi",
+      "status": "Done",
+      "assignee": "muhammad.ikhsanul",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-876",
+      "title": "SIT",
+      "status": "Done",
+      "assignee": "muhammad.ikhsanul",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-877",
+      "title": "Deploy to production",
+      "status": "Done",
+      "assignee": "muhammad.ikhsanul",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-878",
+      "title": "Development BE",
+      "status": "Done",
+      "assignee": "muhammad.ikhsanul",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-879",
+      "title": "SIT",
+      "status": "Done",
+      "assignee": "muhammad.ikhsanul",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-880",
+      "title": "Deploy to production",
+      "status": "Done",
+      "assignee": "muhammad.ikhsanul",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-881",
+      "title": "Development BE",
+      "status": "Done",
+      "assignee": "muhammad.ikhsanul",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-882",
+      "title": "Integrasi",
+      "status": "Done",
+      "assignee": "muhammad.ikhsanul",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-883",
+      "title": "SIT",
+      "status": "Done",
+      "assignee": "muhammad.ikhsanul",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-884",
+      "title": "Deploy production",
+      "status": "Done",
+      "assignee": "muhammad.ikhsanul",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-885",
+      "title": "Development BE dan SIT",
+      "status": "Done",
+      "assignee": "muhammad.ikhsanul",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-888",
+      "title": "SIT dan Deploy to production",
+      "status": "Done",
+      "assignee": "muhammad.ikhsanul",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-889",
+      "title": "Development dan SIT",
+      "status": "Done",
+      "assignee": "muhammad.ikhsanul",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-890",
+      "title": "Deploy to production",
+      "status": "Done",
+      "assignee": "muhammad.ikhsanul",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-891",
+      "title": "Development BE dan SIT",
+      "status": "Done",
+      "assignee": "muhammad.ikhsanul",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-892",
+      "title": "Deploy to production",
+      "status": "Done",
+      "assignee": "muhammad.ikhsanul",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-893",
+      "title": "54/HF/XII-2026 - Sanitize remark WD durianpay",
+      "status": "Done",
+      "assignee": "muhammad.ikhsanul",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-894",
+      "title": "55/HF/XII-2026 - Added log request & response WD",
+      "status": "Done",
+      "assignee": "muhammad.ikhsanul",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-898",
+      "title": "Development BE",
+      "status": "Done",
+      "assignee": "muhammad.ikhsanul",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-899",
+      "title": "INtegrasi",
+      "status": "Done",
+      "assignee": "muhammad.ikhsanul",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-900",
+      "title": "SIT",
+      "status": "Done",
+      "assignee": "muhammad.ikhsanul",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-901",
+      "title": "Deploy production",
+      "status": "Done",
+      "assignee": "muhammad.ikhsanul",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-902",
+      "title": "Devellopment BE",
+      "status": "In Progress",
+      "assignee": "muhammad.ikhsanul",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-903",
+      "title": "Integrasi",
+      "status": "In Progress",
+      "assignee": "muhammad.ikhsanul",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-904",
+      "title": "SIT",
+      "status": "In Progress",
+      "assignee": "muhammad.ikhsanul",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-905",
+      "title": "Deploy production",
+      "status": "In Progress",
+      "assignee": "muhammad.ikhsanul",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-906",
+      "title": "Development BE",
+      "status": "In Progress",
+      "assignee": "muhammad.ikhsanul",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-907",
+      "title": "Integrasi",
+      "status": "In Progress",
+      "assignee": "muhammad.ikhsanul",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-908",
+      "title": "SIT",
+      "status": "In Progress",
+      "assignee": "muhammad.ikhsanul",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-909",
+      "title": "Deploy production",
+      "status": "In Progress",
+      "assignee": "muhammad.ikhsanul",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-910",
+      "title": "52/BAU/XII-2026 - reporting BI Domestik & Crossborder ",
+      "status": "Done",
+      "assignee": "arif.amru",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-911",
+      "title": "53/BAU/XII-2026 - \u2060\u2060reporting Gita transaksi <100K n >100K",
+      "status": "Done",
+      "assignee": "arif.amru",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-912",
+      "title": "54/BAU/XII-2026 - reporting HG",
+      "status": "Done",
+      "assignee": "arif.amru",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-913",
+      "title": "55/BAU/XII-2026 - reporting TGP",
+      "status": "Done",
+      "assignee": "arif.amru",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-914",
+      "title": "57/BAU/XII-2026 -reporting BI compliance",
+      "status": "Done",
+      "assignee": "arif.amru",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-915",
+      "title": "58/BAU/XII-2026 - \u2060reporting disbursment ulfah",
+      "status": "Done",
+      "assignee": "arif.amru",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-916",
+      "title": "59/BAU/XII-2026 - data nobu nanas",
+      "status": "Done",
+      "assignee": "arif.amru",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-917",
+      "title": "54/BAU/XII-2026 - data nobu nanas ",
+      "status": "In Progress",
+      "assignee": "arif.amru",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-918",
+      "title": "55/BAU/XII-2026 - tarik data sftp alto gk jalan",
+      "status": "In Progress",
+      "assignee": "arif.amru",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-919",
+      "title": "56/BAU/XII-2026 - data alto qrcb",
+      "status": "In Progress",
+      "assignee": "arif.amru",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-920",
+      "title": "57/BAU/XII-2026 - analys auto untuk rekon data",
+      "status": "Done",
+      "assignee": "arif.amru",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-922",
+      "title": "Develoipment",
+      "status": "In Progress",
+      "assignee": "fransiscus.deddy",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-923",
+      "title": "UAT",
+      "status": "In Progress",
+      "assignee": "fransiscus.deddy",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-924",
+      "title": "Deploy production",
+      "status": "In Progress",
+      "assignee": "fransiscus.deddy",
+      "updated": "2026-12-11"
+    }
+  ],
+  "dashboard": {
+    "total": 70,
+    "todo": 1,
+    "in_progress": 16,
+    "done": 53
+  },
+  "board": [
+    {
+      "id": "SCRUM-548",
+      "title": "Integrasi",
+      "status": "In Progress",
+      "assignee": "Samsud Dhuha",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-714",
+      "title": "UAT",
+      "status": "To Do",
+      "assignee": "Samsud Dhuha",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-733",
+      "title": "SIT",
+      "status": "Done",
+      "assignee": "rafif.taqiuddin",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-756",
+      "title": "Integrasi Apps",
+      "status": "In Progress",
+      "assignee": "Samsud Dhuha",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-782",
+      "title": "36/BAU/XI-2026 - UAT Danamon disburse",
+      "status": "Done",
+      "assignee": "Andrean Revaldi",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-810",
+      "title": "Integrasi- Config",
+      "status": "Done",
+      "assignee": "fransiscus.deddy",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-811",
+      "title": "SIT",
+      "status": "Done",
+      "assignee": "fransiscus.deddy",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-812",
+      "title": "UAT",
+      "status": "Done",
+      "assignee": "fransiscus.deddy",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-814",
+      "title": "BI Snap",
+      "status": "Done",
+      "assignee": "fransiscus.deddy",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-841",
+      "title": "56/BAU?XII-2026 - data nobu nanas",
+      "status": "Done",
+      "assignee": "arif.amru",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-842",
+      "title": "57/BAU/XII-2026 - reporting disbursment ulfah",
+      "status": "Done",
+      "assignee": "arif.amru",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-843",
+      "title": "58/BAU/XII-2026 - reporting BI compliance",
+      "status": "Done",
+      "assignee": "arif.amru",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-844",
+      "title": "59/BAU/XII-2026 - \u2060\u2060reporting TGP ",
+      "status": "Done",
+      "assignee": "arif.amru",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-845",
+      "title": "60/BAU/XII-2026 - reporting HG",
+      "status": "Done",
+      "assignee": "arif.amru",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-846",
+      "title": "61/BAU/XII-2026 - reporting Gita transaksi <100K n >100K ",
+      "status": "Done",
+      "assignee": "arif.amru",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-859",
+      "title": "54/HF/XII-2026 - refresh balance cards after balance-changing actions & speed up dashboard balance queries",
+      "status": "Done",
+      "assignee": "muhammad.ikhsanul",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-860",
+      "title": "55/HF/XII-2026 - Accept quoted values for withdrawal IP age guard env",
+      "status": "Done",
+      "assignee": "muhammad.ikhsanul",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-861",
+      "title": "56/HF/XII-2026- make withdrawal IP age guard configurable via env",
+      "status": "Done",
+      "assignee": "muhammad.ikhsanul",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-862",
+      "title": "57/HF/XII-2026 - hide IP age rule from blocked withdrawal message",
+      "status": "Done",
+      "assignee": "muhammad.ikhsanul",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-866",
+      "title": "Integrasi Config",
+      "status": "Done",
+      "assignee": "fransiscus.deddy",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-867",
+      "title": "SIT",
+      "status": "Done",
+      "assignee": "fransiscus.deddy",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-868",
+      "title": "UAT",
+      "status": "Done",
+      "assignee": "fransiscus.deddy",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-869",
+      "title": "BI SNAP",
+      "status": "Done",
+      "assignee": "fransiscus.deddy",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-872",
+      "title": "54/HF/XII-2026 - Callback Nobu",
+      "status": "Done",
+      "assignee": "fransiscus.deddy",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-873",
+      "title": "UAT",
+      "status": "Done",
+      "assignee": "rafif.taqiuddin",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-874",
+      "title": "Development BE",
+      "status": "Done",
+      "assignee": "muhammad.ikhsanul",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-875",
+      "title": "Integrasi",
+      "status": "Done",
+      "assignee": "muhammad.ikhsanul",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-876",
+      "title": "SIT",
+      "status": "Done",
+      "assignee": "muhammad.ikhsanul",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-877",
+      "title": "Deploy to production",
+      "status": "Done",
+      "assignee": "muhammad.ikhsanul",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-878",
+      "title": "Development BE",
+      "status": "Done",
+      "assignee": "muhammad.ikhsanul",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-879",
+      "title": "SIT",
+      "status": "Done",
+      "assignee": "muhammad.ikhsanul",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-880",
+      "title": "Deploy to production",
+      "status": "Done",
+      "assignee": "muhammad.ikhsanul",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-881",
+      "title": "Development BE",
+      "status": "Done",
+      "assignee": "muhammad.ikhsanul",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-882",
+      "title": "Integrasi",
+      "status": "Done",
+      "assignee": "muhammad.ikhsanul",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-883",
+      "title": "SIT",
+      "status": "Done",
+      "assignee": "muhammad.ikhsanul",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-884",
+      "title": "Deploy production",
+      "status": "Done",
+      "assignee": "muhammad.ikhsanul",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-885",
+      "title": "Development BE dan SIT",
+      "status": "Done",
+      "assignee": "muhammad.ikhsanul",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-888",
+      "title": "SIT dan Deploy to production",
+      "status": "Done",
+      "assignee": "muhammad.ikhsanul",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-889",
+      "title": "Development dan SIT",
+      "status": "Done",
+      "assignee": "muhammad.ikhsanul",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-890",
+      "title": "Deploy to production",
+      "status": "Done",
+      "assignee": "muhammad.ikhsanul",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-891",
+      "title": "Development BE dan SIT",
+      "status": "Done",
+      "assignee": "muhammad.ikhsanul",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-892",
+      "title": "Deploy to production",
+      "status": "Done",
+      "assignee": "muhammad.ikhsanul",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-893",
+      "title": "54/HF/XII-2026 - Sanitize remark WD durianpay",
+      "status": "Done",
+      "assignee": "muhammad.ikhsanul",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-894",
+      "title": "55/HF/XII-2026 - Added log request & response WD",
+      "status": "Done",
+      "assignee": "muhammad.ikhsanul",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-898",
+      "title": "Development BE",
+      "status": "Done",
+      "assignee": "muhammad.ikhsanul",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-899",
+      "title": "INtegrasi",
+      "status": "Done",
+      "assignee": "muhammad.ikhsanul",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-900",
+      "title": "SIT",
+      "status": "Done",
+      "assignee": "muhammad.ikhsanul",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-901",
+      "title": "Deploy production",
+      "status": "Done",
+      "assignee": "muhammad.ikhsanul",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-902",
+      "title": "Devellopment BE",
+      "status": "In Progress",
+      "assignee": "muhammad.ikhsanul",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-903",
+      "title": "Integrasi",
+      "status": "In Progress",
+      "assignee": "muhammad.ikhsanul",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-904",
+      "title": "SIT",
+      "status": "In Progress",
+      "assignee": "muhammad.ikhsanul",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-905",
+      "title": "Deploy production",
+      "status": "In Progress",
+      "assignee": "muhammad.ikhsanul",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-906",
+      "title": "Development BE",
+      "status": "In Progress",
+      "assignee": "muhammad.ikhsanul",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-907",
+      "title": "Integrasi",
+      "status": "In Progress",
+      "assignee": "muhammad.ikhsanul",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-908",
+      "title": "SIT",
+      "status": "In Progress",
+      "assignee": "muhammad.ikhsanul",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-909",
+      "title": "Deploy production",
+      "status": "In Progress",
+      "assignee": "muhammad.ikhsanul",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-910",
+      "title": "52/BAU/XII-2026 - reporting BI Domestik & Crossborder ",
+      "status": "Done",
+      "assignee": "arif.amru",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-911",
+      "title": "53/BAU/XII-2026 - \u2060\u2060reporting Gita transaksi <100K n >100K",
+      "status": "Done",
+      "assignee": "arif.amru",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-912",
+      "title": "54/BAU/XII-2026 - reporting HG",
+      "status": "Done",
+      "assignee": "arif.amru",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-913",
+      "title": "55/BAU/XII-2026 - reporting TGP",
+      "status": "Done",
+      "assignee": "arif.amru",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-914",
+      "title": "57/BAU/XII-2026 -reporting BI compliance",
+      "status": "Done",
+      "assignee": "arif.amru",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-915",
+      "title": "58/BAU/XII-2026 - \u2060reporting disbursment ulfah",
+      "status": "Done",
+      "assignee": "arif.amru",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-916",
+      "title": "59/BAU/XII-2026 - data nobu nanas",
+      "status": "Done",
+      "assignee": "arif.amru",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-917",
+      "title": "54/BAU/XII-2026 - data nobu nanas ",
+      "status": "In Progress",
+      "assignee": "arif.amru",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-918",
+      "title": "55/BAU/XII-2026 - tarik data sftp alto gk jalan",
+      "status": "In Progress",
+      "assignee": "arif.amru",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-919",
+      "title": "56/BAU/XII-2026 - data alto qrcb",
+      "status": "In Progress",
+      "assignee": "arif.amru",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-920",
+      "title": "57/BAU/XII-2026 - analys auto untuk rekon data",
+      "status": "Done",
+      "assignee": "arif.amru",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-922",
+      "title": "Develoipment",
+      "status": "In Progress",
+      "assignee": "fransiscus.deddy",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-923",
+      "title": "UAT",
+      "status": "In Progress",
+      "assignee": "fransiscus.deddy",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-924",
+      "title": "Deploy production",
+      "status": "In Progress",
+      "assignee": "fransiscus.deddy",
+      "updated": "2026-12-11"
+    }
+  ],
+  "report": [
+    {
+      "id": "SCRUM-548",
+      "title": "Integrasi",
+      "status": "In Progress",
+      "assignee": "Samsud Dhuha",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-714",
+      "title": "UAT",
+      "status": "To Do",
+      "assignee": "Samsud Dhuha",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-733",
+      "title": "SIT",
+      "status": "Done",
+      "assignee": "rafif.taqiuddin",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-756",
+      "title": "Integrasi Apps",
+      "status": "In Progress",
+      "assignee": "Samsud Dhuha",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-782",
+      "title": "36/BAU/XI-2026 - UAT Danamon disburse",
+      "status": "Done",
+      "assignee": "Andrean Revaldi",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-810",
+      "title": "Integrasi- Config",
+      "status": "Done",
+      "assignee": "fransiscus.deddy",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-811",
+      "title": "SIT",
+      "status": "Done",
+      "assignee": "fransiscus.deddy",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-812",
+      "title": "UAT",
+      "status": "Done",
+      "assignee": "fransiscus.deddy",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-814",
+      "title": "BI Snap",
+      "status": "Done",
+      "assignee": "fransiscus.deddy",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-841",
+      "title": "56/BAU?XII-2026 - data nobu nanas",
+      "status": "Done",
+      "assignee": "arif.amru",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-842",
+      "title": "57/BAU/XII-2026 - reporting disbursment ulfah",
+      "status": "Done",
+      "assignee": "arif.amru",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-843",
+      "title": "58/BAU/XII-2026 - reporting BI compliance",
+      "status": "Done",
+      "assignee": "arif.amru",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-844",
+      "title": "59/BAU/XII-2026 - \u2060\u2060reporting TGP ",
+      "status": "Done",
+      "assignee": "arif.amru",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-845",
+      "title": "60/BAU/XII-2026 - reporting HG",
+      "status": "Done",
+      "assignee": "arif.amru",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-846",
+      "title": "61/BAU/XII-2026 - reporting Gita transaksi <100K n >100K ",
+      "status": "Done",
+      "assignee": "arif.amru",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-859",
+      "title": "54/HF/XII-2026 - refresh balance cards after balance-changing actions & speed up dashboard balance queries",
+      "status": "Done",
+      "assignee": "muhammad.ikhsanul",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-860",
+      "title": "55/HF/XII-2026 - Accept quoted values for withdrawal IP age guard env",
+      "status": "Done",
+      "assignee": "muhammad.ikhsanul",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-861",
+      "title": "56/HF/XII-2026- make withdrawal IP age guard configurable via env",
+      "status": "Done",
+      "assignee": "muhammad.ikhsanul",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-862",
+      "title": "57/HF/XII-2026 - hide IP age rule from blocked withdrawal message",
+      "status": "Done",
+      "assignee": "muhammad.ikhsanul",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-866",
+      "title": "Integrasi Config",
+      "status": "Done",
+      "assignee": "fransiscus.deddy",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-867",
+      "title": "SIT",
+      "status": "Done",
+      "assignee": "fransiscus.deddy",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-868",
+      "title": "UAT",
+      "status": "Done",
+      "assignee": "fransiscus.deddy",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-869",
+      "title": "BI SNAP",
+      "status": "Done",
+      "assignee": "fransiscus.deddy",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-872",
+      "title": "54/HF/XII-2026 - Callback Nobu",
+      "status": "Done",
+      "assignee": "fransiscus.deddy",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-873",
+      "title": "UAT",
+      "status": "Done",
+      "assignee": "rafif.taqiuddin",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-874",
+      "title": "Development BE",
+      "status": "Done",
+      "assignee": "muhammad.ikhsanul",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-875",
+      "title": "Integrasi",
+      "status": "Done",
+      "assignee": "muhammad.ikhsanul",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-876",
+      "title": "SIT",
+      "status": "Done",
+      "assignee": "muhammad.ikhsanul",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-877",
+      "title": "Deploy to production",
+      "status": "Done",
+      "assignee": "muhammad.ikhsanul",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-878",
+      "title": "Development BE",
+      "status": "Done",
+      "assignee": "muhammad.ikhsanul",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-879",
+      "title": "SIT",
+      "status": "Done",
+      "assignee": "muhammad.ikhsanul",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-880",
+      "title": "Deploy to production",
+      "status": "Done",
+      "assignee": "muhammad.ikhsanul",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-881",
+      "title": "Development BE",
+      "status": "Done",
+      "assignee": "muhammad.ikhsanul",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-882",
+      "title": "Integrasi",
+      "status": "Done",
+      "assignee": "muhammad.ikhsanul",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-883",
+      "title": "SIT",
+      "status": "Done",
+      "assignee": "muhammad.ikhsanul",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-884",
+      "title": "Deploy production",
+      "status": "Done",
+      "assignee": "muhammad.ikhsanul",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-885",
+      "title": "Development BE dan SIT",
+      "status": "Done",
+      "assignee": "muhammad.ikhsanul",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-888",
+      "title": "SIT dan Deploy to production",
+      "status": "Done",
+      "assignee": "muhammad.ikhsanul",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-889",
+      "title": "Development dan SIT",
+      "status": "Done",
+      "assignee": "muhammad.ikhsanul",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-890",
+      "title": "Deploy to production",
+      "status": "Done",
+      "assignee": "muhammad.ikhsanul",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-891",
+      "title": "Development BE dan SIT",
+      "status": "Done",
+      "assignee": "muhammad.ikhsanul",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-892",
+      "title": "Deploy to production",
+      "status": "Done",
+      "assignee": "muhammad.ikhsanul",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-893",
+      "title": "54/HF/XII-2026 - Sanitize remark WD durianpay",
+      "status": "Done",
+      "assignee": "muhammad.ikhsanul",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-894",
+      "title": "55/HF/XII-2026 - Added log request & response WD",
+      "status": "Done",
+      "assignee": "muhammad.ikhsanul",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-898",
+      "title": "Development BE",
+      "status": "Done",
+      "assignee": "muhammad.ikhsanul",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-899",
+      "title": "INtegrasi",
+      "status": "Done",
+      "assignee": "muhammad.ikhsanul",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-900",
+      "title": "SIT",
+      "status": "Done",
+      "assignee": "muhammad.ikhsanul",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-901",
+      "title": "Deploy production",
+      "status": "Done",
+      "assignee": "muhammad.ikhsanul",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-902",
+      "title": "Devellopment BE",
+      "status": "In Progress",
+      "assignee": "muhammad.ikhsanul",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-903",
+      "title": "Integrasi",
+      "status": "In Progress",
+      "assignee": "muhammad.ikhsanul",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-904",
+      "title": "SIT",
+      "status": "In Progress",
+      "assignee": "muhammad.ikhsanul",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-905",
+      "title": "Deploy production",
+      "status": "In Progress",
+      "assignee": "muhammad.ikhsanul",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-906",
+      "title": "Development BE",
+      "status": "In Progress",
+      "assignee": "muhammad.ikhsanul",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-907",
+      "title": "Integrasi",
+      "status": "In Progress",
+      "assignee": "muhammad.ikhsanul",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-908",
+      "title": "SIT",
+      "status": "In Progress",
+      "assignee": "muhammad.ikhsanul",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-909",
+      "title": "Deploy production",
+      "status": "In Progress",
+      "assignee": "muhammad.ikhsanul",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-910",
+      "title": "52/BAU/XII-2026 - reporting BI Domestik & Crossborder ",
+      "status": "Done",
+      "assignee": "arif.amru",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-911",
+      "title": "53/BAU/XII-2026 - \u2060\u2060reporting Gita transaksi <100K n >100K",
+      "status": "Done",
+      "assignee": "arif.amru",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-912",
+      "title": "54/BAU/XII-2026 - reporting HG",
+      "status": "Done",
+      "assignee": "arif.amru",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-913",
+      "title": "55/BAU/XII-2026 - reporting TGP",
+      "status": "Done",
+      "assignee": "arif.amru",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-914",
+      "title": "57/BAU/XII-2026 -reporting BI compliance",
+      "status": "Done",
+      "assignee": "arif.amru",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-915",
+      "title": "58/BAU/XII-2026 - \u2060reporting disbursment ulfah",
+      "status": "Done",
+      "assignee": "arif.amru",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-916",
+      "title": "59/BAU/XII-2026 - data nobu nanas",
+      "status": "Done",
+      "assignee": "arif.amru",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-917",
+      "title": "54/BAU/XII-2026 - data nobu nanas ",
+      "status": "In Progress",
+      "assignee": "arif.amru",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-918",
+      "title": "55/BAU/XII-2026 - tarik data sftp alto gk jalan",
+      "status": "In Progress",
+      "assignee": "arif.amru",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-919",
+      "title": "56/BAU/XII-2026 - data alto qrcb",
+      "status": "In Progress",
+      "assignee": "arif.amru",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-920",
+      "title": "57/BAU/XII-2026 - analys auto untuk rekon data",
+      "status": "Done",
+      "assignee": "arif.amru",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-922",
+      "title": "Develoipment",
+      "status": "In Progress",
+      "assignee": "fransiscus.deddy",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-923",
+      "title": "UAT",
+      "status": "In Progress",
+      "assignee": "fransiscus.deddy",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SCRUM-924",
+      "title": "Deploy production",
+      "status": "In Progress",
+      "assignee": "fransiscus.deddy",
+      "updated": "2026-12-11"
+    }
+  ],
+  "ai_team": [
+    {
+      "name": "Ian",
+      "role": "AI Agent",
+      "active_tasks": 70,
+      "last_sync": "2026-12-11T15:00:24.645723"
+    }
+  ]
+}

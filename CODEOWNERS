@@ -1,0 +1,4 @@
+# Semua script harus di-review owner sebelum merge
+*.html @a.faisal
+*.js @a.faisal
+*.css @a.faisal

@@ -1,0 +1,126 @@
+{
+  "updated_at": "2026-12-04T12:33:48.486209",
+  "source": "5173 - AI Agent live status",
+  "activities": [
+    {
+      "tanggal": "2026-12-01",
+      "agent": "Faisal",
+      "kegiatan": "Review task Jira SCRUM - cek 230 task, approve Done",
+      "status": "Done"
+    },
+    {
+      "tanggal": "2026-12-01",
+      "agent": "Ina",
+      "kegiatan": "Ambil data Jira real via rest/api/3/search/jql - 230 issue",
+      "status": "Done"
+    },
+    {
+      "tanggal": "2026-12-01",
+      "agent": "Jojo",
+      "kegiatan": "Olah data - hitung To Do 90, In Progress 27, Done 113",
+      "status": "Done"
+    },
+    {
+      "tanggal": "2026-12-01",
+      "agent": "Ian",
+      "kegiatan": "Bikin visual dashboard it-v2 - chart + board",
+      "status": "Done"
+    },
+    {
+      "tanggal": "2026-12-01",
+      "agent": "Budi",
+      "kegiatan": "Kirim notifikasi update dashboard ke team",
+      "status": "Done"
+    },
+    {
+      "tanggal": "2026-12-02",
+      "agent": "Faisal",
+      "kegiatan": "Follow-up task In Progress yang stuck",
+      "status": "Done"
+    },
+    {
+      "tanggal": "2026-12-02",
+      "agent": "Ina",
+      "kegiatan": "Sync ulang Jira - validasi total 230",
+      "status": "Done"
+    },
+    {
+      "tanggal": "2026-12-02",
+      "agent": "Jojo",
+      "kegiatan": "Validasi weekly/monthly - pisah laporan-weekly.json",
+      "status": "Done"
+    },
+    {
+      "tanggal": "2026-12-02",
+      "agent": "Ian",
+      "kegiatan": "Perbaiki layout board kanban - 3 kolom rapi",
+      "status": "Done"
+    },
+    {
+      "tanggal": "2026-12-02",
+      "agent": "Budi",
+      "kegiatan": "Kirim email Jira Daily jam 10:30 WIB ke 3 penerima",
+      "status": "Done"
+    },
+    {
+      "tanggal": "2026-12-03",
+      "agent": "Faisal",
+      "kegiatan": "Review auto-start 5173 + 5174 - approve LaunchAgent",
+      "status": "Done"
+    },
+    {
+      "tanggal": "2026-12-03",
+      "agent": "Ina",
+      "kegiatan": "Ambil data Jira real - cek JQL project SCRUM",
+      "status": "Done"
+    },
+    {
+      "tanggal": "2026-12-03",
+      "agent": "Jojo",
+      "kegiatan": "Perbaiki sync 5173 - public/laporan.json sempat lawas",
+      "status": "Done"
+    },
+    {
+      "tanggal": "2026-12-03",
+      "agent": "Ian",
+      "kegiatan": "Rombak it-v2 ke it-v3 - 5 menu baru elegant",
+      "status": "Done"
+    },
+    {
+      "tanggal": "2026-12-03",
+      "agent": "Budi",
+      "kegiatan": "Koordinasi cron 15 menit Jira real + 5 menit sync 5173",
+      "status": "Done"
+    },
+    {
+      "tanggal": "2026-12-04",
+      "agent": "Faisal",
+      "kegiatan": "Selesai review - Done",
+      "status": "Done"
+    },
+    {
+      "tanggal": "2026-12-04",
+      "agent": "Ina",
+      "kegiatan": "Sedang bekerja - ambil data Jira real",
+      "status": "In Progress"
+    },
+    {
+      "tanggal": "2026-12-04",
+      "agent": "Jojo",
+      "kegiatan": "Sedang bekerja - validasi angka Dashboard it-v3 230 / 90 / 27 / 113",
+      "status": "In Progress"
+    },
+    {
+      "tanggal": "2026-12-04",
+      "agent": "Ian",
+      "kegiatan": "Sedang bekerja - perbaiki Report Team AI pisah dari Jira",
+      "status": "In Progress"
+    },
+    {
+      "tanggal": "2026-12-04",
+      "agent": "Budi",
+      "kegiatan": "Siapkan pengumuman dashboard baru it-v3 ke team",
+      "status": "To Do"
+    }
+  ]
+}

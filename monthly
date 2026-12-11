@@ -1,0 +1,64 @@
+MONTHLY REPORT - 30 HARI TERAKHIR
+{
+  "faisal": {
+    "ringkasan": "Proyek Kantor Faisal: cek integrasi Kanban new-team. Tugas aktif: Setujui batch email pagi.",
+    "menunggu": [
+      "Setujui batch email pagi"
+    ],
+    "angka": [
+      {
+        "label": "Tugas dikontrol",
+        "nilai": "5 agen"
+      }
+    ]
+  },
+  "ina": {
+    "ringkasan": "PM - Ambil data dari Jira, data sprint terbaru sudah ditarik.",
+    "menunggu": [
+      "Cek data Jira hari ini?"
+    ],
+    "angka": [
+      {
+        "label": "Data Jira",
+        "nilai": "1 sprint"
+      }
+    ]
+  },
+  "budi": {
+    "ringkasan": "IT Dev - Development semua kebutuhan, riset pasar & dev berjalan.",
+    "menunggu": [
+      "Review hasil development hari ini"
+    ],
+    "angka": [
+      {
+        "label": "Task dev",
+        "nilai": "3 task"
+      }
+    ]
+  },
+  "ian": {
+    "ringkasan": "Design - Design kebutuhan, konsep design terbaru selesai.",
+    "menunggu": [
+      "Pilih konsep design terbaru"
+    ],
+    "angka": [
+      {
+        "label": "Desain selesai",
+        "nilai": "2 berkas"
+      }
+    ]
+  },
+  "jojo": {
+    "ringkasan": "Analys - Analis kebutuhan, analisa kebutuhan sudah dirangkum.",
+    "menunggu": [
+      "Setujui hasil analisa kebutuhan"
+    ],
+    "angka": [
+      {
+        "label": "Kebutuhan dianalisa",
+        "nilai": "4 item"
+      }
+    ]
+  },
+  "_periode": "MONTHLY - 30 HARI TERAKHIR"
+}

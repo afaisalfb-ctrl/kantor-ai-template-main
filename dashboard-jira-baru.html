@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Jira - Dashboard</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#f6f7fb;color:#172b4d;display:flex}
+.side{width:260px;background:#fff;border-right:1px solid #eef0f5;min-height:100vh;padding:14px 14px;position:fixed}
+.logo{font-weight:800;font-size:20px;color:#0052cc;display:flex;gap:8px;align-items:center}.logo span{font-size:11px;background:#eef2ff;padding:4px 8px;border-radius:20px;color:#0052cc}
+.search{margin:14px 0;background:#f4f5f7;border-radius:8px;padding:9px 10px;font-size:13px;color:#8993a4}
+.side a{display:flex;gap:10px;padding:9px 10px;border-radius:8px;color:#42526e;text-decoration:none;font-size:14px}
+.side a.active{background:#eaf0ff;color:#0052cc;font-weight:600}
+.side .label{font-size:11px;font-weight:700;color:#6b778c;letter-spacing:.06em;margin:18px 10px 8px;display:flex;justify-content:space-between}
+.proj{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:8px}.proj b{font-size:13px}.proj small{color:#8993a4;display:block}.proj i{width:28px;height:28px;border-radius:7px;display:grid;place-items:center;color:#fff;font-style:normal;font-weight:700;font-size:13px}
+.premium{margin:14px 6px;background:linear-gradient(135deg,#7c5cff,#a855f7);color:#fff;border-radius:12px;padding:14px}.premium b{font-size:14px}.premium p{font-size:12px;opacity:.9}.premium button{background:#fff;border:0;padding:8px 12px;border-radius:8px;font-weight:700;width:100%}
+.user{display:flex;gap:10px;align-items:center;margin:14px 6px}.user img{width:36px;height:36px;border-radius:50%}.user b{font-size:13px}.user small{color:#8993a4;display:block}
+.main{margin-left:260px;flex:1;padding:18px 20px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px}.top h2{margin:0;font-size:24px}.top p{margin:4px 0 0;color:#6b778c;font-size:13px}
+.top .actions{display:flex;gap:10px;align-items:center}.top input{padding:10px 12px;border:1px solid #dfe1e6;border-radius:8px;width:300px}.btn{background:#0052cc;color:#fff;border:0;padding:10px 14px;border-radius:8px;font-weight:700}
+.card{background:#fff;border-radius:14px;padding:16px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:16px 0}
+.stat .icon{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:20px}.stat small{color:#6b778c;font-size:13px}.stat b{font-size:28px}.up{font-size:12px;padding:3px 8px;border-radius:20px;font-weight:700}.up.g{background:#e6f4ea;color:#137333}.up.r{background:#fce8e6;color:#a50e0e}
+.spark{height:28px;margin-top:8px}
+.grid2{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:2fr 1fr;gap:14px;margin-top:14px}
+h3{margin:0;font-size:16px} .sub{font-size:12px;color:#8993a4}
+.bars{display:flex;align-items:flex-end;gap:18px;height:180px;margin-top:16px;justify-content:center}.bar{width:44px;border-radius:8px 8px 0 0;background:linear-gradient(#a5b4fc,#6366f1);text-align:center;color:#172b4d;font-weight:700;font-size:13px;display:flex;flex-direction:column;justify-content:flex-start;align-items:center;padding-top:8px}
+.donut{width:130px;height:130px;border-radius:50%;background:conic-gradient(#2563eb 0 30%,#7c3aed 30% 55%,#16a34a 55% 85%,#f97316 85% 100%);position:relative;margin:16px auto}.donut:after{content:"";position:absolute;inset:28px;background:#fff;border-radius:50%}
+.legend{font-size:13px}.legend div{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #f0f0f0}
+.board{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}.col b{font-size:13px}.task{border:1px solid #eee;border-radius:10px;padding:10px;margin:8px 0;font-size:13px}.task .meta{font-size:11px;color:#8993a4;margin-top:6px}
+.check{font-size:13px;padding:9px 0;border-bottom:1px solid #f0f0f0;display:flex;gap:8px;justify-content:space-between}
+.sprint{background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;border-radius:12px;padding:14px;margin-top:14px}.sprint button{background:#fff;border:0;padding:8px 12px;border-radius:8px;font-weight:700;margin-top:10px}
+
+.board .col{background:#f8fafc;border-radius:12px;padding:12px}.board .col b{display:flex;gap:6px;align-items:center}
+.task{background:#fff!important;box-shadow:0 1px 2px rgba(0,0,0,.04)}.pillM{background:#fef3c7;color:#92400e}.pillD{background:#dcfce7;color:#166534}.pill{font-size:11px;padding:3px 8px;border-radius:20px;font-weight:700}
+.ava{width:22px;height:22px;border-radius:50%;display:inline-grid;place-items:center;font-size:10px;color:#fff;font-weight:700;margin-left:-4px;border:2px solid #fff}
+.act{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid #f1f5f9}.act .dot{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:14px;flex-shrink:0}.act b{font-size:13px}.act small{color:#94a3b8;display:block}
+.check2{display:flex;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid #f1f5f9;font-size:14px}.box{width:20px;height:20px;border-radius:6px;border:2px solid #cbd5e1;display:grid;place-items:center;font-size:12px;flex-shrink:0}.box.done{background:#2563eb;border-color:#2563eb;color:#fff}
+</style>
+</head>
+<body>
+<div class="side">
+<div class="logo">◆ Jira <span>5173</span></div>
+<div class="search">🔍 Search</div>
+<a class="active" href="#">🏠 Beranda</a>
+<a href="board.html">📋 Board Saya</a>
+<a href="proyek.html">📁 Proyek</a>
+<a href="scrum.html">📊 SCRUM</a>
+<a href="laporan.html">📄 Laporan</a>
+<a href="analitik.html">📈 Analitik</a>
+<a href="kalender.html">📅 Kalender</a>
+<a href="tim.html">👥 Tim</a>
+<div class="label"><span>PROYEK AKTIF</span><span>+</span></div>
+<div class="proj"><i style="background:#0052cc">W</i><div><b>Web App Revamp</b><small>48 issue • 12 aktif</small></div></div>
+<div class="proj"><i style="background:#16a34a">M</i><div><b>Mobile App</b><small>32 issue • 8 aktif</small></div></div>
+<div class="proj"><i style="background:#7c3aed">D</i><div><b>Design System</b><small>24 issue • 6 aktif</small></div></div>
+<div class="proj"><i style="background:#f97316">A</i><div><b>API Platform</b><small>18 issue • 4 aktif</small></div></div>
+<div class="premium"><b>✨ Upgrade ke Premium</b><p>Unlock fitur lanjutan dan integrasi AI</p><button>Upgrade Sekarang</button></div>
+<div class="user"><img src="https://i.pravatar.cc/72?img=12"><div><b>Rizky Pratama</b><small>Product Manager</small></div><span style="margin-left:auto">⋯</span></div>
+</div>
+<div class="main">
+<div class="top"><div><h2>Selamat pagi, Rizky</h2><p>Ringkasan progres tim kamu hari ini - data real dari Jira 5174</p></div><div class="actions"><input placeholder="Cari issue, proyek, atau orang..."><span>🔔</span><button class="btn">+ Buat Issue</button></div></div>
+<div class="cards">
+<div class="card stat"><div class="icon" style="background:#eaf0ff">📄</div><small>Total Issue</small><div><b id="cTotal">70</b> <span class="up g">↗ +5.2%</span></div><div class="sub">dari sprint lalu</div><svg class="spark" width="100%" height="28"><polyline points="0,20 30,14 60,16 90,8 120,10 150,4" fill="none" stroke="#0052cc" stroke-width="2"/></svg></div>
+<div class="card stat"><div class="icon" style="background:#e6f4ea">🔵</div><small>Sedang Dikerjakan</small><div><b id="cProg">3</b> <span class="up g">↗ +2.4%</span></div><div class="sub">In Progress</div><svg class="spark" width="100%" height="28"><polyline points="0,22 30,18 60,20 90,12 120,14 150,6" fill="none" stroke="#16a34a" stroke-width="2"/></svg></div>
+<div class="card stat"><div class="icon" style="background:#e6f4ea">✅</div><small>Selesai</small><div><b id="cDone">66</b> <span class="up g">↗ +12.8%</span></div><div class="sub">Done • minggu ini</div><svg class="spark" width="100%" height="28"><polyline points="0,20 30,16 60,10 90,12 120,6 150,4" fill="none" stroke="#16a34a" stroke-width="2"/></svg></div>
+<div class="card stat"><div class="icon" style="background:#fce8e6">⚠</div><small>Overdue</small><div><b id="cTodo">1</b> <span class="up r">↘ -0.8%</span></div><div class="sub">To Do • perlu dikerjain</div><svg class="spark" width="100%" height="28"><polyline points="0,10 30,14 60,12 90,18 120,16 150,20" fill="none" stroke="#dc2626" stroke-width="2"/></svg></div>
+</div>
+<div class="grid2">
+<div class="card"><div style="display:flex;justify-content:space-between"><div><h3>Grafik Burndown</h3><div class="sub">Ideal vs Aktual • Sprint 24 - Web App Revamp</div></div><span>📅 Sprint 24 ▾</span></div><svg width="100%" height="180" style="margin-top:10px"><polyline points="0,30 50,50 100,70 150,95 200,115 250,135 300,150" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5 5"/><polyline points="0,30 50,45 100,65 150,80 200,95 250,105 300,110" fill="none" stroke="#2563eb" stroke-width="3"/><polygon points="0,30 50,45 100,65 150,80 200,95 250,105 300,110 300,180 0,180" fill="#2563eb" opacity="0.08"/></svg><div style="display:flex;gap:14px;font-size:12px;color:#6b778c"><span>— Ideal</span><span style="color:#2563eb">— Aktual</span></div><p style="font-size:12px;color:#6b778c">Ideal vs Aktual - demo visual, angka kartu di atas yang real</p></div>
+<div class="card"><h3>Velocity Tim</h3><div class="sub">5 Sprint Terakhir</div><div class="bars"><div class="bar" style="height:90px">42<div style="font-weight:400;font-size:11px;margin-top:auto">S20</div></div><div class="bar" style="height:120px">56<div style="font-weight:400;font-size:11px;margin-top:auto">S21</div></div><div class="bar" style="height:100px">48<div style="font-weight:400;font-size:11px;margin-top:auto">S22</div></div><div class="bar" style="height:140px">62<div style="font-weight:400;font-size:11px;margin-top:auto">S23</div></div><div class="bar" style="height:160px;background:linear-gradient(#c4b5fd,#7c3aed)">74<div style="font-weight:400;font-size:11px;margin-top:auto">S24</div></div></div></div>
+<div class="card"><h3>Distribusi Status</h3><div class="sub">Total Issue</div><div class="donut"></div><div style="text-align:center"><b style="font-size:28px" id="donutTotal">70</b><div class="sub">Total Issue</div></div><div class="legend"><div><span>🔵 To Do</span><b><span id="dTodo">1</span> • 1.4%</b></div><div><span>🟡 In Progress</span><b><span id="dProg">3</span> • 4.3%</b></div><div><span>🟢 Done</span><b><span id="dDone">66</span> • 94.3%</b></div></div></div>
+</div>
+<div class="grid3">
+<div class="card"><div style="display:flex;justify-content:space-between"><div><h3>SCRUM Board</h3><div class="sub">Sprint 24 • Web App Revamp</div></div><span style="font-size:13px;color:#0052cc">Lihat Semua →</span></div>
+<div class="board">
+<div class="col"><b>🔵 To Do</b><div class="task"><span class="pill" style="background:#eef2ff">WEB-142</span><br><b>Redesign halaman dashboard utama</b><br><span class="pill pillM">Medium</span> <span class="meta">UI/UX • 28 Mei</span><div style="margin-top:8px"><span class="ava" style="background:#f97316">A</span><span class="ava" style="background:#2563eb">R</span><span style="font-size:12px;color:#94a3b8"> 💬 3 📎 2</span></div></div></div>
+<div class="col"><b>🟡 In Progress</b><div class="task"><span class="pill" style="background:#eef2ff">WEB-138</span><br><b>Implementasi komponen dashboard</b><br><span class="pill pillM">Medium</span> <span class="meta">Frontend • 27 Mei</span><div style="margin-top:8px"><span class="ava" style="background:#16a34a">D</span><span style="font-size:12px;color:#94a3b8"> 💬 5 📎 1</span></div></div></div>
+<div class="col"><b>🟣 In Review</b><div class="task"><span class="pill" style="background:#eef2ff">WEB-135</span><br><b>Update design system tokens</b><br><span class="pill pillM">Medium</span> <span class="meta">Design • 26 Mei</span><div style="margin-top:8px"><span class="ava" style="background:#7c3aed">S</span><span class="ava" style="background:#ec4899">A</span><span style="font-size:12px;color:#94a3b8"> 💬 2 📎 4</span></div></div></div>
+<div class="col"><b>🟢 Done</b><div class="task"><span class="pill pillD">WEB-131</span><br><b>Setup layout dashboard baru ✓</b><br><span class="pill pillD">Done</span> <span class="meta">UI/UX • 24 Mei</span><div style="margin-top:8px"><span class="ava" style="background:#2563eb">R</span><span style="font-size:12px;color:#94a3b8"> 💬 1 📎 0</span></div></div></div>
+</div></div>
+<div><div class="card"><h3>Tugas Saya</h3>
+<div class="check2"><span class="box done">✓</span><span>Review PR untuk WEB-138</span><span class="sub" style="margin-left:auto">Hari ini</span></div>
+<div class="check2"><span class="box"></span><span>Update sprint planning Sprint 25</span><span class="sub" style="margin-left:auto">Besok</span></div>
+<div class="check2"><span class="box"></span><span>Daily standup</span><span class="sub" style="margin-left:auto">09:30</span></div>
+<div class="check2"><span class="box"></span><span>Review desain Sprint 25</span><span class="sub" style="margin-left:auto">28 Mei</span></div>
+</div>
+<div class="card" style="margin-top:14px"><h3>Aktivitas Terbaru</h3>
+<div class="act"><span class="dot" style="background:#fef3c7">💬</span><div><b>Alya membuat komentar di WEB-138</b><small>2 menit lalu</small></div></div>
+<div class="act"><span class="dot" style="background:#dcfce7">✓</span><div><b>Dimas menyelesaikan WEB-131</b><small>1 jam lalu</small></div></div>
+<div class="act"><span class="dot" style="background:#e0e7ff">↔</span><div><b>Sarah memindahkan WEB-140 ke In Review</b><small>3 jam lalu</small></div></div>
+<div class="act"><span class="dot" style="background:#fce7f3">🏆</span><div><b>Tim menyelesaikan Sprint 23</b><small>Kemarin</small></div></div>
+<div class="sprint"><b>🚀 Sprint Goal</b><div style="font-size:28px;font-weight:800">92% tercapai!</div><p style="font-size:12px;opacity:.9">Tersisa 3 hari lagi untuk Sprint 24</p><div style="background:rgba(255,255,255,.3);height:8px;border-radius:20px"><div style="background:#fff;height:8px;width:92%;border-radius:20px"></div></div><button>Lihat Detail Sprint</button></div></div></div>
+</div>
+</div>
+<script>
+fetch('laporan.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{const d=j.dashboard||j;const t=d.total??70,pr=d.in_progress??3,dn=d.done??66,td=d.todo??1;document.getElementById('cTotal').textContent=t;document.getElementById('cProg').textContent=pr;document.getElementById('cDone').textContent=dn;document.getElementById('cTodo').textContent=td;document.getElementById('donutTotal').textContent=t;document.getElementById('dTodo').textContent=td;document.getElementById('dProg').textContent=pr;document.getElementById('dDone').textContent=dn;}).catch(()=>{});
+</script>
+</body>
+</html>

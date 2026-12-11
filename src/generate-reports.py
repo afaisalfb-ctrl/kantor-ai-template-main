@@ -1,6 +1,6 @@
 import json, glob, datetime, re
 from pathlib import Path
-BASE = Path("/Users/a.faisal/Downloads/kantor-ai-template-main/src")
+BASE = Path("/Users/a.faisal/kantor-ai-template-main/src")
 HIST_DIR = Path("/Users/a.faisal/.hermes/profiles/data-analyst/reports/jira-sprint6")
 full_files = sorted(glob.glob(str(HIST_DIR / "*-full.json")))
 latest_full = full_files[-1] if full_files else None
@@ -19,7 +19,7 @@ for f in hist_files:
     if mm: hist_dates.append(mm.group(1))
 def build(periode, total_hari, total_issue, note):
     return {
-        "faisal": {"ringkasan": f"Proyek SCRUM {periode}: {total_issue} issue dari Jira {jira_date} - Done {done}/59 (94.9%). {note}", "menunggu": [f"Review {total_issue} issue SCRUM - {periode}"], "angka": [{"label": "Total issue", "nilai": f"{total_issue} issue"}, {"label": "Done", "nilai": f"{done} issue"}, {"label": "To Do", "nilai": f"{todo} issue"}, {"label": "In Progress", "nilai": f"{inprog} issue"}, {"label": "Data Jira", "nilai": f"{len(hist_dates)} file harian"}, {"label": "Periode", "nilai": f"{total_hari} hari"}]},
+        "faisal": {"ringkasan": f"Proyek SCRUM {periode}: {total_issue} issue dari Jira {jira_date} - Done {done}/{total_issue} ({done*100//total_issue if total_issue else 0}%). {note}", "menunggu": [f"Review {total_issue} issue SCRUM - {periode}"], "angka": [{"label": "Total issue", "nilai": f"{total_issue} issue"}, {"label": "Done", "nilai": f"{done} issue"}, {"label": "To Do", "nilai": f"{todo} issue"}, {"label": "In Progress", "nilai": f"{inprog} issue"}, {"label": "Data Jira", "nilai": f"{len(hist_dates)} file harian"}, {"label": "Periode", "nilai": f"{total_hari} hari"}]},
         "ina": {"ringkasan": f"PM - Jira {jira_date}: {total_issue} issue SCRUM, {done} Done, {todo} To Do, {inprog} In Progress.", "menunggu": ["Cek data Jira hari ini"], "angka": [{"label": "Data Jira", "nilai": f"{jira_date}"}]},
         "budi": {"ringkasan": f"IT Dev - {inprog} In Progress, {todo} To Do, {done} Done dari Jira.", "menunggu": ["Review hasil development hari ini"], "angka": [{"label": "Task dev", "nilai": f"{total_issue} task"}]},
         "ian": {"ringkasan": "Design - Belum ada issue Design di Jira SCRUM latest Unassigned.", "menunggu": ["Mapping assignee Jira ke agen Design"], "angka": [{"label": "Desain selesai", "nilai": "0 - belum ter-mapping"}]},

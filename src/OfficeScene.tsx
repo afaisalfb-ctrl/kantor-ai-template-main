@@ -276,7 +276,6 @@ export default function OfficeScene({ desks, night, boardCount, anchors, boardAn
       box(0.66, 0.44, 0.05, trimM, x - 0.05, 1.12, z - 0.22 * F);
       const screen = box(0.6, 0.36, 0.01, mat('#1b1330', 'layar', '#000000'), x - 0.05, 1.12, z - 0.19 * F);
       box(0.08, 0.16, 0.08, trimM, x - 0.05, 0.9, z - 0.22 * F);
-      if (d.desk.room === 'bizdev') box(0.36, 0.26, 0.04, trimM, x + 0.45, 1.02, z - 0.12 * F).rotation.set(0, -0.5, 0);
       box(0.52, 0.02, 0.18, mat('#efe9f6', 'kertas'), x - 0.05, 0.83, z + 0.08 * F);
       add(cyl(0.06, 0.05, 0.12, mat(d.desk.color, 'pot')), x + 0.5, 0.88, z + 0.15 * F);
       const book = box(0.34, 0.06, 0.26, mat('#f3355b', 'buku'), x + 0.32, 0.86, z + 0.12 * F);

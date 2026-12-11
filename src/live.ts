@@ -13,16 +13,25 @@ export const taskOwner = (task: Task) => {
   if (!task.assignee) return undefined;
   return NAME_TO_KEY[task.assignee];
 };
-const toWorking = (status?: string) => {
-  if (status === 'running' || status === 'working' || status === 'review') return 'working';
-  return 'idle';
+const LABEL: Record<string, [string, string]> = {
+  working: ['kerja', 'Sedang bekerja'],
+  running: ['kerja', 'Sedang bekerja'],
+  review: ['kerja', 'Sedang review'],
+  waiting: ['siaga', 'Menunggu'],
+  blocked: ['siaga', 'Terblokir'],
+  done: ['siaga', 'Baru selesai tugas'],
+  completed: ['siaga', 'Baru selesai tugas'],
+  idle: ['siaga', 'Siaga'],
+  offline: ['siaga', 'Offline'],
 };
 export function liveDesks(teams: Team[] | null, tasks: Task[] | null, hari = 1, time = '12:00') {
   return officeDesks(hari, time).map((d) => {
     const profile = profiles[d.agen.key];
     const rawStatus = teams?.find((team) => team.profile === profile)?.status;
-    const status = toWorking(rawStatus);
-    const doing: Doing = { activity: status === 'working' ? 'kerja' : 'siaga', label: !profile ? 'Belum ada profil Hermes' : status === 'working' ? 'Sedang bekerja' : rawStatus === 'done' ? 'Baru selesai tugas' : status === 'idle' ? 'Siaga' : rawStatus ?? 'Status tidak tersedia' };
+    const [activity, label] = !profile
+      ? (['siaga', 'Belum ada profil Hermes'] as [string, string])
+      : (LABEL[rawStatus ?? ''] ?? (['siaga', rawStatus ?? 'Status tidak tersedia'] as [string, string]));
+    const doing: Doing = { activity: activity as Doing['activity'], label };
     const assigned = tasks?.filter((task) => d.agen.key === 'faisal' || taskOwner(task) === d.agen.key) ?? [];
     return { ...d, doing, bubble: assigned.find((task) => task.status === 'in_progress' || task.status === 'running')?.title ?? assigned.find((t) => t.status === 'done')?.title ?? d.bubble, waiting: d.waiting, urgent: d.urgent, tasks: assigned };
   });

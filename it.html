@@ -1,0 +1,162 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2685.6">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="id"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1">&lt;meta charset="UTF-8"&gt;</p>
+<p class="p1">&lt;title&gt;AI AGENT VIRTUAL HUB - 5 Hermes Agent&lt;/title&gt;</p>
+<p class="p1">&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>body { margin:0; overflow:hidden; font-family: sans-serif; background:#050a14; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>#ui { position:fixed; top:15px; left:15px; color:white; background:rgba(0,0,0,.65); padding:12px 16px; border-radius:12px; z-index:10; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>#ui h2 { margin:0; color:#00e5ff; font-size:18px; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>#ui p { margin:4px 0 0; font-size:12px; opacity:.8; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>#chat { position:fixed; bottom:15px; left:15px; right:15px; display:flex; gap:8px; z-index:10; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>#chat select { padding:12px; border-radius:10px; border:none; background:#1a2a44; color:white; outline:none; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>#chat input { flex:1; padding:12px; border-radius:10px; border:none; outline:none; background:#111c2e; color:white; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>#chat button { padding:12px 20px; border-radius:10px; border:none; background:#00e5ff; font-weight:bold; cursor:pointer; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>#agentStatus { position:fixed; top:15px; right:15px; background:rgba(0,0,0,.65); color:white; padding:12px; border-radius:12px; font-size:12px; z-index:10; line-height:1.8; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.dot { color:#00ff88; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>#log { position:fixed; bottom:70px; left:15px; max-width:350px; background:rgba(0,0,0,.6); color:#00e5ff; padding:10px; border-radius:10px; font-size:12px; z-index:10; }</p>
+<p class="p1">&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body&gt;</p>
+<p class="p1">&lt;div id="ui"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;h2&gt;🤖 AI AGENT VIRTUAL HUB&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;p&gt;WASD = Jalan | Mouse = Lihat | 5 Agent Hermes Aktif&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;p&gt;Hermes Engine: &lt;b&gt;Connected&lt;/b&gt; | Mode: 5 Agent&lt;/p&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;div id="agentStatus"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;b&gt;👥 5 AGENT STATUS&lt;/b&gt;&lt;br&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;span class="dot"&gt;●&lt;/span&gt; Hermes-01 Resepsionis : Lobby&lt;br&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;span class="dot"&gt;●&lt;/span&gt; Hermes-02 Coder : Workstation&lt;br&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;span class="dot"&gt;●&lt;/span&gt; Hermes-03 Marketing : Workstation&lt;br&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;span class="dot"&gt;●&lt;/span&gt; Hermes-04 Manager : Strategy Room&lt;br&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;span class="dot"&gt;●&lt;/span&gt; Hermes-05 Support : Customer Area</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;div id="log"&gt;💬 System: 5 Hermes Agent sudah online dan mulai bekerja...&lt;/div&gt;</p>
+<p class="p1">&lt;div id="chat"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;select id="targetAgent"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;option value="all"&gt;Chat ke Semua&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;option value="Hermes-01 Resepsionis"&gt;01 - Resepsionis&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;option value="Hermes-02 Coder"&gt;02 - Coder&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;option value="Hermes-03 Marketing"&gt;03 - Marketing&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;option value="Hermes-04 Manager"&gt;04 - Manager&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;option value="Hermes-05 Support"&gt;05 - Support&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/select&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;input id="msg" placeholder="Tanya ke Hermes Agent... contoh: 'Halo, lagi ngapain?'"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;button onclick="sendToHermes()"&gt;Kirim&lt;/button&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"&gt;&lt;/script&gt;</p>
+<p class="p1">&lt;script&gt;</p>
+<p class="p1">// ===== 1. SCENE KANTOR 3D =====</p>
+<p class="p1">const scene = new THREE.Scene();</p>
+<p class="p1">scene.background = new THREE.Color(0x050a14);</p>
+<p class="p1">scene.fog = new THREE.Fog(0x050a14, 20, 60);</p>
+<p class="p1">const camera = new THREE.PerspectiveCamera(75, innerWidth/innerHeight, 0.1, 100);</p>
+<p class="p1">camera.position.set(0, 3.5, 12);</p>
+<p class="p1">const renderer = new THREE.WebGLRenderer({antialias:true});</p>
+<p class="p1">renderer.setSize(innerWidth, innerHeight);</p>
+<p class="p1">document.body.appendChild(renderer.domElement);</p>
+<p class="p2"><br></p>
+<p class="p1">const floor = new THREE.Mesh(new THREE.PlaneGeometry(44, 32), new THREE.MeshBasicMaterial({color:0x0a1628}));</p>
+<p class="p1">floor.rotation.x = -Math.PI/2; scene.add(floor);</p>
+<p class="p1">const wallMat = new THREE.MeshBasicMaterial({color:0x111c2e});</p>
+<p class="p1">function wall(w,h,d,x,y,z){ const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d), wallMat); m.position.set(x,y,z); scene.add(m); }</p>
+<p class="p1">wall(44,4,0.3, 0,2,-16); wall(44,4,0.3, 0,2,16); wall(0.3,4,32, -22,2,0); wall(0.3,4,32, 22,2,0);</p>
+<p class="p2"><br></p>
+<p class="p1">// Area Kantor - 5 Zona</p>
+<p class="p1">function zone(x,z,w,d,color,label){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const m = new THREE.Mesh(new THREE.PlaneGeometry(w,d), new THREE.MeshBasicMaterial({color}));</p>
+<p class="p1"><span class="Apple-converted-space">  </span>m.rotation.x = -Math.PI/2; m.position.set(x,0.05,z); scene.add(m);</p>
+<p class="p1">}</p>
+<p class="p1">zone(-14,10, 10,7, 0x1a2a00, "LOBBY"); // Resepsionis</p>
+<p class="p1">zone(-8,-6, 10,7, 0x002a33, "CODER"); // Coder</p>
+<p class="p1">zone(8,-6, 10,7, 0x331a2a, "MARKETING"); // Marketing</p>
+<p class="p1">zone(0,-12, 14,6, 0x1a2a1a, "STRATEGY"); // Manager</p>
+<p class="p1">zone(14,10, 10,7, 0x2a1a00, "CUSTOMER"); // Support</p>
+<p class="p2"><br></p>
+<p class="p1">function desk(x,z,color=0x00e5ff){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const d = new THREE.Mesh(new THREE.BoxGeometry(3,0.2,1.5), new THREE.MeshBasicMaterial({color:0x1a2a44}));</p>
+<p class="p1"><span class="Apple-converted-space">  </span>d.position.set(x,1,z); scene.add(d);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const screen = new THREE.Mesh(new THREE.PlaneGeometry(2,1), new THREE.MeshBasicMaterial({color}));</p>
+<p class="p1"><span class="Apple-converted-space">  </span>screen.position.set(x,2,z-0.5); scene.add(screen);</p>
+<p class="p1">}</p>
+<p class="p1">desk(-14,10,0xffaa00); desk(-8,-6,0x00e5ff); desk(8,-6,0xff00aa); desk(0,-12,0x00ff88); desk(14,10,0xffcc00);</p>
+<p class="p2"><br></p>
+<p class="p1">// ===== 2. 5 AI AGENT HERMES =====</p>
+<p class="p1">function createAgent(id, name, color, x, z, persona, job){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const group = new THREE.Group();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const body = new THREE.Mesh(new THREE.CapsuleGeometry(0.5,1,4,8), new THREE.MeshBasicMaterial({color}));</p>
+<p class="p1"><span class="Apple-converted-space">  </span>body.position.y=1; group.add(body);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const head = new THREE.Mesh(new THREE.SphereGeometry(0.4,16,16), new THREE.MeshBasicMaterial({color:0xffffff}));</p>
+<p class="p1"><span class="Apple-converted-space">  </span>head.position.y=2.2; group.add(head);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>// Label nama di atas kepala (pakai sprite sederhana)</p>
+<p class="p1"><span class="Apple-converted-space">  </span>group.position.set(x,0,z);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>group.userData = {id, name, persona, job, home:{x,z}, target:{x,z}, speed:0.02+Math.random()*0.015, state:"Kerja"};</p>
+<p class="p1"><span class="Apple-converted-space">  </span>scene.add(group);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>return group;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">const agents = [</p>
+<p class="p1"><span class="Apple-converted-space">  </span>createAgent("01", "Hermes-01 Resepsionis", 0xffaa00, -14, 10, "Kamu resepsionis ramah di AI Agent Hub, sapa tamu, arahkan tamu", "Menyapa tamu di Lobby"),</p>
+<p class="p1"><span class="Apple-converted-space">  </span>createAgent("02", "Hermes-02 Coder", 0x00e5ff, -8, -6, "Kamu AI Coder Hermes, jago Python, lagi debug kode dan bikin fitur", "Coding &amp; Debug"),</p>
+<p class="p1"><span class="Apple-converted-space">  </span>createAgent("03", "Hermes-03 Marketing", 0xff00aa, 8, -6, "Kamu AI Marketing Hermes, jago bikin konten dan strategi viral", "Bikin Konten"),</p>
+<p class="p1"><span class="Apple-converted-space">  </span>createAgent("04", "Hermes-04 Manager", 0x00ff88, 0, -12, "Kamu AI Manager Hermes, pantau semua agent, bikin laporan", "Monitoring Tim"),</p>
+<p class="p1"><span class="Apple-converted-space">  </span>createAgent("05", "Hermes-05 Support", 0xffcc00, 14, 10, "Kamu AI Support Hermes, ramah, jawab keluhan customer dengan cepat", "Layani Customer"),</p>
+<p class="p1">];</p>
+<p class="p2"><br></p>
+<p class="p1">// Agent jalan sendiri + balik ke zona kerjanya</p>
+<p class="p1">function moveAgents(){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>agents.forEach(a=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const u = a.userData;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const dx = u.target.x - a.position.x;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const dz = u.target.z - a.position.z;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const dist = Math.sqrt(dx*dx+dz*dz);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(dist &lt; 0.5){</p>
+<p class="p1"><span class="Apple-converted-space">      </span>// 70% balik ke zona kerja, 30% jalan-jalan (ke meeting / lobby)</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if(Math.random() &lt; 0.7){</p>
+<p class="p1"><span class="Apple-converted-space">        </span>u.target = {x: u.home.x + (Math.random()*3-1.5), z: u.home.z + (Math.random()*2-1)};</p>
+<p class="p1"><span class="Apple-converted-space">        </span>u.state = "Kerja";</p>
+<p class="p1"><span class="Apple-converted-space">      </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>u.target = {x: (Math.random()*30-15), z: (Math.random()*22-11)};</p>
+<p class="p1"><span class="Apple-converted-space">        </span>u.state = "Jalan / Meeting";</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>a.position.x += dx/dist * u.speed;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>a.position.z += dz/dist * u.speed;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>a.rotation.y = Math.atan2(dx,dz);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>// Efek naik-turun dikit biar keliatan hidup</p>
+<p class="p1"><span class="Apple-converted-space">    </span>a.position.y = Math.sin(Date.now()*0.003 + u.id*2) * 0.05;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>});</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">// ===== 3. KONTROL PLAYER =====</p>
+<p class="p1">const keys = {};</p>
+<p class="p1">addEventListener('keydown', e=&gt; keys[e.key.toLowerCase()]=true);</p>
+<p class="p1">addEventListener('keyup', e=&gt; keys[e.key.toLowerCase()]=false);</p>
+<p class="p1">function movePlayer(){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(keys['w']) camera.position.z -= 0.15;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(keys['s']) camera.position.z += 0.15;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(keys['a']) camera.position.x -= 0.15;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(keys['d']) camera.position.x += 0.15;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">// ===== 4. SAMBUNG KE HERMES - 5 AGENT =====</p>
+<p class="p1">const HERMES_CONFIG = {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>// GANTI</p>
+</body>
+</html>

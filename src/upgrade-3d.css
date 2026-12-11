@@ -1,0 +1,27 @@
+/* UPGRADE 3D v2 - nargetin class ASLI: .ko-* - 11 Dec 2026 */
+.ko{background:radial-gradient(130% 90% at 50% 0%, #f8fafc 0%, #eef2f7 55%, #e2e8f0 100%)!important}
+.ko[data-night]{background:radial-gradient(130% 90% at 50% 0%, #1e293b 0%, #0f172a 100%)!important}
+/* Brand Kantor Faisal kiri atas -> glass putih kayak mockup */
+.ko .ko-brand{background:rgba(255,255,255,.92)!important;backdrop-filter:blur(12px);color:#0f172a!important;border:1px solid #e2e8f0!important;border-radius:16px!important;box-shadow:0 10px 30px rgba(15,23,42,.10)!important;padding:12px 16px!important}
+/* Badge LIVE SYNC -> hijau kayak di mockup */
+.ko .ko-live{background:#dcfce7!important;color:#166534!important;border:1px solid #bbf7d0!important;border-radius:999px!important;font-weight:800!important;padding:4px 10px!important;box-shadow:none!important}
+/* HUD / kartu bawah kiri -> putih 3D card */
+.ko .ko-hud{background:rgba(255,255,255,.95)!important;color:#0f172a!important;border:1px solid #e2e8f0!important;border-radius:16px!important;box-shadow:0 12px 32px rgba(15,23,42,.12)!important;padding:14px 16px!important}
+/* Nama agen / bubble -> 3D */
+.ko .ko-name,.ko .ko-bubble{background:#fff!important;color:#0f172a!important;border:1px solid #e2e8f0!important;border-radius:12px!important;box-shadow:0 8px 20px rgba(15,23,42,.10)!important}
+.ko .ko-name-act{background:#2563eb!important;color:#fff!important;border-color:#2563eb!important}
+/* Mission Board pin -> biru */
+.ko .ko-board-pin{background:#2563eb!important;color:#fff!important;border-radius:12px!important;box-shadow:0 8px 20px rgba(37,99,235,.35)!important}
+/* Tombol Gaya + jam -> glass */
+.ko .ko-gaya,.ko .ko-clock{background:rgba(255,255,255,.92)!important;color:#0f172a!important;border:1px solid #e2e8f0!important;border-radius:14px!important;box-shadow:0 8px 24px rgba(15,23,42,.10)!important}
+.ko .ko-gaya-btn{background:#fff!important;color:#0f172a!important;border:1px solid #e2e8f0!important;border-radius:10px!important}
+.ko .ko-gaya-btn:hover{background:#2563eb!important;color:#fff!important;border-color:#2563eb!important}
+/* Sheet / modal -> lebih clean */
+.ko-sheet-in{background:#fff!important;border-radius:20px!important;box-shadow:0 24px 60px rgba(15,23,42,.25)!important}
+.ko-sheet-in button{background:#2563eb!important;border-radius:12px!important}
+.ko-sheet-sum{background:#f1f5f9!important;border-radius:12px!important}
+/* Tag / dot */
+.ko .ko-tag{background:#eff6ff!important;color:#1d4ed8!important;border:1px solid #dbeafe!important;border-radius:999px!important}
+.ko .ko-dot{background:#22c55e!important}
+/* Stage 3D tetep, tapi lebih terang */
+.ko .ko-stage{background:radial-gradient(120% 90% at 50% 0%, #ffffff 0%, #eef2f7 100%)!important}
