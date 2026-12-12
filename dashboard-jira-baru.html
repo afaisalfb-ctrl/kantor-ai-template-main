@@ -59,7 +59,7 @@ h3{margin:0;font-size:16px} .sub{font-size:12px;color:#8993a4}
 <div class="user"><img src="https://i.pravatar.cc/72?img=12"><div><b>Rizky Pratama</b><small>Product Manager</small></div><span style="margin-left:auto">⋯</span></div>
 </div>
 <div class="main">
-<div class="top"><div><h2>Selamat pagi, Rizky</h2><p>Ringkasan progres tim kamu hari ini - data real dari Jira 5174</p></div><div class="actions"><input placeholder="Cari issue, proyek, atau orang..."><span>🔔</span><button class="btn" onclick="location.href=\'board.html\'">+ Buat Issue</button></div></div>
+<div class="top"><div><h2>Selamat pagi, Rizky</h2><p>Ringkasan progres tim kamu hari ini - data real dari Jira 5174</p></div><div class="actions"><input placeholder="Cari issue, proyek, atau orang..."><span>🔔</span><button class="btn" onclick="goBoard()">+ Buat Issue</button></div></div>
 <div class="cards">
 <div class="card stat"><div class="icon" style="background:#eaf0ff">📄</div><small>Total Issue</small><div><b id="cTotal">70</b> <span class="up g">↗ +5.2%</span></div><div class="sub">dari sprint lalu</div><svg class="spark" width="100%" height="28"><polyline points="0,20 30,14 60,16 90,8 120,10 150,4" fill="none" stroke="#0052cc" stroke-width="2"/></svg></div>
 <div class="card stat"><div class="icon" style="background:#e6f4ea">🔵</div><small>Sedang Dikerjakan</small><div><b id="cProg">3</b> <span class="up g">↗ +2.4%</span></div><div class="sub">In Progress</div><svg class="spark" width="100%" height="28"><polyline points="0,22 30,18 60,20 90,12 120,14 150,6" fill="none" stroke="#16a34a" stroke-width="2"/></svg></div>
@@ -90,15 +90,15 @@ h3{margin:0;font-size:16px} .sub{font-size:12px;color:#8993a4}
 <div class="act"><span class="dot" style="background:#dcfce7">✓</span><div><b>Dimas menyelesaikan WEB-131</b><small>1 jam lalu</small></div></div>
 <div class="act"><span class="dot" style="background:#e0e7ff">↔</span><div><b>Sarah memindahkan WEB-140 ke In Review</b><small>3 jam lalu</small></div></div>
 <div class="act"><span class="dot" style="background:#fce7f3">🏆</span><div><b>Tim menyelesaikan Sprint 23</b><small>Kemarin</small></div></div>
-<div class="sprint"><b>🚀 Sprint Goal</b><div style="font-size:28px;font-weight:800">92% tercapai!</div><p style="font-size:12px;opacity:.9">Tersisa 3 hari lagi untuk Sprint 24</p><div style="background:rgba(255,255,255,.3);height:8px;border-radius:20px"><div style="background:#fff;height:8px;width:92%;border-radius:20px"></div></div><button onclick="location.href=\'scrum.html\'">Lihat Detail Sprint</button></div></div></div>
+<div class="sprint"><b>🚀 Sprint Goal</b><div style="font-size:28px;font-weight:800">92% tercapai!</div><p style="font-size:12px;opacity:.9">Tersisa 3 hari lagi untuk Sprint 24</p><div style="background:rgba(255,255,255,.3);height:8px;border-radius:20px"><div style="background:#fff;height:8px;width:92%;border-radius:20px"></div></div><button onclick="goScrum()">Lihat Detail Sprint</button></div></div></div>
 </div>
 </div>
 <script>
 fetch('laporan.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{const d=j.dashboard||j;const t=d.total??70,pr=d.in_progress??3,dn=d.done??66,td=d.todo??1;document.getElementById('cTotal').textContent=t;document.getElementById('cProg').textContent=pr;document.getElementById('cDone').textContent=dn;document.getElementById('cTodo').textContent=td;document.getElementById('donutTotal').textContent=t;document.getElementById('dTodo').textContent=td;document.getElementById('dProg').textContent=pr;document.getElementById('dDone').textContent=dn;}).catch(()=>{});
 </script>
 <script>
-function goUpgrade(){ alert('Upgrade ke Premium - hubungi admin untuk aktivasi.'); }
-function toast(m){ alert(m); }
+function goUpgrade(){ __toast('Upgrade ke Premium - hubungi admin untuk aktivasi.'); }
+function toast(m){ __toast(m); }
 </script>
-</body>
+<style>#__toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:10px 16px;border-radius:8px;z-index:9999;font-size:14px;display:none}#viewLabel{font-weight:700}</style><div id="__toast"></div><script>function __toast(m){var t=document.getElementById("__toast");t.textContent=m;t.style.display="block";setTimeout(function(){t.style.display="none"},2000)}function __viewLabel(){var n=document.getElementById("viewLabel");if(!n){n=document.createElement("div");n.id="viewLabel";n.style.cssText="padding:8px 12px;background:#eef;border-radius:8px;margin:8px 0";document.body.prepend(n)}return n}</script><script>function goBoard(){location.href='board.html'}function goScrum(){location.href='scrum.html'}function goUpgrade(){__toast('Upgrade ke Premium - hubungi admin')}</script></body>
 </html>

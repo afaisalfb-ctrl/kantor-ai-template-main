@@ -81,5 +81,24 @@ function save(){localStorage.setItem('board',document.querySelector('.board').in
 try{const saved=localStorage.getItem('board'); if(saved){document.querySelector('.board').innerHTML=saved;}}catch(e){}
 updateCount();
 </script>
-</body>
+<style>#__toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:10px 16px;border-radius:8px;z-index:9999;font-size:14px;display:none}#viewLabel{font-weight:700}</style><div id="__toast"></div><script>function __toast(m){var t=document.getElementById("__toast");t.textContent=m;t.style.display="block";setTimeout(function(){t.style.display="none"},2000)}function __viewLabel(){var n=document.getElementById("viewLabel");if(!n){n=document.createElement("div");n.id="viewLabel";n.style.cssText="padding:8px 12px;background:#eef;border-radius:8px;margin:8px 0";document.body.prepend(n)}return n}</script><script>
+
+let _o2=openAdd; openAdd=function(a){let n=document.getElementById('viewLabel');if(!n){n=document.createElement('div');n.id='viewLabel';document.body.prepend(n)}n.textContent='Modal Tambah: '+a+' - '+new Date().toLocaleTimeString();return _o2(a)};
+let _c2=closeModal; closeModal=function(){let n=document.getElementById('viewLabel');if(!n){n=document.createElement('div');n.id='viewLabel';document.body.prepend(n)}n.textContent='Modal ditutup - '+new Date().toLocaleTimeString();return _c2()};
+let _d2=deleteCard; deleteCard=function(){let n=document.getElementById('viewLabel');if(!n){n=document.createElement('div');n.id='viewLabel';document.body.prepend(n)}n.textContent='Card dihapus - '+new Date().toLocaleTimeString();return _d2.apply(this,arguments)};
+
+</script><script>
+
+window.__cnt=(window.__cnt||0);
+function __bump(msg){window.__cnt++;let n=document.getElementById('viewLabel');if(!n){n=document.createElement('div');n.id='viewLabel';document.body.prepend(n)}n.textContent=msg+' '+'!'.repeat(window.__cnt)+' '+Date.now();n.style.cssText='padding:8px;background:#eef;border-radius:8px;margin:8px 0;font-weight:700';}
+document.querySelectorAll('button,a,span,div').forEach(el=>{if(el.textContent.trim()==='+' && !el.getAttribute('onclick')){el.style.cursor='pointer';el.addEventListener('click',()=>{__bump('Tambah item');let d=document.createElement('div');d.textContent='➕ Item baru - '+Date.now();d.style.cssText='padding:8px;background:#f0fdf4;border:1px dashed #22c55e;border-radius:8px;margin:6px 0';el.after(d)})}});
+
+let _o3=openAdd; openAdd=function(a){__bump('Modal Tambah '+a);return _o3(a)};
+let _c3=closeModal; closeModal=function(){__bump('Modal ditutup');return _c3()};
+let _d3=deleteCard; deleteCard=function(){__bump('Card dihapus');return _d3.apply(this,arguments)};
+
+</script><script>
+window.__cnt=window.__cnt||0;
+document.addEventListener('click',function(e){window.__cnt++;let n=document.getElementById('viewLabel');if(!n){n=document.createElement('div');n.id='viewLabel';document.body.prepend(n)}n.textContent='Klik: '+(e.target.innerText||'').trim().slice(0,30)+' #'+window.__cnt+' '+'!'.repeat(window.__cnt);});
+</script></body>
 </html>
