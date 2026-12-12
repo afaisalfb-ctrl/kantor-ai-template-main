@@ -36,7 +36,7 @@
 <a href="tim.html">👥 Tim</a>
 </div>
 <div class="main">
-<div class="top"><h2>SCRUM Board</h2><span style="color:#6b778c">Sprint 24 • Web App Revamp</span><input id="q" placeholder="🔍 Cari issue..." oninput="filterCards()"><button class="pill on">Semua</button><button class="pill" onclick="filterPri('H')">🔴 High</button><button class="pill" onclick="filterPri('M')">🟡 Medium</button><span style="margin-left:auto">👤👤👤 <button class="btn" onclick="openAdd('todo')">+ Buat Issue</button></span></div>
+<div class="top"><h2>SCRUM Board</h2><span style="color:#6b778c">Sprint 24 • Web App Revamp</span><input id="q" placeholder="🔍 Cari issue..." oninput="filterCards()"><button class="pill on" onclick="filterPri('all')">Semua</button><button class="pill" onclick="filterPri('H')">🔴 High</button><button class="pill" onclick="filterPri('M')">🟡 Medium</button><span style="margin-left:auto">👤👤👤 <button class="btn" onclick="openAdd('todo')">+ Buat Issue</button></span></div>
 <div style="font-size:13px;color:#6b778c;margin-top:8px">Seret kartu pindah kolom • Klik kartu buat lihat detail • <span id="count"></span></div>
 <div class="board">
 <div class="col" data-col="todo" ondragover="event.preventDefault()" ondrop="drop(event,'todo')"><h3>🔵 To Do <span id="c-todo">1</span></h3><div id="todo">
@@ -53,20 +53,32 @@
 </div><button class="add" onclick="openAdd('done')">+ Add Card</button></div>
 </div>
 </div>
-<div class="modal" id="modal"><div class="box"><h3 id="mTitle">Detail Issue</h3><div id="mBody" style="font-size:14px;line-height:1.6"></div><input id="mInput" placeholder="Judul issue baru..."><select id="mPri"><option value="M">Medium</option><option value="H">High</option><option value="L">Low</option></select><select id="mCol"><option value="todo">To Do</option><option value="prog">In Progress</option><option value="review">In Review</option><option value="done">Done</option></select><div style="display:flex;gap:8px;margin-top:10px"><button class="btn" onclick="saveCard()">Simpan</button><button class="pill" onclick="closeModal()">Tutup</button><button class="pill" onclick="deleteCard()" style="color:#dc2626">Hapus</button></div></div></div>
+<div class="modal" id="modal"><div class="box"><h3 id="mTitle">Detail Issue</h3><div id="mBody" style="font-size:14px;line-height:1.6"></div><input id="mInput" placeholder="Judul issue baru..."><select id="mPri"><option value="M">Medium</option><option value="H">High</option><option value="L">Low</option></select><select id="mCol"><option value="todo">To Do</option><option value="prog">In Progress</option><option value="review">In Review</option><option value="done">Done</option></select><div style="display:flex;gap:8px;margin-top:10px"><button class="btn" onclick="saveCard()">Simpan</button><button class="pill" onclick="closeModal()">Tutup</button><button class="pill" id="deleteCardButton" onclick="deleteCard()" style="color:#dc2626">Hapus</button></div></div></div>
 <script>
 let dragged=null,curCard=null,curCol='todo',mode='view',next=143;
 function drag(e){dragged=e.target.closest('.card');dragged.classList.add('drag')}
 function drop(e,col){e.preventDefault();if(!dragged)return;document.getElementById(col).appendChild(dragged);dragged.classList.remove('drag');dragged=null;updateCount();save()}
-function openDetail(el){curCard=el;mode='view';document.getElementById('mTitle').textContent=el.querySelector('.key').textContent+' - Detail';document.getElementById('mBody').innerHTML='<b>'+el.querySelector('b').textContent+'</b><br>'+el.querySelector('.meta').textContent+'<br>Priority: '+el.dataset.pri+'<br>Status: '+el.parentElement.id;document.getElementById('mInput').style.display='none';document.getElementById('modal').classList.add('open')}
+function openDetail(el){curCard=el;mode='view';document.getElementById('mTitle').textContent=el.querySelector('.key').textContent+' - Detail';document.getElementById('mBody').innerHTML='<b>'+el.querySelector('b').textContent+'</b><br>'+el.querySelector('.meta').textContent+'<br>Priority: '+el.dataset.pri+'<br>Status: '+el.parentElement.id;document.getElementById('mInput').style.display='block';document.getElementById('mInput').value=el.querySelector('b').textContent;document.getElementById('mPri').value=el.dataset.pri;document.getElementById('mCol').value=el.parentElement.id;document.getElementById('modal').classList.add('open')}
 function openAdd(col){curCol=col;mode='add';document.getElementById('mTitle').textContent='Buat Issue Baru - '+col;document.getElementById('mBody').innerHTML='';document.getElementById('mInput').style.display='block';document.getElementById('mInput').value='';document.getElementById('mCol').value=col;document.getElementById('modal').classList.add('open')}
 function closeModal(){document.getElementById('modal').classList.remove('open')}
-function saveCard(){if(mode==='add'){const t=document.getElementById('mInput').value||'Issue baru';const pri=document.getElementById('mPri').value;const col=document.getElementById('mCol').value;const d=document.createElement('div');d.className='card';d.draggable=true;d.dataset.pri=pri;d.setAttribute('ondragstart','drag(event)');d.setAttribute('onclick','openDetail(this)');d.innerHTML='<div><span class="key">WEB-'+(next++)+'</span> <span class="p '+pri+'">'+(pri==='H'?'High':pri==='L'?'Low':'Medium')+'</span></div><b>'+t+'</b><div class="meta">UI/UX • Hari ini</div>';document.getElementById(col).appendChild(d);}closeModal();updateCount();save()}
+function saveCard(){
+if(mode==='view' && curCard){
+  const t=document.getElementById('mInput').value||curCard.querySelector('b').textContent;
+  const pri=document.getElementById('mPri').value;
+  const col=document.getElementById('mCol').value;
+  curCard.querySelector('b').textContent=t;
+  curCard.dataset.pri=pri;
+  const badge=curCard.querySelector('.p'); if(badge){badge.className='p '+pri; badge.textContent=(pri==='H'?'High':pri==='L'?'Low':pri==='D'?'Done':'Medium');}
+  document.getElementById(col).appendChild(curCard);
+}
+if(mode==='add'){const t=document.getElementById('mInput').value||'Issue baru';const pri=document.getElementById('mPri').value;const col=document.getElementById('mCol').value;const d=document.createElement('div');d.className='card';d.draggable=true;d.dataset.pri=pri;d.setAttribute('ondragstart','drag(event)');d.setAttribute('onclick','openDetail(this)');d.innerHTML='<div><span class="key">WEB-'+(next++)+'</span> <span class="p '+pri+'">'+(pri==='H'?'High':pri==='L'?'Low':'Medium')+'</span></div><b>'+t+'</b><div class="meta">UI/UX • Hari ini</div>';document.getElementById(col).appendChild(d);}closeModal();updateCount();save()}
 function deleteCard(){if(curCard&&confirm('Hapus kartu ini?')){curCard.remove();updateCount();save()}closeModal()}
 function filterCards(){const q=document.getElementById('q').value.toLowerCase();document.querySelectorAll('.card').forEach(c=>{c.style.display=c.textContent.toLowerCase().includes(q)?'block':'none'})}
-function filterPri(p){document.querySelectorAll('.card').forEach(c=>{c.style.display=(p==='all'||c.dataset.pri===p)?'block':'none'})}
+function filterPri(p){document.querySelectorAll('.pill').forEach(b=>b.classList.remove('on')); if(event&&event.target) event.target.classList.add('on'); document.querySelectorAll('.card').forEach(c=>{c.style.display=(p==='all'||c.dataset.pri===p)?'block':'none'})}
 function updateCount(){['todo','prog','review','done'].forEach(c=>{document.getElementById('c-'+c).textContent=document.getElementById(c).querySelectorAll('.card').length});document.getElementById('count').textContent='Total '+document.querySelectorAll('.card').length+' kartu'}
 function save(){localStorage.setItem('board',document.querySelector('.board').innerHTML)}
+// LOAD - restore board dari localStorage
+try{const saved=localStorage.getItem('board'); if(saved){document.querySelector('.board').innerHTML=saved;}}catch(e){}
 updateCount();
 </script>
 </body>
