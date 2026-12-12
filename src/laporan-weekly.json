@@ -1,17 +1,17 @@
 {
   "faisal": {
-    "ringkasan": "Head PMO - Jira 2026-12-11: 62 issue, 60 Done (96.8%). Data Jira real dari 5174.",
+    "ringkasan": "Head PMO - Jira 2026-12-12: 54 issue, 52 Done (96.3%). Data Jira real dari 5174.",
     "menunggu": [
-      "Status: working - update 2026-12-11"
+      "Status: working - update 2026-12-12"
     ],
     "angka": [
       {
         "label": "Total issue",
-        "nilai": "62 issue"
+        "nilai": "54 issue"
       },
       {
         "label": "Done",
-        "nilai": "60 issue (96.8%)"
+        "nilai": "52 issue (96.3%)"
       },
       {
         "label": "To Do",
@@ -23,11 +23,11 @@
       },
       {
         "label": "Faisal Done",
-        "nilai": "60 tugas"
+        "nilai": "52 tugas"
       },
       {
         "label": "Faisal Total",
-        "nilai": "62 tugas"
+        "nilai": "54 tugas"
       },
       {
         "label": "Periode",
@@ -40,18 +40,18 @@
     ]
   },
   "ina": {
-    "ringkasan": "PM - Jira 2026-12-11: 62 issue SCRUM, 60 Done, 1 To Do, 1 In Progress.",
+    "ringkasan": "PM - Jira 2026-12-12: 54 issue SCRUM, 52 Done, 1 To Do, 1 In Progress.",
     "menunggu": [
-      "Review 62 issue SCRUM - WEEKLY - 7 HARI TERAKHIR"
+      "Review 54 issue SCRUM - WEEKLY - 7 HARI TERAKHIR"
     ],
     "angka": [
       {
         "label": "Total issue",
-        "nilai": "62 issue"
+        "nilai": "54 issue"
       },
       {
         "label": "Done",
-        "nilai": "60 issue"
+        "nilai": "52 issue"
       },
       {
         "label": "To Do",
@@ -80,18 +80,18 @@
     ]
   },
   "jojo": {
-    "ringkasan": "PM - Jira 2026-12-11: 62 issue SCRUM, 60 Done, 1 To Do, 1 In Progress.",
+    "ringkasan": "PM - Jira 2026-12-12: 54 issue SCRUM, 52 Done, 1 To Do, 1 In Progress.",
     "menunggu": [
-      "Review 62 issue SCRUM - WEEKLY - 7 HARI TERAKHIR"
+      "Review 54 issue SCRUM - WEEKLY - 7 HARI TERAKHIR"
     ],
     "angka": [
       {
         "label": "Total issue",
-        "nilai": "62 issue"
+        "nilai": "54 issue"
       },
       {
         "label": "Done",
-        "nilai": "60 issue"
+        "nilai": "52 issue"
       },
       {
         "label": "To Do",
@@ -120,18 +120,18 @@
     ]
   },
   "ian": {
-    "ringkasan": "PM - Jira 2026-12-11: 62 issue SCRUM, 60 Done, 1 To Do, 1 In Progress.",
+    "ringkasan": "PM - Jira 2026-12-12: 54 issue SCRUM, 52 Done, 1 To Do, 1 In Progress.",
     "menunggu": [
-      "Review 62 issue SCRUM - WEEKLY - 7 HARI TERAKHIR"
+      "Review 54 issue SCRUM - WEEKLY - 7 HARI TERAKHIR"
     ],
     "angka": [
       {
         "label": "Total issue",
-        "nilai": "62 issue"
+        "nilai": "54 issue"
       },
       {
         "label": "Done",
-        "nilai": "60 issue"
+        "nilai": "52 issue"
       },
       {
         "label": "To Do",
@@ -160,18 +160,18 @@
     ]
   },
   "budi": {
-    "ringkasan": "PM - Jira 2026-12-11: 62 issue SCRUM, 60 Done, 1 To Do, 1 In Progress.",
+    "ringkasan": "PM - Jira 2026-12-12: 54 issue SCRUM, 52 Done, 1 To Do, 1 In Progress.",
     "menunggu": [
-      "Review 62 issue SCRUM - WEEKLY - 7 HARI TERAKHIR"
+      "Review 54 issue SCRUM - WEEKLY - 7 HARI TERAKHIR"
     ],
     "angka": [
       {
         "label": "Total issue",
-        "nilai": "62 issue"
+        "nilai": "54 issue"
       },
       {
         "label": "Done",
-        "nilai": "60 issue"
+        "nilai": "52 issue"
       },
       {
         "label": "To Do",
