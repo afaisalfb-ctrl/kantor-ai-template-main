@@ -19,6 +19,7 @@
 .top .actions{display:flex;gap:10px;align-items:center}.top input{padding:10px 12px;border:1px solid #dfe1e6;border-radius:8px;width:300px}.btn{background:#0052cc;color:#fff;border:0;padding:10px 14px;border-radius:8px;font-weight:700}
 .card{background:#fff;border-radius:14px;padding:16px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
 .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:16px 0}
+.filterbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:#fff;border-radius:12px;padding:12px 14px;margin:14px 0;box-shadow:0 1px 3px rgba(0,0,0,.05);font-size:13px}.filterbar input[type=date]{padding:8px 10px;border:1px solid #dfe1e6;border-radius:8px;font-size:13px}.filterbar button{border:1px solid #dfe1e6;background:#f4f5f7;padding:8px 12px;border-radius:8px;font-weight:700;cursor:pointer;font-size:13px}.filterbar button.active{background:#0052cc;color:#fff;border-color:#0052cc}.filterbar button.primary{background:#0052cc;color:#fff;border-color:#0052cc}.filterbar #filterInfo{color:#6b778c;font-size:12px;margin-left:auto}
 .stat .icon{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:20px}.stat small{color:#6b778c;font-size:13px}.stat b{font-size:28px}.up{font-size:12px;padding:3px 8px;border-radius:20px;font-weight:700}.up.g{background:#e6f4ea;color:#137333}.up.r{background:#fce8e6;color:#a50e0e}
 .spark{height:28px;margin-top:8px}
 .grid2{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:14px}
@@ -59,12 +60,14 @@ h3{margin:0;font-size:16px} .sub{font-size:12px;color:#8993a4}
 <div class="user"><img src="https://i.pravatar.cc/72?img=12"><div><b>Rizky Pratama</b><small>Product Manager</small></div><span style="margin-left:auto">⋯</span></div>
 </div>
 <div class="main">
-<div class="top"><div><h2>Selamat pagi, Rizky</h2><p>Ringkasan progres tim kamu hari ini - data real dari Jira 5174</p></div><div class="actions"><input placeholder="Cari issue, proyek, atau orang..."><span>🔔</span><button class="btn" onclick="goBoard()">+ Buat Issue</button></div></div>
+<div class="top"><div><h2>Selamat pagi, Rizky</h2><p>Ringkasan progres tim kamu hari ini - data real dari Jira 5174</p></div><div class="actions"><input id="berandaSearch" placeholder="Cari issue, proyek, atau orang..." oninput="berandaSearch(this.value)"><span>🔔</span></div></div>
+<div class="filterbar"><b>Filter Tanggal</b><label>Dari <input type="date" id="fFrom"></label><label>Sampai <input type="date" id="fTo"></label><button onclick="setQuickFilter(0,this)">Hari ini</button><button onclick="setQuickFilter(7,this)">7 Hari</button><button onclick="setQuickFilter(30,this)">30 Hari</button><button class="primary" onclick="applyDateFilter()">Terapkan</button><button onclick="resetDateFilter()">Reset</button><span id="filterInfo">Menampilkan semua tanggal</span></div>
 <div class="cards">
 <div class="card stat"><div class="icon" style="background:#eaf0ff">📄</div><small>Total Issue</small><div><b id="cTotal">70</b> <span class="up g">↗ +5.2%</span></div><div class="sub">dari sprint lalu</div><svg class="spark" width="100%" height="28"><polyline points="0,20 30,14 60,16 90,8 120,10 150,4" fill="none" stroke="#0052cc" stroke-width="2"/></svg></div>
+<div class="card stat"><div class="icon" style="background:#eaf0ff">🔵</div><small>To Do</small><div><b id="cTodo">1</b></div><div class="sub">Belum dikerjakan</div><svg class="spark" width="100%" height="28"><polyline points="0,20 30,14 60,16 90,8 120,10 150,4" fill="none" stroke="#0052cc" stroke-width="2"/></svg></div>
 <div class="card stat"><div class="icon" style="background:#e6f4ea">🔵</div><small>Sedang Dikerjakan</small><div><b id="cProg">3</b> <span class="up g">↗ +2.4%</span></div><div class="sub">In Progress</div><svg class="spark" width="100%" height="28"><polyline points="0,22 30,18 60,20 90,12 120,14 150,6" fill="none" stroke="#16a34a" stroke-width="2"/></svg></div>
 <div class="card stat"><div class="icon" style="background:#e6f4ea">✅</div><small>Selesai</small><div><b id="cDone">66</b> <span class="up g">↗ +12.8%</span></div><div class="sub">Done • minggu ini</div><svg class="spark" width="100%" height="28"><polyline points="0,20 30,16 60,10 90,12 120,6 150,4" fill="none" stroke="#16a34a" stroke-width="2"/></svg></div>
-<div class="card stat"><div class="icon" style="background:#fce8e6">⚠</div><small>Overdue</small><div><b id="cTodo">1</b> <span class="up r">↘ -0.8%</span></div><div class="sub">To Do • perlu dikerjain</div><svg class="spark" width="100%" height="28"><polyline points="0,10 30,14 60,12 90,18 120,16 150,20" fill="none" stroke="#dc2626" stroke-width="2"/></svg></div>
+<div class="card stat"><div class="icon" style="background:#fce8e6">⚠</div><small>Overdue</small><div><b id="cOverdue">0</b> <span class="up r">↘ -0.8%</span></div><div class="sub">Belum Done &amp; tanggal lewat • belum ada due_date Jira</div><svg class="spark" width="100%" height="28"><polyline points="0,10 30,14 60,12 90,18 120,16 150,20" fill="none" stroke="#dc2626" stroke-width="2"/></svg></div>
 </div>
 <div class="grid2">
 <div class="card"><div style="display:flex;justify-content:space-between"><div><h3>Grafik Burndown</h3><div class="sub">Ideal vs Aktual • Sprint 24 - Web App Revamp</div></div><span>📅 Sprint 24 ▾</span></div><svg width="100%" height="180" style="margin-top:10px"><polyline points="0,30 50,50 100,70 150,95 200,115 250,135 300,150" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5 5"/><polyline points="0,30 50,45 100,65 150,80 200,95 250,105 300,110" fill="none" stroke="#2563eb" stroke-width="3"/><polygon points="0,30 50,45 100,65 150,80 200,95 250,105 300,110 300,180 0,180" fill="#2563eb" opacity="0.08"/></svg><div style="display:flex;gap:14px;font-size:12px;color:#6b778c"><span>— Ideal</span><span style="color:#2563eb">— Aktual</span></div><p style="font-size:12px;color:#6b778c">Ideal vs Aktual - demo visual, angka kartu di atas yang real</p></div>
@@ -72,33 +75,235 @@ h3{margin:0;font-size:16px} .sub{font-size:12px;color:#8993a4}
 <div class="card"><h3>Distribusi Status</h3><div class="sub">Total Issue</div><div class="donut"></div><div style="text-align:center"><b style="font-size:28px" id="donutTotal">70</b><div class="sub">Total Issue</div></div><div class="legend"><div><span>🔵 To Do</span><b><span id="dTodo">1</span> • 1.4%</b></div><div><span>🟡 In Progress</span><b><span id="dProg">3</span> • 4.3%</b></div><div><span>🟢 Done</span><b><span id="dDone">66</span> • 94.3%</b></div></div></div>
 </div>
 <div class="grid3">
-<div class="card"><div style="display:flex;justify-content:space-between"><div><h3>SCRUM Board</h3><div class="sub">Sprint 24 • Web App Revamp</div></div><span style="font-size:13px;color:#0052cc">Lihat Semua →</span></div>
-<div class="board">
-<div class="col"><b>🔵 To Do</b><div class="task"><span class="pill" style="background:#eef2ff">WEB-142</span><br><b>Redesign halaman dashboard utama</b><br><span class="pill pillM">Medium</span> <span class="meta">UI/UX • 28 Mei</span><div style="margin-top:8px"><span class="ava" style="background:#f97316">A</span><span class="ava" style="background:#2563eb">R</span><span style="font-size:12px;color:#94a3b8"> 💬 3 📎 2</span></div></div></div>
-<div class="col"><b>🟡 In Progress</b><div class="task"><span class="pill" style="background:#eef2ff">WEB-138</span><br><b>Implementasi komponen dashboard</b><br><span class="pill pillM">Medium</span> <span class="meta">Frontend • 27 Mei</span><div style="margin-top:8px"><span class="ava" style="background:#16a34a">D</span><span style="font-size:12px;color:#94a3b8"> 💬 5 📎 1</span></div></div></div>
-<div class="col"><b>🟣 In Review</b><div class="task"><span class="pill" style="background:#eef2ff">WEB-135</span><br><b>Update design system tokens</b><br><span class="pill pillM">Medium</span> <span class="meta">Design • 26 Mei</span><div style="margin-top:8px"><span class="ava" style="background:#7c3aed">S</span><span class="ava" style="background:#ec4899">A</span><span style="font-size:12px;color:#94a3b8"> 💬 2 📎 4</span></div></div></div>
-<div class="col"><b>🟢 Done</b><div class="task"><span class="pill pillD">WEB-131</span><br><b>Setup layout dashboard baru ✓</b><br><span class="pill pillD">Done</span> <span class="meta">UI/UX • 24 Mei</span><div style="margin-top:8px"><span class="ava" style="background:#2563eb">R</span><span style="font-size:12px;color:#94a3b8"> 💬 1 📎 0</span></div></div></div>
-</div></div>
-<div><div class="card"><h3>Tugas Saya</h3>
-<div class="check2"><span class="box done">✓</span><span>Review PR untuk WEB-138</span><span class="sub" style="margin-left:auto">Hari ini</span></div>
-<div class="check2"><span class="box"></span><span>Update sprint planning Sprint 25</span><span class="sub" style="margin-left:auto">Besok</span></div>
-<div class="check2"><span class="box"></span><span>Daily standup</span><span class="sub" style="margin-left:auto">09:30</span></div>
-<div class="check2"><span class="box"></span><span>Review desain Sprint 25</span><span class="sub" style="margin-left:auto">28 Mei</span></div>
-</div>
-<div class="card" style="margin-top:14px"><h3>Aktivitas Terbaru</h3>
-<div class="act"><span class="dot" style="background:#fef3c7">💬</span><div><b>Alya membuat komentar di WEB-138</b><small>2 menit lalu</small></div></div>
-<div class="act"><span class="dot" style="background:#dcfce7">✓</span><div><b>Dimas menyelesaikan WEB-131</b><small>1 jam lalu</small></div></div>
-<div class="act"><span class="dot" style="background:#e0e7ff">↔</span><div><b>Sarah memindahkan WEB-140 ke In Review</b><small>3 jam lalu</small></div></div>
-<div class="act"><span class="dot" style="background:#fce7f3">🏆</span><div><b>Tim menyelesaikan Sprint 23</b><small>Kemarin</small></div></div>
-<div class="sprint"><b>🚀 Sprint Goal</b><div style="font-size:28px;font-weight:800">92% tercapai!</div><p style="font-size:12px;opacity:.9">Tersisa 3 hari lagi untuk Sprint 24</p><div style="background:rgba(255,255,255,.3);height:8px;border-radius:20px"><div style="background:#fff;height:8px;width:92%;border-radius:20px"></div></div><button onclick="goScrum()">Lihat Detail Sprint</button></div></div></div>
+<div><div class="sprint"><b>🚀 Sprint Goal</b><div style="font-size:28px;font-weight:800"><span id="sprintPct">92%</span> tercapai!</div><p style="font-size:12px;opacity:.9" id="sprintDays">Tersisa 3 hari lagi untuk Sprint 24</p><div style="background:rgba(255,255,255,.3);height:8px;border-radius:20px"><div id="sprintBar" style="background:#fff;height:8px;width:92%;border-radius:20px"></div></div><button onclick="goScrum()">Lihat Detail Sprint</button></div></div></div>
 </div>
 </div>
 <script>
-fetch('laporan.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{const d=j.dashboard||j;const t=d.total??70,pr=d.in_progress??3,dn=d.done??66,td=d.todo??1;document.getElementById('cTotal').textContent=t;document.getElementById('cProg').textContent=pr;document.getElementById('cDone').textContent=dn;document.getElementById('cTodo').textContent=td;document.getElementById('donutTotal').textContent=t;document.getElementById('dTodo').textContent=td;document.getElementById('dProg').textContent=pr;document.getElementById('dDone').textContent=dn;}).catch(()=>{});
+try{ var _ff=getDateFilter(); if(_ff){ var _a=document.getElementById('fFrom'); if(_a&&_ff.from) _a.value=_ff.from; var _b=document.getElementById('fTo'); if(_b&&_ff.to) _b.value=_ff.to; } }catch(e){}
+fetch('laporan.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{const d=j.dashboard||j;let t=d.total??70,pr=d.in_progress??3,dn=d.done??66,td=d.todo??1;
+  var _bs=getBoardStats();
+  if(_bs.has){ td=_bs.todo; pr=_bs.prog; dn=_bs.done; t=_bs.total; }
+  try{ if(_bs.has){ var _o=document.getElementById('cOverdue'); if(_o) _o.textContent=_bs.overdue; } }catch(e){}
+  document.getElementById('cTotal').textContent=t;document.getElementById('cProg').textContent=pr;document.getElementById('cDone').textContent=dn;document.getElementById('cTodo').textContent=td;document.getElementById('donutTotal').textContent=t;document.getElementById('dTodo').textContent=td;document.getElementById('dProg').textContent=pr;document.getElementById('dDone').textContent=dn;
+  try{
+    var legs=document.querySelectorAll('.legend b');
+    if(legs[0]) legs[0].innerHTML='<span id="dTodo">'+td+'</span> • '+(t?((td/t*100).toFixed(1)):0)+'%';
+    if(legs[1]) legs[1].innerHTML='<span id="dProg">'+pr+'</span> • '+(t?((pr/t*100).toFixed(1)):0)+'%';
+    if(legs[2]) legs[2].innerHTML='<span id="dDone">'+dn+'</span> • '+(t?((dn/t*100).toFixed(1)):0)+'%';
+  }catch(e){}
+}).catch(()=>{});
 </script>
 <script>
 function goUpgrade(){ __toast('Upgrade ke Premium - hubungi admin untuk aktivasi.'); }
 function toast(m){ __toast(m); }
 </script>
-<style>#__toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:10px 16px;border-radius:8px;z-index:9999;font-size:14px;display:none}#viewLabel{font-weight:700}</style><div id="__toast"></div><script>function __toast(m){var t=document.getElementById("__toast");t.textContent=m;t.style.display="block";setTimeout(function(){t.style.display="none"},2000)}function __viewLabel(){var n=document.getElementById("viewLabel");if(!n){n=document.createElement("div");n.id="viewLabel";n.style.cssText="padding:8px 12px;background:#eef;border-radius:8px;margin:8px 0";document.body.prepend(n)}return n}</script><script>function goBoard(){location.href='board.html'}function goScrum(){location.href='scrum.html'}function goUpgrade(){__toast('Upgrade ke Premium - hubungi admin')}</script></body>
+
+
+<script>
+(function(){
+  try{
+    var news = JSON.parse(localStorage.getItem('kantor_new_issues')||'[]');
+    if(!news.length) return;
+    // 1. Update angka setelah fetch laporan.json selesai (tunggu bentar)
+    setTimeout(function(){
+      var addTodo=0, addProg=0, addDone=0, addReview=0;
+      news.forEach(function(n){
+        if(n.col==='done') addDone++;
+        else if(n.col==='prog') addProg++;
+        else if(n.col==='review') addReview++;
+        else addTodo++;
+      });
+      function bump(id, d){ var _dl2=getBoardDelta(); if(_dl2.has) return; var el=document.getElementById(id); if(el && d){ el.textContent = (parseInt(el.textContent||'0',10)||0)+d; } }
+      bump('cTotal', news.length);
+      bump('cTodo', addTodo);
+      bump('cProg', addProg);
+      bump('cDone', addDone);
+      bump('donutTotal', news.length);
+      bump('dTodo', addTodo);
+      bump('dProg', addProg);
+      bump('dDone', addDone);
+      // Sprint Goal turun dikit karena ada issue baru belum selesai
+      // (gak diubah, biar gak bohong - goal tetap 92%, cuma totalnya nambah)
+    }, 600);
+    // 2. Masuk ke SCRUM Board yang udah ada
+    var cols = document.querySelectorAll('.board .col');
+    var map = {todo:0, prog:1, review:2, done:3};
+    news.forEach(function(n){
+      var idx = map[n.col] ?? 0;
+      var col = cols[idx];
+      if(!col) return;
+      var d = document.createElement('div');
+      d.className='task';
+      var priTxt = n.pri==='H'?'High':n.pri==='L'?'Low':'Medium';
+      var priCls = n.col==='done' ? 'pillD' : 'pillM';
+      d.innerHTML = '<span class="pill" style="background:#eef2ff">BARU</span><br><b>'+n.title+'</b><br><span class="pill '+priCls+'">'+priTxt+'</span> <span class="meta">Board • '+(n.date||'Hari ini')+(n.pic?' • PIC: '+n.pic:'')+'</span>';
+      col.appendChild(d);
+    });
+  }catch(e){}
+})();
+</script>
+
+<script>
+function berandaSearch(q){
+  q=(q||'').toLowerCase();
+  document.querySelectorAll('.card').forEach(function(c){
+    if(c.querySelector('#berandaSearch')) return;
+    c.style.display = (!q || c.textContent.toLowerCase().includes(q)) ? '' : 'none';
+  });
+}
+function goScrum(){ window.location.href='scrum.html'; }
+</script>
+
+<script>
+function updateSprintGoal(){
+  var extra=0;
+  try{ extra=JSON.parse(localStorage.getItem('kantor_new_issues')||'[]').length; }catch(e){}
+  fetch('laporan.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
+    var d=j.dashboard||j;
+    var _bsg=getBoardStats();
+    var total=_bsg.has ? _bsg.total : (d.total??70)+extra;
+    var done=_bsg.has ? _bsg.done : d.done??66;
+    var pct=total?Math.round(done/total*100):0;
+    var el=document.getElementById('sprintPct'); if(el) el.textContent=pct+'%';
+    var bar=document.getElementById('sprintBar'); if(bar) bar.style.width=pct+'%';
+    // Sprint 24: 1-14 Dec 2026
+    var end=new Date(2026,11,14); var today=new Date(); today.setHours(0,0,0,0);
+    var sisa=Math.max(0, Math.ceil((end-today)/86400000));
+    var days=document.getElementById('sprintDays');
+    if(days) days.textContent = sisa===0 ? 'Hari terakhir Sprint 24' : 'Tersisa '+sisa+' hari lagi untuk Sprint 24';
+  }).catch(function(){});
+}
+updateSprintGoal();
+</script>
+
+<script>
+function getDateFilter(){
+  try{ var f=JSON.parse(localStorage.getItem('kantor_board_filter')||'null'); if(f && (f.from||f.to)) return f; }catch(e){}
+  return null;
+}
+function parseBoardDate(meta){
+  var months={jan:0,feb:1,mar:2,apr:3,mei:4,may:4,jun:5,jul:6,agu:7,aug:7,sep:8,okt:9,oct:9,nov:10,des:11,dec:11};
+  var m=(meta||'').match(/(\d{1,2})\s+(Jan|Feb|Mar|Apr|Mei|May|Jun|Jul|Agu|Aug|Sep|Okt|Oct|Nov|Des|Dec)/i);
+  if(!m) return null;
+  return new Date(new Date().getFullYear(), months[m[2].toLowerCase().slice(0,3)], parseInt(m[1],10));
+}
+function inDateFilter(d){
+  var f=getDateFilter(); if(!f) return true; if(!d) return false;
+  var dd=new Date(d); dd.setHours(0,0,0,0);
+  if(f.from){ var a=new Date(f.from); a.setHours(0,0,0,0); if(dd<a) return false; }
+  if(f.to){ var b=new Date(f.to); b.setHours(0,0,0,0); if(dd>b) return false; }
+  return true;
+}
+function refreshBerandaFromBoard(){
+  try{
+    var s=getBoardStats(); if(!s.has) return;
+    var set=function(id,v){ var el=document.getElementById(id); if(el) el.textContent=v; };
+    set('cTotal',s.total); set('cTodo',s.todo); set('cProg',s.prog); set('cDone',s.done); set('cOverdue',s.overdue);
+    set('donutTotal',s.total); set('dTodo',s.todo); set('dProg',s.prog); set('dDone',s.done);
+    try{
+      var legs=document.querySelectorAll('.legend b');
+      if(legs[0]) legs[0].innerHTML='<span id="dTodo">'+s.todo+'</span> • '+(s.total?((s.todo/s.total*100).toFixed(1)):0)+'%';
+      if(legs[1]) legs[1].innerHTML='<span id="dProg">'+s.prog+'</span> • '+(s.total?((s.prog/s.total*100).toFixed(1)):0)+'%';
+      if(legs[2]) legs[2].innerHTML='<span id="dDone">'+s.done+'</span> • '+(s.total?((s.done/s.total*100).toFixed(1)):0)+'%';
+    }catch(e){}
+    var pct=s.total?Math.round(s.done/s.total*100):0;
+    set('sprintPct',pct+'%'); var bar=document.getElementById('sprintBar'); if(bar) bar.style.width=pct+'%';
+    var info=document.getElementById('filterInfo');
+    if(info){ var f=getDateFilter(); info.textContent = f ? ('Filter: '+(f.from||'...')+' s/d '+(f.to||'...')+' • '+s.total+' issue') : 'Menampilkan semua tanggal'; }
+  }catch(e){}
+}
+function applyDateFilter(){
+  var from=document.getElementById('fFrom').value||''; var to=document.getElementById('fTo').value||'';
+  if(from && to && from>to){ alert('Tanggal Dari tidak boleh lebih besar dari Sampai'); return; }
+  if(!from && !to){ resetDateFilter(); return; }
+  localStorage.setItem('kantor_board_filter', JSON.stringify({from:from||null, to:to||null}));
+  document.querySelectorAll('.filterbar button').forEach(function(b){b.classList.remove('active')});
+  refreshBerandaFromBoard();
+}
+function resetDateFilter(){
+  localStorage.removeItem('kantor_board_filter');
+  var a=document.getElementById('fFrom'); if(a) a.value=''; var b=document.getElementById('fTo'); if(b) b.value='';
+  document.querySelectorAll('.filterbar button').forEach(function(x){x.classList.remove('active')});
+  refreshBerandaFromBoard();
+}
+function setQuickFilter(days, btn){
+  var today=new Date(); var to=today.toISOString().slice(0,10);
+  var from='';
+  if(days===0){ from=to; } else { var d=new Date(today); d.setDate(d.getDate()-(days-1)); from=d.toISOString().slice(0,10); }
+  document.getElementById('fFrom').value=from; document.getElementById('fTo').value=to;
+  document.querySelectorAll('.filterbar button').forEach(function(x){x.classList.remove('active')}); if(btn) btn.classList.add('active');
+  localStorage.setItem('kantor_board_filter', JSON.stringify({from:from, to:to}));
+  refreshBerandaFromBoard();
+}
+
+function getBoardStats(){
+  try{
+    var cnt=JSON.parse(localStorage.getItem('kantor_board_counts')||'null');
+    if(!cnt) return {todo:0,prog:0,done:0,total:0,overdue:0,has:false};
+    var _f=getDateFilter();
+    if(_f){
+      var _html=localStorage.getItem('kantor_kanban')||localStorage.getItem('board')||'';
+      var _tmp=document.createElement('div'); _tmp.innerHTML=_html;
+      var _c={todo:0,prog:0,done:0,overdue:0};
+      var _today=new Date(); _today.setHours(0,0,0,0);
+      ['todo','prog','done'].forEach(function(col){
+        _tmp.querySelectorAll('#'+col+' .card').forEach(function(card){
+          var _d=parseBoardDate((card.querySelector('.meta')||{}).textContent||'');
+          if(!inDateFilter(_d)) return;
+          _c[col]++;
+          if((col==='todo'||col==='prog') && _d && _d < _today) _c.overdue++;
+        });
+      });
+      return {todo:_c.todo, prog:_c.prog, done:_c.done, total:_c.todo+_c.prog+_c.done, overdue:_c.overdue, has:true};
+    }
+
+    var todo=cnt.todo??0, prog=cnt.prog??0, done=cnt.done??0;
+    // Overdue: parse kantor_kanban (HTML Board yang kesimpen), cari card di #todo + #prog yang tanggalnya < hari ini
+    var overdue=0;
+    try{
+      var html=localStorage.getItem('kantor_kanban')||localStorage.getItem('board')||'';
+      if(html){
+        var tmp=document.createElement('div'); tmp.innerHTML=html;
+        var months={jan:0,feb:1,mar:2,apr:3,mei:4,may:4,jun:5,jul:6,agu:7,aug:7,sep:8,okt:9,oct:9,nov:10,des:11,dec:11};
+        var today=new Date(); today.setHours(0,0,0,0);
+        ['todo','prog'].forEach(function(col){
+          tmp.querySelectorAll('#'+col+' .card').forEach(function(card){
+            var meta=(card.querySelector('.meta')||{}).textContent||'';
+            var m=meta.match(/(\d{1,2})\s+(Jan|Feb|Mar|Apr|Mei|May|Jun|Jul|Agu|Aug|Sep|Okt|Oct|Nov|Des|Dec)/i);
+            if(m){
+              var d=new Date(today.getFullYear(), months[m[2].toLowerCase().slice(0,3)], parseInt(m[1],10));
+              if(d < today) overdue++;
+            }
+          });
+        });
+      }
+    }catch(e){}
+    return {todo:todo, prog:prog, done:done, total:todo+prog+done, overdue:overdue, has:true};
+  }catch(e){ return {todo:0,prog:0,done:0,total:0,overdue:0,has:false}; }
+}
+function getBoardDelta(){ var s=getBoardStats(); return {todo:s.todo, prog:s.prog, done:s.done, has:s.has}; }
+function updateOverdue(){
+  var extra=0;
+  try{ extra=JSON.parse(localStorage.getItem('kantor_new_issues')||'[]').filter(function(x){return (x.col||'todo')==='todo'}).length; }catch(e){}
+  fetch('laporan.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
+    var d=j.dashboard||j;
+    var _bs3=getBoardStats();
+    var todo=_bs3.has ? _bs3.todo : (d.todo??1)+extra;
+    try{ if(_bs3.has){ var _oo=document.getElementById('cOverdue'); if(_oo) _oo.textContent=_bs3.overdue; } }catch(e){}
+    var el=document.getElementById('cTodo'); if(el) el.textContent=todo;
+    var today=new Date(); today.setHours(0,0,0,0);
+    var tasks=j.active_tasks||[];
+    var od=tasks.filter(function(x){
+      var st=(x.status||x.jira_status||'').toLowerCase();
+      if(st==='done') return false;
+      var dt=new Date(x.date||x.updated_at||x.created_at);
+      return !isNaN(dt) && dt < today;
+    }).length;
+    if(!_bs3.has){ var o=document.getElementById('cOverdue'); if(o) o.textContent=od; }
+    var dt2=document.getElementById('dTodo'); if(dt2) dt2.textContent=todo;
+  }).catch(function(){});
+}
+updateOverdue();
+</script>
+</body>
 </html>
