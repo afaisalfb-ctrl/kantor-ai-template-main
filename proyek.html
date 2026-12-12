@@ -51,8 +51,8 @@ table{width:100%;border-collapse:collapse;font-size:13px}th{text-align:left;padd
 <div style="padding:8px 10px;font-size:13px">🟩 Mobile App<br><span style="color:#8993a4;font-size:12px">32 issue • 8 aktif</span></div>
 </div>
 <div class="main">
-<div class="topbar"><span>🏠</span><h2>Timeline</h2><input placeholder="Search Timeline..."><button class="pill on">📅 Timeline</button><button class="pill">⬜ Board</button><button class="pill">▤ List</button><button class="pill">📊 Summary</button><span style="margin-left:auto">🔔 👤 ⋯</span></div>
-<div class="topbar" style="border:0;padding:8px 16px"><button class="pill">⚙ Issues</button><button class="pill">⚙ Projects</button><button class="pill">⚙ Status categories</button><button class="pill">⚙ Dependencies</button><button class="pill">⚙ Progress</button><button class="pill on">Status</button><button class="pill on">Assignee</button><button class="pill">⚙ Start date</button><button class="pill">⚙ Due date</button><span style="margin-left:auto">View settings ⋯</span></div>
+<div class="topbar"><span>🏠</span><h2>Timeline</h2><input placeholder="Search Timeline..."><button class="pill on" onclick="setView('📅 Timeline',this)"> 📅 Timeline </button><button class="pill" onclick="setView('⬜ Board',this)"> ⬜ Board </button><button class="pill" onclick="setView('▤ List',this)"> ▤ List </button><button class="pill" onclick="setView('📊 Summary',this)"> 📊 Summary </button><span style="margin-left:auto">🔔 👤 ⋯</span></div>
+<div class="topbar" style="border:0;padding:8px 16px"><button class="pill" onclick="alert('⚙ Issues - pengaturan belum tersedia, pakai filter di atas.')"> ⚙ Issues </button><button class="pill" onclick="alert('⚙ Projects - pengaturan belum tersedia, pakai filter di atas.')"> ⚙ Projects </button><button class="pill" onclick="alert('⚙ Status categories - pengaturan belum tersedia, pakai filter di atas.')"> ⚙ Status categories </button><button class="pill" onclick="alert('⚙ Dependencies - pengaturan belum tersedia, pakai filter di atas.')"> ⚙ Dependencies </button><button class="pill" onclick="alert('⚙ Progress - pengaturan belum tersedia, pakai filter di atas.')"> ⚙ Progress </button><button class="pill on" onclick="filterProyek('Status')"> Status </button><button class="pill on" onclick="filterProyek('Assignee')"> Assignee </button><button class="pill" onclick="filterProyek('⚙ Start date')"> ⚙ Start date </button><button class="pill" onclick="filterProyek('⚙ Due date')"> ⚙ Due date </button><span style="margin-left:auto">View settings ⋯</span></div>
 <div class="wrap">
 <div class="left"><table>
 <tr><th>🔍 <span style="color:#0052cc">SCRUM-4</span></th><th style="width:120px">Status</th><th style="width:150px">Assignee</th></tr>
@@ -99,7 +99,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}th{text-align:left;padd
 </div>
 <div class="footer"><span><b>12</b> items &nbsp; <b>8</b> scheduled &nbsp; <b>4</b> unscheduled</span><span>Days Weeks Months Quarters &nbsp; ● Today</span></div>
 </div>
-<div class="zoom"><button>+ Create</button><button class="on">Days</button><button>Weeks</button><button>Months</button><button>Quarters</button></div>
+<div class="zoom"><button onclick="location.href=\'board.html\'">+ Create</button><button class="on" onclick="setSkala('Days',this)"> Days </button><button onclick="setSkala('Weeks',this)"> Weeks </button><button onclick="setSkala('Months',this)"> Months </button><button onclick="setSkala('Quarters',this)"> Quarters </button></div>
 <script>
 
 let nextId=30;
@@ -143,6 +143,11 @@ document.querySelectorAll('tr.row').forEach((r,i)=>{
   btn.onclick=(e)=>showAdd(e,key,cls);
   r.querySelector('td').appendChild(btn);
 });
+</script>
+<script>
+function setView(v,el){ document.querySelectorAll('button').forEach(b=>b.classList.remove('on')); if(el) el.classList.add('on'); const n=document.getElementById('viewLabel'); if(n) n.textContent='View: '+v; else alert('View: '+v); }
+function filterProyek(f){ const v=prompt('Filter '+f+' (kosongkan = tampilkan semua):',''); if(v===null) return; document.querySelectorAll('.row,.card,.task').forEach(e=>{ e.style.display = (!v || e.textContent.toLowerCase().includes(v.toLowerCase())) ? '' : 'none'; }); }
+function setSkala(s,el){ document.querySelectorAll('button').forEach(b=>{ if(['Days','Weeks','Months','Quarters'].includes(b.textContent.trim())) b.classList.remove('on'); }); if(el) el.classList.add('on'); alert('Skala timeline: '+s); }
 </script>
 </body>
 </html>
