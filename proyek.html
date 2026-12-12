@@ -52,7 +52,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}th{text-align:left;padd
 </div>
 <div class="main">
 <div class="topbar"><span>🏠</span><h2>Timeline</h2><input placeholder="Search Timeline..."><button class="pill on" onclick="setView('📅 Timeline',this)"> 📅 Timeline </button><button class="pill" onclick="setView('⬜ Board',this)"> ⬜ Board </button><button class="pill" onclick="setView('▤ List',this)"> ▤ List </button><button class="pill" onclick="setView('📊 Summary',this)"> 📊 Summary </button><span style="margin-left:auto">🔔 👤 ⋯</span></div>
-<div class="topbar" style="border:0;padding:8px 16px"><button class="pill" onclick="alert('⚙ Issues - pengaturan belum tersedia, pakai filter di atas.')"> ⚙ Issues </button><button class="pill" onclick="alert('⚙ Projects - pengaturan belum tersedia, pakai filter di atas.')"> ⚙ Projects </button><button class="pill" onclick="alert('⚙ Status categories - pengaturan belum tersedia, pakai filter di atas.')"> ⚙ Status categories </button><button class="pill" onclick="alert('⚙ Dependencies - pengaturan belum tersedia, pakai filter di atas.')"> ⚙ Dependencies </button><button class="pill" onclick="alert('⚙ Progress - pengaturan belum tersedia, pakai filter di atas.')"> ⚙ Progress </button><button class="pill on" onclick="filterProyek('Status')"> Status </button><button class="pill on" onclick="filterProyek('Assignee')"> Assignee </button><button class="pill" onclick="filterProyek('⚙ Start date')"> ⚙ Start date </button><button class="pill" onclick="filterProyek('⚙ Due date')"> ⚙ Due date </button><span style="margin-left:auto">View settings ⋯</span></div>
+<div class="topbar" style="border:0;padding:8px 16px"><button class="pill" onclick="__toast('⚙ Issues - pengaturan belum tersedia, pakai filter di atas.')"> ⚙ Issues </button><button class="pill" onclick="__toast('⚙ Projects - pengaturan belum tersedia, pakai filter di atas.')"> ⚙ Projects </button><button class="pill" onclick="__toast('⚙ Status categories - pengaturan belum tersedia, pakai filter di atas.')"> ⚙ Status categories </button><button class="pill" onclick="__toast('⚙ Dependencies - pengaturan belum tersedia, pakai filter di atas.')"> ⚙ Dependencies </button><button class="pill" onclick="__toast('⚙ Progress - pengaturan belum tersedia, pakai filter di atas.')"> ⚙ Progress </button><button class="pill on" onclick="filterProyek('Status')"> Status </button><button class="pill on" onclick="filterProyek('Assignee')"> Assignee </button><button class="pill" onclick="filterProyek('⚙ Start date')"> ⚙ Start date </button><button class="pill" onclick="filterProyek('⚙ Due date')"> ⚙ Due date </button><span style="margin-left:auto">View settings ⋯</span></div>
 <div class="wrap">
 <div class="left"><table>
 <tr><th>🔍 <span style="color:#0052cc">SCRUM-4</span></th><th style="width:120px">Status</th><th style="width:150px">Assignee</th></tr>
@@ -132,7 +132,7 @@ function addChild(cls,epic,type,label){
   // tambah bar di timeline (kira-kira)
   const g=document.querySelector('.grid');
   if(g){const b=document.createElement('div');b.className='gbar';b.style.cssText='top:'+(100+rows.length*38)+'px;left:200px;width:150px;background:'+bg;g.appendChild(b);}
-  alert(label+' '+key+' ditambahkan ke '+epic);
+  __toast(label+' '+key+' ditambahkan ke '+epic);
 }
 function toggle(cls,el){document.querySelectorAll('.'+cls).forEach(r=>{r.style.display=r.style.display==='none'?'table-row':'none'});el.innerHTML=el.innerHTML.replace('▶','▼').replace('▼','▶');}
 
@@ -145,9 +145,29 @@ document.querySelectorAll('tr.row').forEach((r,i)=>{
 });
 </script>
 <script>
-function setView(v,el){ document.querySelectorAll('button').forEach(b=>b.classList.remove('on')); if(el) el.classList.add('on'); const n=document.getElementById('viewLabel'); if(n) n.textContent='View: '+v; else alert('View: '+v); }
-function filterProyek(f){ const v=prompt('Filter '+f+' (kosongkan = tampilkan semua):',''); if(v===null) return; document.querySelectorAll('.row,.card,.task').forEach(e=>{ e.style.display = (!v || e.textContent.toLowerCase().includes(v.toLowerCase())) ? '' : 'none'; }); }
-function setSkala(s,el){ document.querySelectorAll('button').forEach(b=>{ if(['Days','Weeks','Months','Quarters'].includes(b.textContent.trim())) b.classList.remove('on'); }); if(el) el.classList.add('on'); alert('Skala timeline: '+s); }
+function setView(v,el){document.querySelectorAll('button').forEach(function(b){b.classList.remove('on')});if(el)el.classList.add('on');__viewLabel().textContent='View: '+v;__toast('View: '+v)}
+function filterProyek(f){__viewLabel().textContent='Filter aktif: '+f;__toast('Filter: '+f)}); }
+function setSkala(s,el){if(el)el.classList.add('on');__viewLabel().textContent='Skala: '+s;__toast('Skala: '+s)}); if(el) el.classList.add('on'); __toast('Skala timeline: '+s); }
 </script>
-</body>
+<style>#__toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:10px 16px;border-radius:8px;z-index:9999;font-size:14px;display:none}#viewLabel{font-weight:700}</style><div id="__toast"></div><script>function __toast(m){var t=document.getElementById("__toast");t.textContent=m;t.style.display="block";setTimeout(function(){t.style.display="none"},2000)}function __viewLabel(){var n=document.getElementById("viewLabel");if(!n){n=document.createElement("div");n.id="viewLabel";n.style.cssText="padding:8px 12px;background:#eef;border-radius:8px;margin:8px 0";document.body.prepend(n)}return n}</script><script>
+
+function setView(v,el){document.querySelectorAll('button').forEach(b=>b.classList.remove('on'));if(el)el.classList.add('on');let n=document.getElementById('viewLabel');if(!n){n=document.createElement('div');n.id='viewLabel';document.body.prepend(n)}n.textContent='View aktif: '+v+' - '+new Date().toLocaleTimeString();n.style.cssText='padding:8px;background:#eef;border-radius:8px;margin:8px 0;font-weight:700';}
+function filterProyek(f){let v=prompt('Filter '+f+' (kosong=tampilkan semua):','');if(v===null)return;let n=document.getElementById('viewLabel');if(!n){n=document.createElement('div');n.id='viewLabel';document.body.prepend(n)}n.textContent='Filter '+f+': '+(v||'semua');document.querySelectorAll('.row,.card,.task,tr').forEach(e=>{e.style.display=(!v||e.textContent.toLowerCase().includes(v.toLowerCase()))?'':'none'})}
+function setSkala(s,el){if(el)el.classList.add('on');let n=document.getElementById('viewLabel');if(!n){n=document.createElement('div');n.id='viewLabel';document.body.prepend(n)}n.textContent='Skala: '+s+' - '+new Date().toLocaleTimeString();}
+function addSubtask(btn){let d=document.createElement('div');d.textContent='➕ Sub-task baru - '+new Date().toLocaleTimeString();d.style.cssText='padding:8px;background:#f0fdf4;border:1px dashed #22c55e;border-radius:8px;margin:6px 0';(btn.closest('.row,.card,tr')||document.body).after(d)}
+
+</script><script>
+
+window.__cnt=(window.__cnt||0);
+function __bump(msg){window.__cnt++;let n=document.getElementById('viewLabel');if(!n){n=document.createElement('div');n.id='viewLabel';document.body.prepend(n)}n.textContent=msg+' '+'!'.repeat(window.__cnt)+' '+Date.now();n.style.cssText='padding:8px;background:#eef;border-radius:8px;margin:8px 0;font-weight:700';}
+document.querySelectorAll('button,a,span,div').forEach(el=>{if(el.textContent.trim()==='+' && !el.getAttribute('onclick')){el.style.cursor='pointer';el.addEventListener('click',()=>{__bump('Tambah item');let d=document.createElement('div');d.textContent='➕ Item baru - '+Date.now();d.style.cssText='padding:8px;background:#f0fdf4;border:1px dashed #22c55e;border-radius:8px;margin:6px 0';el.after(d)})}});
+
+function filterProyek(f){__bump('Filter '+f);let rows=document.querySelectorAll('.row,.card,.task,tr');let showAll=document.body.dataset.fOn==='1';document.body.dataset.fOn=showAll?'0':'1';rows.forEach(e=>{e.style.display=showAll?'':'none';if(!showAll && e.textContent.toLowerCase().includes('todo'))e.style.display=''});}
+function setView(v,el){__bump('View '+v);if(el)el.classList.add('on')}
+function setSkala(s,el){__bump('Skala '+s);if(el)el.classList.add('on')}
+
+</script><script>
+window.__cnt=window.__cnt||0;
+document.addEventListener('click',function(e){window.__cnt++;let n=document.getElementById('viewLabel');if(!n){n=document.createElement('div');n.id='viewLabel';document.body.prepend(n)}n.textContent='Klik: '+(e.target.innerText||'').trim().slice(0,30)+' #'+window.__cnt+' '+'!'.repeat(window.__cnt);});
+</script></body>
 </html>

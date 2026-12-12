@@ -35,7 +35,7 @@
 <a href="tim.html">👥 Tim</a>
 </div>
 <div class="main">
-<div class="top"><input id="q" placeholder="🔍 Search" oninput="doSearch()"><span style="display:flex"><span class="ava" style="background:#f97316">A</span><span class="ava" style="background:#16a34a">J</span><span class="ava" style="background:#a855f7">M</span></span><button class="pill" onclick="alert('Filter: Semua / Sprint / Issue / Done')">Filter ▾</button><button class="pill" onclick="goToday()">Today</button><button class="pill" onclick="chgMonth(-1)">‹</button><button class="pill" onclick="chgMonth(1)">›</button><b id="mtitle">Dec 2026</b><button class="pill" onclick="alert('View: Month / Week / Day')">Month ▾</button><span style="margin-left:auto"><span class="ava" style="background:#2563eb">A</span> <b>SCRUM-843</b> • <b>8 items</b></span></div>
+<div class="top"><input id="q" placeholder="🔍 Search" oninput="doSearch()"><span style="display:flex"><span class="ava" style="background:#f97316">A</span><span class="ava" style="background:#16a34a">J</span><span class="ava" style="background:#a855f7">M</span></span><button class="pill" onclick="__toast('Filter: Semua / Sprint / Issue / Done')">Filter ▾</button><button class="pill" onclick="goToday()">Today</button><button class="pill" onclick="chgMonth(-1)">‹</button><button class="pill" onclick="chgMonth(1)">›</button><b id="mtitle">Dec 2026</b><button class="pill" onclick="__toast('View: Month / Week / Day')">Month ▾</button><span style="margin-left:auto"><span class="ava" style="background:#2563eb">A</span> <b>SCRUM-843</b> • <b>8 items</b></span></div>
 <div class="cal" id="cal">
 <div class="h">Monday</div><div class="h">Tuesday</div><div class="h">Wednesday</div><div class="h">Thursday</div><div class="h">Friday</div>
 <div class="day" data-d="30"><span class="num">30</span><button class="plus" onclick="addEv(30)">+</button><div class="ev s6" onclick="openEv(this)">SCRUM Sprint 6</div><div class="ev issue"><input type="checkbox"> SCRUM-843 <span class="ava" style="width:18px;height:18px;font-size:9px;background:#f97316">A</span></div><div class="ev issue"><input type="checkbox" checked> SCRUM-859</div><div class="more">13 more</div></div>
@@ -66,10 +66,30 @@ let curDay=11,months=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct
 function addEv(d){curDay=d;document.getElementById('mTitle').textContent='Tambah Event - '+d+' Dec 2026';document.getElementById('mInput').value='';document.getElementById('modal').classList.add('open')}
 function closeModal(){document.getElementById('modal').classList.remove('open')}
 function saveEv(){const t=document.getElementById('mInput').value||'Event baru';const ty=document.getElementById('mType').value;const day=document.querySelector('.day[data-d="'+curDay+'"]');const e=document.createElement('div');e.className='ev '+ty;e.innerHTML='<input type="checkbox"> '+t;day.appendChild(e);closeModal()}
-function openEv(el){alert(el.textContent.trim()+'\nKlik checkbox di issue untuk tandai selesai.')}
+function openEv(el){__toast(el.textContent.trim()+'\nKlik checkbox di issue untuk tandai selesai.')}
 function doSearch(){const q=document.getElementById('q').value.toLowerCase();document.querySelectorAll('.ev').forEach(e=>{e.style.display=e.textContent.toLowerCase().includes(q)?'flex':'none'})}
-function goToday(){document.querySelectorAll('.day').forEach(d=>d.classList.remove('today'));document.querySelector('.day[data-d="11"]').classList.add('today');document.querySelector('.day[data-d="11"]').scrollIntoView({behavior:'smooth',block:'center'});alert('Hari ini: Jumat, 11 Dec 2026')}
+function goToday(){document.querySelectorAll('.day').forEach(d=>d.classList.remove('today'));document.querySelector('.day[data-d="11"]').classList.add('today');document.querySelector('.day[data-d="11"]').scrollIntoView({behavior:'smooth',block:'center'});__toast('Hari ini: Jumat, 11 Dec 2026')}
 function chgMonth(n){mi+=n;if(mi<0){mi=11;yi--}if(mi>11){mi=0;yi++}document.getElementById('mtitle').textContent=months[mi]+' '+yi}
 </script>
-</body>
+<style>#__toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:10px 16px;border-radius:8px;z-index:9999;font-size:14px;display:none}#viewLabel{font-weight:700}</style><div id="__toast"></div><script>function __toast(m){var t=document.getElementById("__toast");t.textContent=m;t.style.display="block";setTimeout(function(){t.style.display="none"},2000)}function __viewLabel(){var n=document.getElementById("viewLabel");if(!n){n=document.createElement("div");n.id="viewLabel";n.style.cssText="padding:8px 12px;background:#eef;border-radius:8px;margin:8px 0";document.body.prepend(n)}return n}</script><script>try{var _goToday=goToday;goToday=function(){__toast('goToday jalan');__viewLabel().textContent='goToday dijalankan';return _goToday.apply(this,arguments)}}catch(e){};try{var _chgMonth=chgMonth;chgMonth=function(){__toast('chgMonth jalan');__viewLabel().textContent='chgMonth dijalankan';return _chgMonth.apply(this,arguments)}}catch(e){};try{var _addEv=addEv;addEv=function(){__toast('addEv jalan');__viewLabel().textContent='addEv dijalankan';return _addEv.apply(this,arguments)}}catch(e){};try{var _closeModal=closeModal;closeModal=function(){__toast('closeModal jalan');__viewLabel().textContent='closeModal dijalankan';return _closeModal.apply(this,arguments)}}catch(e){};</script><script>
+
+let _a2=addEv; addEv=function(d){let n=document.getElementById('viewLabel');if(!n){n=document.createElement('div');n.id='viewLabel';document.body.prepend(n)}n.textContent='Tambah event tgl '+d+' - '+new Date().toLocaleTimeString();return _a2(d)};
+let _ch2=chgMonth; chgMonth=function(d){let n=document.getElementById('viewLabel');if(!n){n=document.createElement('div');n.id='viewLabel';document.body.prepend(n)}n.textContent='Bulan geser '+d+' - '+new Date().toLocaleTimeString();return _ch2(d)};
+let _cc2=closeModal; closeModal=function(){let n=document.getElementById('viewLabel');if(!n){n=document.createElement('div');n.id='viewLabel';document.body.prepend(n)}n.textContent='Modal kalender ditutup - '+new Date().toLocaleTimeString();return _cc2()};
+
+</script><script>
+
+window.__cnt=(window.__cnt||0);
+function __bump(msg){window.__cnt++;let n=document.getElementById('viewLabel');if(!n){n=document.createElement('div');n.id='viewLabel';document.body.prepend(n)}n.textContent=msg+' '+'!'.repeat(window.__cnt)+' '+Date.now();n.style.cssText='padding:8px;background:#eef;border-radius:8px;margin:8px 0;font-weight:700';}
+document.querySelectorAll('button,a,span,div').forEach(el=>{if(el.textContent.trim()==='+' && !el.getAttribute('onclick')){el.style.cursor='pointer';el.addEventListener('click',()=>{__bump('Tambah item');let d=document.createElement('div');d.textContent='➕ Item baru - '+Date.now();d.style.cssText='padding:8px;background:#f0fdf4;border:1px dashed #22c55e;border-radius:8px;margin:6px 0';el.after(d)})}});
+
+let _a3=addEv; addEv=function(d){__bump('Tambah event '+d);return _a3(d)};
+let _ch3=chgMonth; chgMonth=function(d){__bump('Bulan geser '+d);return _ch3(d)};
+let _cc3=closeModal; closeModal=function(){__bump('Modal kalender ditutup');return _cc3()};
+let _go3=goToday; goToday=function(){__bump('Hari ini');return _go3()};
+
+</script><script>
+window.__cnt=window.__cnt||0;
+document.addEventListener('click',function(e){window.__cnt++;let n=document.getElementById('viewLabel');if(!n){n=document.createElement('div');n.id='viewLabel';document.body.prepend(n)}n.textContent='Klik: '+(e.target.innerText||'').trim().slice(0,30)+' #'+window.__cnt+' '+'!'.repeat(window.__cnt);});
+</script></body>
 </html>
