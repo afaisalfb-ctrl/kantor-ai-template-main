@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<title>Jira - Dashboard</title>
+<title>Ina Jira - Dashboard</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#f6f7fb;color:#172b4d;display:flex}
 .side{width:260px;background:#fff;border-right:1px solid #eef0f5;min-height:100vh;padding:14px 14px;position:fixed}
@@ -41,7 +41,7 @@ h3{margin:0;font-size:16px} .sub{font-size:12px;color:#8993a4}
 </head>
 <body>
 <div class="side">
-<div class="logo">◆ Jira <span>5173</span></div>
+<div class="logo">◆ Ina Jira <span>5173</span></div>
 <div class="search">🔍 Search</div>
 <a class="active" href="dashboard-jira-baru.html">🏠 Beranda</a>
 <a href="board.html">📋 Board Saya</a>
@@ -57,17 +57,17 @@ h3{margin:0;font-size:16px} .sub{font-size:12px;color:#8993a4}
 <div class="proj"><i style="background:#7c3aed">D</i><div><b>Design System</b><small>24 issue • 6 aktif</small></div></div>
 <div class="proj"><i style="background:#f97316">A</i><div><b>API Platform</b><small>18 issue • 4 aktif</small></div></div>
 <div class="premium"><b>✨ Upgrade ke Premium</b><p>Unlock fitur lanjutan dan integrasi AI</p><button onclick="goUpgrade()">Upgrade Sekarang</button></div>
-<div class="user"><img src="https://i.pravatar.cc/72?img=12"><div><b>Rizky Pratama</b><small>Product Manager</small></div><span style="margin-left:auto">⋯</span></div>
+<div class="user"><img src="https://i.pravatar.cc/72?img=12"><div><b>Faisal Pratama</b><small>Product Manager</small></div><span style="margin-left:auto">⋯</span></div>
 </div>
 <div class="main">
-<div class="top"><div><h2>Selamat pagi, Rizky</h2><p>Ringkasan progres tim kamu hari ini - data real dari Jira 5174</p></div><div class="actions"><input id="berandaSearch" placeholder="Cari issue, proyek, atau orang..." oninput="berandaSearch(this.value)"><span>🔔</span></div></div>
+<div class="top"><div><h2>Selamat pagi, Faisal</h2><p>Ringkasan progres tim kamu hari ini - data real dari Ina Jira 5174</p></div><div class="actions"><input id="berandaSearch" placeholder="Cari issue, proyek, atau orang..." oninput="berandaSearch(this.value)"><span>🔔</span></div></div>
 <div class="filterbar"><b>Filter Tanggal</b><label>Dari <input type="date" id="fFrom"></label><label>Sampai <input type="date" id="fTo"></label><button onclick="setQuickFilter(0,this)">Hari ini</button><button onclick="setQuickFilter(7,this)">7 Hari</button><button onclick="setQuickFilter(30,this)">30 Hari</button><button class="primary" onclick="applyDateFilter()">Terapkan</button><button onclick="resetDateFilter()">Reset</button><span id="filterInfo">Menampilkan semua tanggal</span></div>
 <div class="cards">
 <div class="card stat"><div class="icon" style="background:#eaf0ff">📄</div><small>Total Issue</small><div><b id="cTotal">70</b> <span class="up g">↗ +5.2%</span></div><div class="sub">dari sprint lalu</div><svg class="spark" width="100%" height="28"><polyline points="0,20 30,14 60,16 90,8 120,10 150,4" fill="none" stroke="#0052cc" stroke-width="2"/></svg></div>
 <div class="card stat"><div class="icon" style="background:#eaf0ff">🔵</div><small>To Do</small><div><b id="cTodo">1</b></div><div class="sub">Belum dikerjakan</div><svg class="spark" width="100%" height="28"><polyline points="0,20 30,14 60,16 90,8 120,10 150,4" fill="none" stroke="#0052cc" stroke-width="2"/></svg></div>
 <div class="card stat"><div class="icon" style="background:#e6f4ea">🔵</div><small>Sedang Dikerjakan</small><div><b id="cProg">3</b> <span class="up g">↗ +2.4%</span></div><div class="sub">In Progress</div><svg class="spark" width="100%" height="28"><polyline points="0,22 30,18 60,20 90,12 120,14 150,6" fill="none" stroke="#16a34a" stroke-width="2"/></svg></div>
 <div class="card stat"><div class="icon" style="background:#e6f4ea">✅</div><small>Selesai</small><div><b id="cDone">66</b> <span class="up g">↗ +12.8%</span></div><div class="sub">Done • minggu ini</div><svg class="spark" width="100%" height="28"><polyline points="0,20 30,16 60,10 90,12 120,6 150,4" fill="none" stroke="#16a34a" stroke-width="2"/></svg></div>
-<div class="card stat"><div class="icon" style="background:#fce8e6">⚠</div><small>Overdue</small><div><b id="cOverdue">0</b> <span class="up r">↘ -0.8%</span></div><div class="sub">Belum Done &amp; tanggal lewat • belum ada due_date Jira</div><svg class="spark" width="100%" height="28"><polyline points="0,10 30,14 60,12 90,18 120,16 150,20" fill="none" stroke="#dc2626" stroke-width="2"/></svg></div>
+<div class="card stat"><div class="icon" style="background:#fce8e6">⚠</div><small>Overdue</small><div><b id="cOverdue">0</b> <span class="up r">↘ -0.8%</span></div><div class="sub">Belum Done &amp; tanggal lewat • belum ada due_date Ina Jira</div><svg class="spark" width="100%" height="28"><polyline points="0,10 30,14 60,12 90,18 120,16 150,20" fill="none" stroke="#dc2626" stroke-width="2"/></svg></div>
 </div>
 <div class="grid2">
 <div class="card"><div style="display:flex;justify-content:space-between"><div><h3>Grafik Burndown</h3><div class="sub">Ideal vs Aktual • Sprint 24 - Web App Revamp</div></div><span>📅 Sprint 24 ▾</span></div><svg width="100%" height="180" style="margin-top:10px"><polyline points="0,30 50,50 100,70 150,95 200,115 250,135 300,150" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5 5"/><polyline points="0,30 50,45 100,65 150,80 200,95 250,105 300,110" fill="none" stroke="#2563eb" stroke-width="3"/><polygon points="0,30 50,45 100,65 150,80 200,95 250,105 300,110 300,180 0,180" fill="#2563eb" opacity="0.08"/></svg><div style="display:flex;gap:14px;font-size:12px;color:#6b778c"><span>— Ideal</span><span style="color:#2563eb">— Aktual</span></div><p style="font-size:12px;color:#6b778c">Ideal vs Aktual - demo visual, angka kartu di atas yang real</p></div>
