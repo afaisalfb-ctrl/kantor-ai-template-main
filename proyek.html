@@ -1,163 +1,54 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-<meta charset="UTF-8">
-<title>Proyek - Timeline | Jira</title>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Proyek - Epic & Child | Jira</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#fff;color:#172b4d;display:flex}
-.side{width:260px;border-right:1px solid #eef0f5;min-height:100vh;padding:14px;position:fixed;background:#fff}
-.logo{font-weight:800;font-size:20px;color:#0052cc}.logo span{font-size:11px;background:#eef2ff;padding:4px 8px;border-radius:20px}
-.side a{display:flex;gap:10px;padding:9px 10px;border-radius:8px;color:#42526e;text-decoration:none;font-size:14px}
-.side a.active{background:#eaf0ff;color:#0052cc;font-weight:600}
-.main{margin-left:260px;flex:1;padding:0}
-.topbar{display:flex;gap:10px;align-items:center;padding:12px 16px;border-bottom:1px solid #dfe1e6;flex-wrap:wrap}.topbar h2{margin:0;font-size:18px}.topbar input{padding:8px 10px;border:1px solid #dfe1e6;border-radius:8px;width:280px}
-.pill{font-size:12px;padding:5px 10px;border-radius:20px;background:#f4f5f7;border:1px solid #dfe1e6;cursor:pointer}.pill.on{background:#eaf0ff;color:#0052cc;border-color:#0052cc}
-.wrap{display:flex;overflow-x:auto}
-.left{width:640px;flex-shrink:0;border-right:1px solid #dfe1e6}
-.right{flex:1;min-width:600px;position:relative}
-table{width:100%;border-collapse:collapse;font-size:13px}th{text-align:left;padding:10px 12px;border-bottom:1px solid #dfe1e6;color:#6b778c;font-size:12px;background:#fff;position:sticky;top:0}td{padding:10px 12px;border-bottom:1px solid #f0f0f0;vertical-align:middle}
-.key{color:#0052cc;text-decoration:underline;font-weight:600;white-space:nowrap}.epic-ic{color:#8b5cf6}
-.bar{height:6px;border-radius:20px;background:#e5e7eb;overflow:hidden}.bar i{display:block;height:100%;background:#84cc16}
-.ava{width:26px;height:26px;border-radius:50%;display:inline-grid;place-items:center;color:#fff;font-size:11px;font-weight:700;flex-shrink:0}
-.row{cursor:pointer}.row:hover{background:#f8fafc}
-.child td:first-child{padding-left:36px}.child .key{font-weight:500}
-.ic{width:20px;height:20px;border-radius:5px;display:inline-grid;place-items:center;font-size:11px;color:#fff}
-.timeline-head{display:grid;grid-template-columns:repeat(16,1fr);font-size:11px;color:#6b778c;text-align:center;border-bottom:1px solid #dfe1e6}.timeline-head div{padding:10px 0;border-right:1px solid #f0f0f0}.timeline-head .today{background:#dbeafe;color:#0052cc;font-weight:700;border-radius:6px}
-.sprint-bar{margin:8px 12px;background:#fff;border:1px solid #0052cc;border-radius:6px;text-align:center;font-size:12px;padding:6px;color:#172b4d}
-.grid{position:relative;height:620px;background:repeating-linear-gradient(to right,transparent 0 62px,#f0f0f0 62px 63px)}
-.today-line{position:absolute;top:0;bottom:0;left:calc(8*62px + 30px);width:2px;background:#0052cc;z-index:2}.today-line:before{content:"▼";position:absolute;top:-2px;left:-6px;color:#0052cc;font-size:10px}
-.gbar{position:absolute;height:10px;border-radius:5px;background:#84cc16}
-.footer{display:flex;justify-content:space-between;padding:10px 16px;font-size:13px;border-top:1px solid #dfe1e6}
-.zoom{position:fixed;bottom:16px;right:16px;background:#fff;border:1px solid #dfe1e6;border-radius:10px;padding:6px;display:flex;gap:6px;box-shadow:0 4px 12px rgba(0,0,0,.1)}.zoom button{border:0;background:#f4f5f7;padding:8px 12px;border-radius:8px}.zoom button.on{background:#fff;border:1px solid #0052cc;color:#0052cc}
-
-.addbtn{margin-left:8px;background:#0052cc;color:#fff;border:0;border-radius:50%;width:22px;height:22px;cursor:pointer;font-weight:700;display:none}.row:hover .addbtn{display:inline-block}
-.pop{position:fixed;z-index:99;background:#fff;border:1px solid #dfe1e6;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.15);padding:8px;min-width:220px}.pop b{font-size:13px;padding:6px 8px;display:block}.pop button{display:flex;gap:8px;width:100%;text-align:left;border:0;background:#fff;padding:9px 8px;border-radius:8px;cursor:pointer;font-size:13px}.pop button:hover{background:#f4f5f7}
-</style>
-</head>
-<body>
-<div class="side">
-<div class="logo">◆ Jira <span>5173</span></div>
-<div style="margin:12px 0;background:#f4f5f7;padding:9px;border-radius:8px;font-size:13px;color:#8993a4">🔍 Search</div>
-<a href="dashboard-jira-baru.html">🏠 Beranda</a>
-<a href="board.html">📋 Board Saya</a>
-<a class="active" href="proyek.html">📁 Proyek</a>
-<a href="scrum.html">📊 SCRUM</a>
-<a href="laporan.html">📄 Laporan</a>
-<a href="analitik.html">📈 Analitik</a>
-<a href="kalender.html">📅 Kalender</a>
-<a href="tim.html">👥 Tim</a>
-<div style="font-size:11px;font-weight:700;color:#6b778c;margin:16px 10px 8px">PROYEK AKTIF</div>
-<div style="padding:8px 10px;font-size:13px">🟦 Web App Revamp<br><span style="color:#8993a4;font-size:12px">48 issue • 12 aktif</span></div>
-<div style="padding:8px 10px;font-size:13px">🟩 Mobile App<br><span style="color:#8993a4;font-size:12px">32 issue • 8 aktif</span></div>
+body{font-family:-apple-system,system-ui,sans-serif;margin:0;background:#f6f7f9;color:#111}
+header{background:#fff;padding:14px 20px;border-bottom:1px solid #e5e7eb;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+header a{color:#2563eb;text-decoration:none;font-weight:600}
+.topbar{display:flex;gap:8px;flex-wrap:wrap;padding:12px 20px;align-items:center;background:#fff;border-bottom:1px solid #e5e7eb}
+input,select,button{padding:8px 10px;border:1px solid #d1d5db;border-radius:8px;font-size:14px}
+button{cursor:pointer;background:#111;color:#fff;border-color:#111}
+button.ghost{background:#fff;color:#111}
+button.danger{background:#dc2626;border-color:#dc2626}
+.epic{background:#fff;margin:12px 20px;border:1px solid #e5e7eb;border-radius:12px;padding:12px}
+.epic-head{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.badge{padding:3px 8px;border-radius:999px;font-size:12px;background:#eef2ff}
+.child{margin:8px 0 0 24px;padding:10px;border:1px dashed #d1d5db;border-radius:10px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:#fbfbff}
+.muted{color:#6b7280;font-size:13px}
+</style></head><body>
+<header><a href="dashboard-jira-baru.html">Beranda</a><a href="board.html">Board</a><b>Proyek</b><span class="muted">Epic ke Task / Feature / Bugs</span></header>
+<div class="topbar">
+<input id="q" placeholder="Search Epic / Child / Assignee..." style="min-width:260px" oninput="render()">
+<select id="fStatus" onchange="render()"><option value="">Semua Status</option><option>To Do</option><option>In Progress</option><option>Done</option><option>Interview</option></select>
+<select id="fAssignee" onchange="render()"><option value="">Semua Assignee</option></select>
+<select id="fTime" onchange="render()"><option value="">Semua Waktu</option><option value="today">Today</option><option value="week">This Week</option><option value="month">This Month</option><option value="quarter">This Quarter</option></select>
+<button onclick="resetFilter()">Reset</button>
+<span class="muted" id="count"></span>
 </div>
-<div class="main">
-<div class="topbar"><span>🏠</span><h2>Timeline</h2><input placeholder="Search Timeline..."><button class="pill on" onclick="setView('📅 Timeline',this)"> 📅 Timeline </button><button class="pill" onclick="setView('⬜ Board',this)"> ⬜ Board </button><button class="pill" onclick="setView('▤ List',this)"> ▤ List </button><button class="pill" onclick="setView('📊 Summary',this)"> 📊 Summary </button><span style="margin-left:auto">🔔 👤 ⋯</span></div>
-<div class="topbar" style="border:0;padding:8px 16px"><button class="pill" onclick="__toast('⚙ Issues - pengaturan belum tersedia, pakai filter di atas.')"> ⚙ Issues </button><button class="pill" onclick="__toast('⚙ Projects - pengaturan belum tersedia, pakai filter di atas.')"> ⚙ Projects </button><button class="pill" onclick="__toast('⚙ Status categories - pengaturan belum tersedia, pakai filter di atas.')"> ⚙ Status categories </button><button class="pill" onclick="__toast('⚙ Dependencies - pengaturan belum tersedia, pakai filter di atas.')"> ⚙ Dependencies </button><button class="pill" onclick="__toast('⚙ Progress - pengaturan belum tersedia, pakai filter di atas.')"> ⚙ Progress </button><button class="pill on" onclick="filterProyek('Status')"> Status </button><button class="pill on" onclick="filterProyek('Assignee')"> Assignee </button><button class="pill" onclick="filterProyek('⚙ Start date')"> ⚙ Start date </button><button class="pill" onclick="filterProyek('⚙ Due date')"> ⚙ Due date </button><span style="margin-left:auto">View settings ⋯</span></div>
-<div class="wrap">
-<div class="left"><table>
-<tr><th>🔍 <span style="color:#0052cc">SCRUM-4</span></th><th style="width:120px">Status</th><th style="width:150px">Assignee</th></tr>
-<tr class="row" onclick="toggle('c1',this)"><td>▶ <span class="epic-ic">⚡</span> <span class="key">SCRUM-3</span> Implement search and rescue operations</td><td><div class="bar"><i style="width:0%"></i></div></td><td><span class="ava" style="background:#2563eb">AM</span> Arif Mahardika</td></tr>
-<tr class="child c1" style="display:none"><td>↳ <span class="ic" style="background:#22c55e">✓</span> <span class="key">SCRUM-24</span> Search by name</td><td><div class="bar"><i style="width:100%"></i></div></td><td><span class="ava" style="background:#16a34a">SD</span> Sari Dewi</td></tr>
-<tr class="child c1" style="display:none"><td>↳ <span class="ic" style="background:#2563eb">📖</span> <span class="key">SCRUM-25</span> Filter by location</td><td><div class="bar"><i style="width:50%"></i></div></td><td><span class="ava" style="background:#f97316">BP</span> Budi Prasetyo</td></tr>
-<tr class="child c1" style="display:none"><td>↳ <span class="ic" style="background:#ef4444">🐞</span> <span class="key">SCRUM-26</span> Search returns wrong results</td><td><div class="bar"><i style="width:20%"></i></div></td><td><span class="ava" style="background:#7c3aed">LP</span> Lina Putri</td></tr>
-<tr class="child c1" style="display:none"><td>↳ <span class="ic" style="background:#a855f7">↳</span> <span class="key">SCRUM-27</span> Validate search input</td><td><div class="bar"><i style="width:0%"></i></div></td><td><span class="ava" style="background:#ec4899">RA</span> Rizky Adi</td></tr>
-<tr class="row" onclick="toggle('c2',this)"><td>▶ <span class="epic-ic">⚡</span> <span class="key">SCRUM-5</span> Enhance communication system</td><td><div class="bar"><i style="width:15%"></i></div></td><td><span class="ava" style="background:#f97316">BP</span> Budi Prasetyo</td></tr>
-<tr class="child c2" style="display:none"><td>↳ <span class="ic" style="background:#22c55e">✓</span> <span class="key">SCRUM-28</span> Send message task</td><td><div class="bar"><i style="width:80%"></i></div></td><td><span class="ava" style="background:#2563eb">AM</span> Arif Mahardika</td></tr>
-<tr class="child c2" style="display:none"><td>↳ <span class="ic" style="background:#2563eb">📖</span> <span class="key">SCRUM-29</span> Group chat story</td><td><div class="bar"><i style="width:30%"></i></div></td><td><span class="ava" style="background:#16a34a">SD</span> Sari Dewi</td></tr>
-<tr class="row"><td>▶ <span class="epic-ic">⚡</span> <span class="key">SCRUM-6</span> Upgrade vehicle fleet management</td><td><div class="bar"><i style="width:45%"></i></div></td><td><span class="ava" style="background:#7c3aed">LP</span> Lina Putri</td></tr>
-<tr class="row"><td>▶ <span class="epic-ic">⚡</span> <span class="key">SCRUM-7</span> Implement resource tracking</td><td><div class="bar"><i style="width:25%"></i></div></td><td><span class="ava" style="background:#ec4899">RA</span> Rizky Adi</td></tr>
-<tr class="row"><td>▶ <span class="epic-ic">⚡</span> <span class="key">SCRUM-8</span> Develop training modules</td><td><div class="bar"><i style="width:0%"></i></div></td><td><span class="ava" style="background:#2563eb">AM</span> Arif Mahardika</td></tr>
-<tr class="row"><td>▶ <span class="epic-ic">⚡</span> <span class="key">SCRUM-9</span> Improve equipment maintenance</td><td><div class="bar"><i style="width:60%"></i></div></td><td><span class="ava" style="background:#16a34a">SD</span> Sari Dewi</td></tr>
-<tr class="row"><td>▶ <span class="epic-ic">⚡</span> <span class="key">SCRUM-10</span> Optimize supply chain logistics</td><td><div class="bar"><i style="width:35%"></i></div></td><td><span class="ava" style="background:#f97316">BP</span> Budi Prasetyo</td></tr>
-<tr class="row"><td>▶ <span class="epic-ic">⚡</span> <span class="key">SCRUM-11</span> Enhance data analytics</td><td><div class="bar"><i style="width:70%"></i></div></td><td><span class="ava" style="background:#7c3aed">LP</span> Lina Putri</td></tr>
-<tr class="row"><td>▶ <span class="epic-ic">⚡</span> <span class="key">SCRUM-12</span> Upgrade emergency response</td><td><div class="bar"><i style="width:10%"></i></div></td><td><span class="ava" style="background:#ec4899">RA</span> Rizky Adi</td></tr>
-<tr class="row"><td>▶ <span class="epic-ic">⚡</span> <span class="key">SCRUM-13</span> Implement weather monitoring</td><td><div class="bar"><i style="width:0%"></i></div></td><td><span class="ava" style="background:#2563eb">AM</span> Arif Mahardika</td></tr>
-<tr class="row"><td>▶ <span class="epic-ic">⚡</span> <span class="key">SCRUM-14</span> Develop volunteer coordination</td><td><div class="bar"><i style="width:40%"></i></div></td><td><span class="ava" style="background:#16a34a">SD</span> Sari Dewi</td></tr>
-<tr class="row"><td>▶ <span class="epic-ic">⚡</span> <span class="key">SCRUM-15</span> Improve incident reporting</td><td><div class="bar"><i style="width:55%"></i></div></td><td><span class="ava" style="background:#f97316">BP</span> Budi Prasetyo</td></tr>
-</table></div>
-<div class="right">
-<div class="timeline-head"><div>Sun<br>3 Dec</div><div>Mon<br>4 Dec</div><div>Tue<br>5 Dec</div><div>Wed<br>6 Dec</div><div>Thu<br>7 Dec</div><div>Fri<br>8 Dec</div><div>Sat<br>9 Dec</div><div>Sun<br>10 Dec</div><div class="today">Mon<br>11 Dec</div><div>Tue<br>12 Dec</div><div>Wed<br>13 Dec</div><div>Thu<br>14 Dec</div><div>Fri<br>15 Dec</div><div>Sat<br>16 Dec</div><div>Sun<br>17 Dec</div><div>Mon<br>18 Dec</div></div>
-<div class="sprint-bar">⏱ SCRUM Sprint 7 &nbsp; 4 Dec - 18 Dec</div>
-<div class="grid"><div class="today-line"></div>
-<div class="gbar" style="top:52px;left:10px;width:420px"></div>
-<div class="gbar" style="top:90px;left:130px;width:250px;background:#22c55e"></div>
-<div class="gbar" style="top:128px;left:200px;width:180px;background:#2563eb"></div>
-<div class="gbar" style="top:166px;left:300px;width:120px;background:#ef4444"></div>
-<div class="gbar" style="top:204px;left:400px;width:100px;background:#a855f7"></div>
-<div class="gbar" style="top:242px;left:20px;width:380px"></div>
-<div class="gbar" style="top:280px;left:180px;width:220px;background:#22c55e"></div>
-<div class="gbar" style="top:318px;left:260px;width:160px;background:#2563eb"></div>
-<div class="gbar" style="top:356px;left:30px;width:350px"></div>
-<div class="gbar" style="top:394px;left:120px;width:280px"></div>
-<div class="gbar" style="top:432px;left:220px;width:200px"></div>
-<div class="gbar" style="top:470px;left:40px;width:320px"></div>
-<div class="gbar" style="top:508px;left:150px;width:240px"></div>
-<div class="gbar" style="top:546px;left:260px;width:180px"></div>
-<div class="gbar" style="top:584px;left:60px;width:300px"></div>
+<div class="topbar">
+<input id="newEpicName" placeholder="Nama Epic baru - misal: CR Pembayaran QRIS" style="flex:1;min-width:220px">
+<input id="newEpicAssignee" placeholder="Assignee Epic">
+<select id="newEpicStatus"><option>To Do</option><option>In Progress</option><option>Done</option><option>Interview</option></select>
+<input id="newEpicDate" type="date">
+<button onclick="addEpic()">+ Add Epic</button>
 </div>
-</div>
-</div>
-<div class="footer"><span><b>12</b> items &nbsp; <b>8</b> scheduled &nbsp; <b>4</b> unscheduled</span><span>Days Weeks Months Quarters &nbsp; ● Today</span></div>
-</div>
-<div class="zoom"><button onclick="location.href=\'board.html\'">+ Create</button><button class="on" onclick="setSkala('Days',this)"> Days </button><button onclick="setSkala('Weeks',this)"> Weeks </button><button onclick="setSkala('Months',this)"> Months </button><button onclick="setSkala('Quarters',this)"> Quarters </button></div>
+<div id="list"></div>
 <script>
-
-let nextId=30;
-function showAdd(ev,epic,cls){
-  ev.stopPropagation();
-  document.querySelectorAll('.pop').forEach(e=>e.remove());
-  const d=document.createElement('div');d.className='pop';
-  d.innerHTML='<b>+ Add ke '+epic+'</b>'+
-  '<button onclick="addChild(\''+cls+'\',\''+epic+'\',\'task\',\'Task\')">✅ Task</button>'+
-  '<button onclick="addChild(\''+cls+'\',\''+epic+'\',\'bug\',\'Bug\')">🐞 Bug</button>'+
-  '<button onclick="addChild(\''+cls+'\',\''+epic+'\',\'feature\',\'Feature\')">✨ Feature</button>'+
-  '<button onclick="addChild(\''+cls+'\',\''+epic+'\',\'story\',\'Story\')">📖 Story</button>'+
-  '<button onclick="addChild(\''+cls+'\',\''+epic+'\',\'subtask\',\'Subtask\')">↳ Subtask</button>';
-  d.style.left=(ev.clientX+10)+'px';d.style.top=(ev.clientY+10)+'px';
-  document.body.appendChild(d);
-  document.addEventListener('click',()=>d.remove(),{once:true});
-}
-function addChild(cls,epic,type,label){
-  const title=prompt('Nama '+label+' baru untuk '+epic+':');
-  if(!title) return;
-  nextId++;const key='SCRUM-'+nextId;
-  const icons={task:['#22c55e','✓'],bug:['#ef4444','🐞'],feature:['#7c3aed','✨'],story:['#2563eb','📖'],subtask:['#a855f7','↳']};
-  const [bg,ic]=icons[type];
-  // cari row epic terakhir dari grup cls, sisipkan setelah anak terakhir grup itu
-  const rows=[...document.querySelectorAll('.'+cls)];
-  const last=rows.length?rows[rows.length-1]:document.querySelector('[onclick*="'+cls+'"]');
-  const tr=document.createElement('tr');tr.className='child '+cls;
-  tr.innerHTML='<td>↳ <span class="ic" style="background:'+bg+'">'+ic+'</span> <span class="key">'+key+'</span> '+title+' <span style="font-size:11px;background:#eef2ff;padding:2px 6px;border-radius:20px">'+label+'</span></td><td><div class="bar"><i style="width:0%"></i></div></td><td><span class="ava" style="background:#2563eb">AM</span> Arif Mahardika</td>';
-  last.after(tr);
-  // tambah bar di timeline (kira-kira)
-  const g=document.querySelector('.grid');
-  if(g){const b=document.createElement('div');b.className='gbar';b.style.cssText='top:'+(100+rows.length*38)+'px;left:200px;width:150px;background:'+bg;g.appendChild(b);}
-  __toast(label+' '+key+' ditambahkan ke '+epic);
-}
-function toggle(cls,el){document.querySelectorAll('.'+cls).forEach(r=>{r.style.display=r.style.display==='none'?'table-row':'none'});el.innerHTML=el.innerHTML.replace('▶','▼').replace('▼','▶');}
-
-document.querySelectorAll('tr.row').forEach((r,i)=>{
-  const cls='c'+(i+1);
-  const key=r.querySelector('.key')?.textContent||('SCRUM-'+(i+3));
-  const btn=document.createElement('button');btn.className='addbtn';btn.textContent='+';btn.title='Add Task / Bug / Feature / Story / Subtask';
-  btn.onclick=(e)=>showAdd(e,key,cls);
-  r.querySelector('td').appendChild(btn);
-});
-</script>
-<script>
-</script>
-
-function addSubtask(btn){let d=document.createElement('div');d.textContent='➕ Sub-task baru - '+new Date().toLocaleTimeString();d.style.cssText='padding:8px;background:#f0fdf4;border:1px dashed #22c55e;border-radius:8px;margin:6px 0';(btn.closest('.row,.card,tr')||document.body).after(d)}
-
-</script><script>
-
-window.__cnt=(window.__cnt||0);
-
-
-</script><script>
-window.__cnt=window.__cnt||0;
-</script>
-<!-- KANTOR_KANBAN_SYNC: baca kanban dari Board -->
-
-</body>
-</html>
+const KEY='proyek_epics_v1';
+function seed(){return [{id:'E1',name:'Implement search and rescue operations',key:'SCRUM-3',status:'In Progress',assignee:'Arif Mahardika',date:new Date().toISOString().slice(0,10),children:[{id:'C1',key:'SCRUM-27',name:'Validate search input',type:'Task',status:'To Do',assignee:'Rizky Adi',date:new Date().toISOString().slice(0,10)},{id:'C2',key:'SCRUM-28',name:'Search result highlight',type:'Feature',status:'In Progress',assignee:'Arif Mahardika',date:new Date().toISOString().slice(0,10)}]}];}
+let data=JSON.parse(localStorage.getItem(KEY)||'null')||seed();
+function save(){localStorage.setItem(KEY,JSON.stringify(data));render();}
+function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function inTime(d,mode){if(!mode||!d)return true;const x=new Date(d+'T00:00:00'),n=new Date();n.setHours(0,0,0,0);if(mode==='today')return x.getTime()===n.getTime();if(mode==='week'){const s=new Date(n);s.setDate(n.getDate()-n.getDay());const e=new Date(s);e.setDate(s.getDate()+6);return x>=s&&x<=e;}if(mode==='month')return x.getFullYear()===n.getFullYear()&&x.getMonth()===n.getMonth();if(mode==='quarter')return x.getFullYear()===n.getFullYear()&&Math.floor(x.getMonth()/3)===Math.floor(n.getMonth()/3);return true;}
+function matches(e){const q=(document.getElementById('q').value||'').toLowerCase(),st=document.getElementById('fStatus').value,as=document.getElementById('fAssignee').value,tm=document.getElementById('fTime').value;if(q&&!(e.name.toLowerCase().includes(q)||e.assignee.toLowerCase().includes(q)||e.children.some(c=>(c.name+c.assignee+c.type).toLowerCase().includes(q))))return false;if(st&&e.status!==st&&!e.children.some(c=>c.status===st))return false;if(as&&e.assignee!==as&&!e.children.some(c=>c.assignee===as))return false;if(tm&&!inTime(e.date,tm)&&!e.children.some(c=>inTime(c.date,tm)))return false;return true;}
+function render(){const ass=new Set();data.forEach(e=>{ass.add(e.assignee);e.children.forEach(c=>ass.add(c.assignee))});const sel=document.getElementById('fAssignee');const cur=sel.value;sel.innerHTML='<option value="">Semua Assignee</option>'+[...ass].map(a=>`<option>${esc(a)}</option>`).join('');sel.value=cur;const list=document.getElementById('list');let shown=data.filter(matches);document.getElementById('count').textContent=shown.length+' Epic - '+shown.reduce((a,e)=>a+e.children.length,0)+' Child';list.innerHTML=shown.map(e=>`<div class="epic"><div class="epic-head"><b>${esc(e.key)} - ${esc(e.name)}</b><span class="badge">${esc(e.status)}</span><span class="badge">${esc(e.assignee)}</span><span class="badge">${esc(e.date||'-')}</span><span class="muted">${e.children.length} child</span><span style="margin-left:auto;display:flex;gap:6px;flex-wrap:wrap"><button class="ghost" onclick="editEpic('${e.id}')">Edit</button><button class="danger" onclick="delEpic('${e.id}')">Delete</button></span></div><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px"><input id="cn-${e.id}" placeholder="Nama child baru"><select id="ct-${e.id}"><option>Task</option><option>Feature</option><option>Bugs</option></select><select id="cs-${e.id}"><option>To Do</option><option>In Progress</option><option>Done</option><option>Interview</option></select><input id="ca-${e.id}" placeholder="Assignee"><input id="cd-${e.id}" type="date"><button onclick="addChild('${e.id}')">+ Add Child</button></div>${e.children.map(c=>`<div class="child"><span>↳ <b>${esc(c.key)}</b> [${esc(c.type)}] ${esc(c.name)}</span><span class="badge">${esc(c.status)}</span><span class="badge">${esc(c.assignee)}</span><span class="badge">${esc(c.date||'-')}</span><span style="margin-left:auto;display:flex;gap:6px"><button class="ghost" onclick="editChild('${e.id}','${c.id}')">Edit</button><button class="danger" onclick="delChild('${e.id}','${c.id}')">Delete</button></span></div>`).join('')||'<p class="muted">Belum ada child.</p>'}</div>`).join('')||'<p style="padding:20px">Tidak ada Epic yang cocok. Coba Reset.</p>';}
+function newKey(prefix){return prefix+'-'+Math.floor(100+Math.random()*900);}
+function addEpic(){const n=document.getElementById('newEpicName').value.trim();if(!n)return alert('Nama Epic wajib diisi');data.unshift({id:'E'+Date.now(),name:n,key:newKey('SCRUM'),status:document.getElementById('newEpicStatus').value,assignee:document.getElementById('newEpicAssignee').value.trim()||'Unassigned',date:document.getElementById('newEpicDate').value||new Date().toISOString().slice(0,10),children:[]});document.getElementById('newEpicName').value='';save();}
+function editEpic(id){const e=data.find(x=>x.id===id);if(!e)return;const n=prompt('Edit nama Epic',e.name);if(n===null)return;const a=prompt('Edit assignee',e.assignee);if(a===null)return;const s=prompt('Edit status (To Do / In Progress / Done / Interview)',e.status);if(s===null)return;const d=prompt('Edit tanggal (YYYY-MM-DD)',e.date);if(d===null)return;e.name=n;e.assignee=a;e.status=s;e.date=d;save();}
+function delEpic(id){if(!confirm('Hapus Epic + semua child-nya?'))return;data=data.filter(x=>x.id!==id);save();}
+function addSubtask(epicId){const e=data.find(x=>x.id===epicId);if(!e)return;const n=prompt('Nama sub-task baru');if(!n)return;e.children.push({id:'C'+Date.now(),key:newKey('SCRUM'),name:n,type:'Task',status:'To Do',assignee:'Unassigned',date:new Date().toISOString().slice(0,10)});save();}
+function addChild(epicId){const e=data.find(x=>x.id===epicId);if(!e)return;const n=document.getElementById('cn-'+epicId).value.trim();if(!n)return alert('Nama child wajib diisi');e.children.push({id:'C'+Date.now(),key:newKey('SCRUM'),name:n,type:document.getElementById('ct-'+epicId).value,status:document.getElementById('cs-'+epicId).value,assignee:document.getElementById('ca-'+epicId).value.trim()||'Unassigned',date:document.getElementById('cd-'+epicId).value||new Date().toISOString().slice(0,10)});save();}
+function editChild(eid,cid){const e=data.find(x=>x.id===eid);const c=e&&e.children.find(x=>x.id===cid);if(!c)return;const n=prompt('Edit nama child',c.name);if(n===null)return;const t=prompt('Edit tipe (Task / Feature / Bugs)',c.type);if(t===null)return;const s=prompt('Edit status (To Do / In Progress / Done / Interview)',c.status);if(s===null)return;const a=prompt('Edit assignee',c.assignee);if(a===null)return;const d=prompt('Edit tanggal (YYYY-MM-DD)',c.date);if(d===null)return;c.name=n;c.type=t;c.status=s;c.assignee=a;c.date=d;save();}
+function delChild(eid,cid){if(!confirm('Hapus child ini?'))return;const e=data.find(x=>x.id===eid);e.children=e.children.filter(x=>x.id!==cid);save();}
+function resetFilter(){document.getElementById('q').value='';document.getElementById('fStatus').value='';document.getElementById('fAssignee').value='';document.getElementById('fTime').value='';render();}
+render();
+</script></body></html>
