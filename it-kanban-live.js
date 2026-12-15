@@ -154,6 +154,11 @@
   function issueLink(issue) {
     const link = node('a', issue.key);
     link.href = `https://inacash-team.atlassian.net/browse/${encodeURIComponent(issue.key)}`;
+    link.target = '_blank';
+    link.rel = 'noopener';
+    link.title = `Buka ${issue.key} di Jira Real (inacash-team.atlassian.net) - bukan Zira Local`;
+    link.setAttribute('aria-label', `Buka ${issue.key} di Jira Real`);
+    link.textContent = `${issue.key} ↗`;
     link.style.color = '#38bdf8';
     return link;
   }
