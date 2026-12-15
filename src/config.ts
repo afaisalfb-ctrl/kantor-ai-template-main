@@ -9,7 +9,7 @@ import laporanMonthly from './laporan-monthly.json';
 import type { GayaId } from './gaya/daftar';
 
 export const KANTOR = {
-  nama: 'Kantor Faisal',
+  nama: 'Zira',
   /** Baris kecil di bawah nama (mis. nama perusahaan). */
   subjudul: 'Perusahaan AF',
 };
@@ -49,7 +49,7 @@ export type Aktivitas = 'kerja' | 'laporan' | 'belajar';
 /** Jadwal kerja (WIB). `agen: '*'` = semua agen. `hari` 1 = Senin … 7 = Minggu. `menit` = lama tampil. */
 export const AGEN: Agen[] = [
   { key: 'faisal', nama: 'Faisal', tugas: 'Head PMO - Kontrol all tugas', ruang: 'meeting', warna: '#e4572e', x: -5.2, z: -1.4 },
-  { key: 'ina', nama: 'Ina', tugas: 'PM - Ambil data dari Jira', ruang: 'meeting', warna: '#2a9d8f', x: -3.2, z: -1.4 },
+  { key: 'ina', nama: 'Ina', tugas: 'PM - Ambil data dari Zira', ruang: 'meeting', warna: '#2a9d8f', x: -3.2, z: -1.4 },
   { key: 'budi', nama: 'Budi', tugas: 'IT Dev - Development semua kebutuhan', ruang: 'kerja', warna: '#8e6bd8', x: -4.2, z: 1.2 },
   { key: 'ian', nama: 'Ian', tugas: 'Design - Design kebutuhan', ruang: 'focus', warna: '#3a86ff', x: 3.6, z: -1.2 },
   { key: 'jojo', nama: 'Jojo', tugas: 'Analys - Analis kebutuhan', ruang: 'kerja', warna: '#ff5d8f', x: 5.4, z: 0.8 },
