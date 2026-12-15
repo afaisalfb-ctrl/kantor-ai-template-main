@@ -448,5 +448,85 @@ renderBerandaCharts();
 })();
 </script>
 
+
+<script>
+(function(){
+  function renderRealBurnVelocity(){
+    fetch('proyek-data.json', {cache:'no-store'}).then(function(r){ return r.json(); }).then(function(data){
+      if(!Array.isArray(data)) data = data.epics || [];
+      if(!data.length) return;
+      // --- Velocity: Done per Epic (real) ---
+      var vCards = Array.from(document.querySelectorAll('.card')).filter(function(c){ return c.textContent.includes('Velocity'); });
+      if(vCards.length){
+        var maxDone = 1;
+        var perEpic = data.map(function(ep){
+          var tot = 0, done = 0;
+          (function walk(n){ tot++; if(n.status === 'Done') done++; (n.children||[]).forEach(walk); })(ep);
+          // Jangan hitung node Epic-nya sendiri: kurangi 1
+          tot = Math.max(0, tot - 1); done = Math.max(0, done - (ep.status === 'Done' ? 1 : 0));
+          return { name: ep.name || ep.key, done: done, tot: tot };
+        });
+        perEpic.forEach(function(e){ if(e.done > maxDone) maxDone = e.done; });
+        var vHtml = perEpic.map(function(e){
+          var w = maxDone ? Math.round(e.done / maxDone * 100) : 0;
+          return '<div class="wl-row"><div class="wl-top"><span class="wl-name">' + e.name.replace(/</g,'&lt;') + '</span><span class="wl-pct">' + e.done + ' Done / ' + e.tot + ' issue</span></div><div class="wl-track"><div class="wl-fill" style="width:' + w + '%"></div></div></div>';
+        }).join('');
+        var vBox = vCards[0].querySelector('.velocity-chart, .chart, div:last-child');
+        // Tempel setelah subtitle, ganti isi chart lama
+        var sub = vCards[0].querySelector('.sub');
+        var old = vCards[0].querySelector('[data-real-velocity]');
+        if(!old){ old = document.createElement('div'); old.setAttribute('data-real-velocity','1'); if(sub) sub.after(old); else vCards[0].appendChild(old); }
+        // Sembunyiin CUMA bar demo S20-S24, jangan wrapper-nya
+        Array.from(vCards[0].querySelectorAll('div')).forEach(function(el){ if(!el.closest('[data-real-velocity]') && /\bS20\b/.test(el.textContent||'') && el.textContent.length < 200) el.style.display = 'none'; });
+        old.innerHTML = '<div class="sub">Issue Done per Epic — data real dari menu Proyek (Story Point masih 0, jadi pakai jumlah Done)</div>' + vHtml;
+      }
+      // --- Burndown: Sisa Aktual vs Sisa Ideal (Epic berjalan) ---
+      var bCards = Array.from(document.querySelectorAll('.card')).filter(function(c){ return c.textContent.includes('Burndown'); });
+      if(bCards.length){
+        // Burndown: 1 blok per Epic (ALL project), bukan cuma 1 yang berjalan
+        var bCards = Array.from(document.querySelectorAll('.card')).filter(function(c){ return c.textContent.includes('Burndown'); });
+        if(bCards.length){
+          var today = new Date(); today.setHours(0,0,0,0);
+          var runningEpics = data.filter(function(e){ return e.status === 'In Progress'; });
+          if(!runningEpics.length && data.length) runningEpics = [data[0]];
+          var allHtml = runningEpics.map(function(ep){
+            var tot = 0, done = 0;
+            (function walk(n){ tot++; if(n.status === 'Done') done++; (n.children||[]).forEach(walk); })(ep);
+            tot = Math.max(0, tot - 1); done = Math.max(0, done - (ep.status === 'Done' ? 1 : 0));
+            var sisaAktual = tot - done;
+            var start = new Date(ep.startDate || ep.date); var end = new Date(ep.dueDate || ep.date);
+            if(!(end > start)) end = new Date(start.getTime() + 14*86400000);
+            var totalHari = Math.max(1, Math.round((end - start) / 86400000));
+            var lewat = Math.min(totalHari, Math.max(0, Math.round((today - start) / 86400000)));
+            var sisaIdeal = Math.round(tot * (1 - lewat / totalHari));
+            var selisih = sisaAktual - sisaIdeal;
+            var status = selisih > 0 ? '🔴 Tertinggal ' + selisih + ' issue' : selisih < 0 ? '🟢 Lebih cepat ' + (-selisih) + ' issue' : '🟢 Pas target';
+            var wAktual = tot ? Math.round(sisaAktual / tot * 100) : 0;
+            var wIdeal = tot ? Math.round(sisaIdeal / tot * 100) : 0;
+            return '<div style="margin-top:14px;border-top:1px solid #e2e8f0;padding-top:10px">'
+              + '<div class="sub" style="margin-bottom:8px"><b>' + (ep.name||ep.key).replace(/</g,'&lt;') + '</b> — Hari ke-' + lewat + ' dari ' + totalHari + ' hari • Total ' + tot + ' issue • ' + status + '</div>'
+              + '<div class="wl-row"><div class="wl-top"><span class="wl-name">Sisa Ideal</span><span class="wl-pct">' + sisaIdeal + ' issue</span></div><div class="wl-track"><div class="wl-fill" style="width:' + wIdeal + '%;background:#94a3b8"></div></div></div>'
+              + '<div class="wl-row"><div class="wl-top"><span class="wl-name">Sisa Aktual</span><span class="wl-pct">' + sisaAktual + ' issue • ' + done + ' Done</span></div><div class="wl-track"><div class="wl-fill" style="width:' + wAktual + '%;background:' + (selisih > 0 ? '#dc2626' : '#16a34a') + '"></div></div></div></div>';
+          }).join('');
+          var bBox = bCards[0].querySelector('[data-real-burndown]');
+          if(!bBox){ bBox = document.createElement('div'); bBox.setAttribute('data-real-burndown','1'); var s2 = bCards[0].querySelector('.sub'); if(s2) s2.after(bBox); else bCards[0].appendChild(bBox); }
+          bBox.innerHTML = '<div class="sub">Sprint yang berjalan — data real dari menu Proyek (' + runningEpics.length + ' Epic berjalan)</div>' + allHtml;
+          // Bersihin sisa demo: Project KAI, legend Ideal-Aktual, subtitle demo
+          Array.from(bCards[0].querySelectorAll('*')).forEach(function(el){
+            if(el.closest('[data-real-burndown]')) return;
+            var txt = (el.textContent||'').trim();
+            if(el.tagName === 'svg' || el.tagName === 'CANVAS') el.style.display = 'none';
+            else if(txt === '— Ideal — Aktual' || txt === 'Ideal — Aktual' || txt === 'Ideal vs Aktual — Sprint yang berjalan' || txt.indexOf('Project KAI') === 0) el.style.display = 'none';
+          });
+        }
+      }
+    }).catch(function(){});
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', renderRealBurnVelocity);
+  else renderRealBurnVelocity();
+  setTimeout(renderRealBurnVelocity, 800);
+})();
+</script>
+
 </body>
 </html>
