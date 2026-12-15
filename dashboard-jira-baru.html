@@ -38,6 +38,22 @@ h3{margin:0;font-size:16px} .sub{font-size:12px;color:#8993a4}
 .act{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid #f1f5f9}.act .dot{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:14px;flex-shrink:0}.act b{font-size:13px}.act small{color:#94a3b8;display:block}
 .check2{display:flex;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid #f1f5f9;font-size:14px}.box{width:20px;height:20px;border-radius:6px;border:2px solid #cbd5e1;display:grid;place-items:center;font-size:12px;flex-shrink:0}.box.done{background:#2563eb;border-color:#2563eb;color:#fff}
 </style>
+
+<style>
+.wl-row{margin:14px 0}
+.wl-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px;margin-bottom:6px}
+.wl-name{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wl-pct{font-weight:700;white-space:nowrap;color:#172b4d}
+.wl-track{background:#eef0f5;height:16px;border-radius:20px;overflow:hidden}
+.wl-fill{height:16px;border-radius:20px;background:linear-gradient(90deg,#2563eb,#7c3aed);min-width:8px}
+</style>
+
+<style>
+.charts-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-top:16px}
+@media(max-width:1100px){.charts-row{grid-template-columns:1fr 1fr}}
+@media(max-width:800px){.charts-row{grid-template-columns:1fr}}
+.charts-row .card{margin:0}
+</style>
 </head>
 <body>
 <div class="side">
@@ -70,9 +86,12 @@ h3{margin:0;font-size:16px} .sub{font-size:12px;color:#8993a4}
 <div class="card stat"><div class="icon" style="background:#fce8e6">⚠</div><small>Overdue</small><div><b id="cOverdue">0</b> <span class="up r">↘ -0.8%</span></div><div class="sub">Belum Done &amp; tanggal lewat • belum ada due_date Ina Jira</div><svg class="spark" width="100%" height="28"><polyline points="0,10 30,14 60,12 90,18 120,16 150,20" fill="none" stroke="#dc2626" stroke-width="2"/></svg></div>
 </div>
 <div class="grid2">
-<div class="card"><div style="display:flex;justify-content:space-between"><div><h3>Grafik Burndown</h3><div class="sub">Ideal vs Aktual • Sprint 24 - Web App Revamp</div></div><span>📅 Sprint 24 ▾</span></div><svg width="100%" height="180" style="margin-top:10px"><polyline points="0,30 50,50 100,70 150,95 200,115 250,135 300,150" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5 5"/><polyline points="0,30 50,45 100,65 150,80 200,95 250,105 300,110" fill="none" stroke="#2563eb" stroke-width="3"/><polygon points="0,30 50,45 100,65 150,80 200,95 250,105 300,110 300,180 0,180" fill="#2563eb" opacity="0.08"/></svg><div style="display:flex;gap:14px;font-size:12px;color:#6b778c"><span>— Ideal</span><span style="color:#2563eb">— Aktual</span></div><p style="font-size:12px;color:#6b778c">Ideal vs Aktual - demo visual, angka kartu di atas yang real</p></div>
+<div class="card"><div style="display:flex;justify-content:space-between"><div><h3>Grafik Burndown</h3><div class="sub">Ideal vs Aktual • Sprint 24 - Web App Revamp</div></div><span>📅 Sprint 24 ▾</span></div><svg width="100%" height="180" style="margin-top:10px"><polyline points="0,30 50,50 100,70 150,95 200,115 250,135 300,150" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5 5"/><polyline points="0,30 50,45 100,65 150,80 200,95 250,105 300,110" fill="none" stroke="#2563eb" stroke-width="3"/><polygon points="0,30 50,45 100,65 150,80 200,95 250,105 300,110 300,180 0,180" fill="#2563eb" opacity="0.08"/></svg><div style="display:flex;gap:14px;font-size:12px;color:#6b778c"><span>— Ideal</span><span style="color:#2563eb">— Aktual</span></div><p style="font-size:12px;color:#6b778c">Ideal vs Aktual — Sprint yang berjalan</p></div>
 <div class="card"><h3>Velocity Tim</h3><div class="sub">5 Sprint Terakhir</div><div class="bars"><div class="bar" style="height:90px">42<div style="font-weight:400;font-size:11px;margin-top:auto">S20</div></div><div class="bar" style="height:120px">56<div style="font-weight:400;font-size:11px;margin-top:auto">S21</div></div><div class="bar" style="height:100px">48<div style="font-weight:400;font-size:11px;margin-top:auto">S22</div></div><div class="bar" style="height:140px">62<div style="font-weight:400;font-size:11px;margin-top:auto">S23</div></div><div class="bar" style="height:160px;background:linear-gradient(#c4b5fd,#7c3aed)">74<div style="font-weight:400;font-size:11px;margin-top:auto">S24</div></div></div></div>
-<div class="card"><h3>Distribusi Status</h3><div class="sub">Total Issue</div><div class="donut"></div><div style="text-align:center"><b style="font-size:28px" id="donutTotal">70</b><div class="sub">Total Issue</div></div><div class="legend"><div><span>🔵 To Do</span><b><span id="dTodo">1</span> • 1.4%</b></div><div><span>🟡 In Progress</span><b><span id="dProg">3</span> • 4.3%</b></div><div><span>🟢 Done</span><b><span id="dDone">66</span> • 94.3%</b></div></div></div>
+<div class="card"><h3>Distribusi Status</h3><div class="sub">Total Issue</div><div class="donut"></div><div style="text-align:center"><b style="font-size:28px" id="donutTotal">70</b><div class="sub">Total Issue</div></div><div class="legend"><div><span>🔵 To Do</span><b><span id="dTodo">1</span> • 1.4%</b></div><div><span>🟡 In Progress</span><b><span id="dProg">3</span> • 4.3%</b></div><div><span>🟢 Done</span><b><span id="dDone">66</span> • 94.3%</b></div></div>
+<div class="card"><h3>📊 Workload per Assignee</h3><div class="sub" id="wlSub">Sprint yang berjalan</div><div id="wlChart"></div></div>
+<div class="card"><h3>📈 Persentase per Epic</h3><div class="sub" id="epSub">Sprint yang berjalan — Epic = Project / CR</div><div id="epChart"></div></div>
+</div>
 </div>
 <div class="grid3">
 <div><div class="sprint"><b>🚀 Sprint Goal</b><div style="font-size:28px;font-weight:800"><span id="sprintPct">92%</span> tercapai!</div><p style="font-size:12px;opacity:.9" id="sprintDays">Tersisa 3 hari lagi untuk Sprint 24</p><div style="background:rgba(255,255,255,.3);height:8px;border-radius:20px"><div id="sprintBar" style="background:#fff;height:8px;width:92%;border-radius:20px"></div></div><button onclick="goScrum()">Lihat Detail Sprint</button></div></div></div>
@@ -325,5 +344,109 @@ function updateOverdue(){
 }
 updateOverdue();
 </script>
+
+<script>
+function renderBerandaCharts(){
+  function calc(data){
+    if(!Array.isArray(data) || !data.length) return;
+    var running = data.filter(function(e){ return e.status === 'In Progress'; });
+    if(!running.length) running = [data[0]];
+    var label = running.map(function(e){ return e.name || e.key; }).join(', ');
+    var wl = document.getElementById('wlSub'); if(wl) wl.textContent = 'Sprint yang berjalan: ' + label;
+    var ep = document.getElementById('epSub'); if(ep) ep.textContent = 'Sprint yang berjalan: ' + label + ' — Epic = Project / CR';
+    // Kumpulkan semua Task/Bugs/Subtask di sprint berjalan (bukan node Epic-nya)
+    var items = [];
+    running.forEach(function(epic){
+      function walk(n){ if(n !== epic) items.push(n); (n.children || []).forEach(walk); }
+      (epic.children || []).forEach(walk);
+    });
+    // Chart 1: Workload per Assignee
+    var byAss = {};
+    items.forEach(function(n){ var a = (n.pic || n.assignee || 'Unassigned').trim() || 'Unassigned'; byAss[a] = (byAss[a] || 0) + 1; });
+    var wlBox = document.getElementById('wlChart');
+    if(wlBox){
+      var total = items.length || 1;
+      var rows = Object.keys(byAss).sort(function(a,b){ return byAss[b] - byAss[a]; }).map(function(a){
+        var pct = Math.round(byAss[a] / total * 100);
+        return '<div class="wl-row"><div class="wl-top"><span class="wl-name">' + a.replace(/</g,'&lt;') + '</span><span class="wl-pct">' + byAss[a] + ' issue • ' + pct + '%</span></div><div class="wl-track"><div class="wl-fill" style="width:' + pct + '%"></div></div></div>';
+      });
+      wlBox.innerHTML = rows.length ? rows.join('') : '<div class="sub">Belum ada issue di sprint yang berjalan.</div>';
+    }
+    // Chart 2: Persentase per Epic (Done / total di Epic itu)
+    var epBox = document.getElementById('epChart');
+    if(epBox){
+      var rows2 = running.map(function(epic){
+        var tot = 0, done = 0;
+        function walk2(n){ tot++; if(n.status === 'Done') done++; (n.children || []).forEach(walk2); }
+        (epic.children || []).forEach(walk2);
+        var pct = tot ? Math.round(done / tot * 100) : (epic.status === 'Done' ? 100 : 0);
+        var color = pct >= 80 ? '#16a34a' : pct >= 50 ? '#2563eb' : '#f97316';
+        return '<div class="wl-row"><div class="wl-top"><span class="wl-name">' + (epic.name || epic.key || '-').replace(/</g,'&lt;') + '</span><span class="wl-pct">' + done + '/' + tot + ' Done • ' + pct + '%</span></div><div class="wl-track"><div class="wl-fill" style="width:' + pct + '%;background:' + color + '"></div></div></div>';
+      });
+      epBox.innerHTML = rows2.join('');
+
+    try{
+    var catBox = document.getElementById('catChart');
+    if(catBox){
+      var names = Object.keys(byAss);
+      var avg = names.length ? items.length / names.length : 0;
+      var cats = { 'Overload':0, 'Normal':0, 'Underutilized':0 };
+      var rows3 = names.sort(function(a,b){ return byAss[b] - byAss[a]; }).map(function(a){
+        var ratio = avg ? byAss[a] / avg : 0;
+        var cat = ratio >= 1.5 ? 'Overload' : ratio < 0.75 ? 'Underutilized' : 'Normal';
+        cats[cat]++;
+        var color = cat === 'Overload' ? '#dc2626' : cat === 'Underutilized' ? '#2563eb' : '#16a34a';
+        var emoji = cat === 'Overload' ? '🔴' : cat === 'Underutilized' ? '🔵' : '🟢';
+        var pct = Math.round(byAss[a] / (items.length || 1) * 100);
+        return '<div class="wl-row"><div class="wl-top"><span class="wl-name">' + a.replace(/</g,'&lt;') + '</span><span class="wl-pct">' + emoji + ' ' + cat + ' • ' + byAss[a] + ' issue</span></div><div class="wl-track"><div class="wl-fill" style="width:' + pct + '%;background:' + color + '"></div></div><div style="font-size:11px;color:#6b778c;margin-top:4px">Rasio ' + ratio.toFixed(1) + 'x rata-rata (' + avg.toFixed(1) + ' issue/orang)</div></div>';
+      });
+      var sum = '<div style="display:flex;gap:8px;flex-wrap:wrap;font-size:12px;margin-bottom:10px"><span>🔴 Overload: <b>' + cats['Overload'] + ' orang</b></span><span>🟢 Normal: <b>' + cats['Normal'] + ' orang</b></span><span>🔵 Underutilized: <b>' + cats['Underutilized'] + ' orang</b></span></div>';
+      catBox.innerHTML = sum + (rows3.length ? rows3.join('') : '<div class="sub">Belum ada issue di sprint yang berjalan.</div>');
+    }
+    }catch(e){ console.warn('kategori gagal', e); }
+    }
+  }
+  try{ var d = JSON.parse(localStorage.getItem('proyek_epics_v1') || 'null'); if(Array.isArray(d) && d.length){ calc(d); return; } }catch(e){}
+  fetch('proyek-data.json', {cache:'no-store'}).then(function(r){ return r.json(); }).then(calc).catch(function(){});
+}
+renderBerandaCharts();
+</script>
+
+
+<script>
+(function(){
+  function tidyLayout(){
+    var wlCard = document.getElementById('wlChart');
+    var epCard = document.getElementById('epChart');
+    if(!wlCard || !epCard) return;
+    wlCard = wlCard.closest('.card'); epCard = epCard.closest('.card');
+    if(!wlCard || !epCard) return;
+    if(document.getElementById('chartsRow')) return;
+    // Buat card Kategori kalau belum ada
+    if(!document.getElementById('catChart')){
+      var cc = document.createElement('div'); cc.className = 'card';
+      cc.innerHTML = '<h3>⚖️ Kategori Workload</h3><div class="sub">Overload / Normal / Underutilized — Sprint yang berjalan</div><div id="catChart"></div>';
+      wlCard.parentElement.appendChild(cc);
+    }
+    var row = document.createElement('div');
+    row.id = 'chartsRow'; row.className = 'charts-row';
+    row.appendChild(wlCard); row.appendChild(epCard);
+    var catCard = document.getElementById('catChart');
+    if(catCard){ var cc2 = catCard.closest('.card'); if(cc2) row.appendChild(cc2); }
+    // Tempel setelah grid atas (parent dari kolom-kolom card)
+    var parent = wlCard.parentElement;
+    // Naik sampai ketemu container grid utama, lalu tempel row setelahnya
+    var grid = parent;
+    while(grid && !grid.className.includes('grid') && grid.parentElement) grid = grid.parentElement;
+    if(grid && grid.parentElement) grid.parentElement.insertBefore(row, grid.nextSibling);
+    else document.querySelector('.main').appendChild(row);
+  }
+  function tidyAndRender(){ tidyLayout(); setTimeout(function(){ if(typeof renderBerandaCharts === 'function') renderBerandaCharts(); }, 100); }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', tidyAndRender);
+  else tidyLayout();
+  setTimeout(tidyAndRender, 800);
+})();
+</script>
+
 </body>
 </html>
