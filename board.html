@@ -97,7 +97,7 @@ if(mode==='view' && curCard){
   }
   document.getElementById(col).appendChild(curCard);
 }
-if(mode==='add'){const t=document.getElementById('mInput').value||'Issue baru';const pri=document.getElementById('mPri').value;const col=document.getElementById('mCol').value;const pic=document.getElementById('mPic')?document.getElementById('mPic').value:''; const d=document.createElement('div');d.className='card';d.draggable=true;d.dataset.pri=pri;d.setAttribute('ondragstart','drag(event)');d.setAttribute('onclick','openDetail(this)');d.innerHTML='<div><span class="key">WEB-'+(next++)+'</span> <span class="p '+pri+'">'+(pri==='H'?'High':pri==='L'?'Low':'Medium')+'</span></div><b>'+t+'</b><div class="meta">UI/UX • Hari ini'+(pic?' • PIC: '+pic:'')+'</div>'+(pic?'<div style="margin-top:8px"><span class="ava">'+pic[0]+'</span> '+pic+'</div>':'');document.getElementById(col).appendChild(d); saveNewIssue(t, pri, pic, col);}closeModal();updateCount();save()}
+if(mode==='add'){const t=document.getElementById('mInput').value||'Issue baru';const pri=document.getElementById('mPri').value;const col=document.getElementById('mCol').value;const pic=document.getElementById('mPic')?document.getElementById('mPic').value:''; const d=document.createElement('div');d.className='card';d.draggable=true;d.dataset.pri=pri;d.setAttribute('ondragstart','drag(event)');d.setAttribute('onclick','openDetail(this)');d.innerHTML='<div><span class="key">WEB-'+(next++)+'</span> <span class="p '+pri+'">'+(pri==='H'?'High':pri==='L'?'Low':'Medium')+'</span></div><b>'+t+'</b><div class="meta">UI/UX • Hari ini'+(pic?' • PIC: '+pic:'')+'</div>'+(pic?'<div style="margin-top:8px"><span class="ava">'+pic[0]+'</span> '+pic+'</div>':'');d.setAttribute('data-shared','1'); document.getElementById(col).appendChild(d); saveNewIssue(t, pri, pic, col);}closeModal();updateCount();save()}
 function deleteCard(){if(curCard&&confirm('Hapus kartu ini?')){curCard.remove();updateCount();save()}closeModal()}
 function filterCards(){const q=document.getElementById('q').value.toLowerCase();document.querySelectorAll('.card').forEach(c=>{c.style.display=c.textContent.toLowerCase().includes(q)?'block':'none'})}
 function filterPri(p){document.querySelectorAll('.pill').forEach(b=>b.classList.remove('on')); if(event&&event.target) event.target.classList.add('on'); document.querySelectorAll('.card').forEach(c=>{c.style.display=(p==='all'||c.dataset.pri===p)?'block':'none'})}
@@ -107,6 +107,7 @@ function saveNewIssue(title, pri, pic, col){
     var arr = JSON.parse(localStorage.getItem('kantor_new_issues')||'[]');
     arr.push({title:title, pri:pri, pic:pic||'', col:col||'todo', date:new Date().toISOString().slice(0,10)});
     localStorage.setItem('kantor_new_issues', JSON.stringify(arr));
+    try{ saveIssueToShared(title, pri, pic, col); }catch(e){}
   }catch(e){}
 }
 function save(){var _r=document.querySelector('[data-col="review"]'); if(_r){_r.remove();}
@@ -144,5 +145,88 @@ updateCount();
 
 
 </script><script>
-</script></body>
+</script>
+<script>
+// === SHARED STORE: Board <-> Proyek <-> Scrum (satu sumber data) ===
+const SHARED_KEY = 'proyek_epics_v1';
+const STATUS_MAP = { todo:'To Do', prog:'In Progress', done:'Done' };
+const COL_MAP = { 'To Do':'todo', 'In Progress':'prog', 'Done':'done' };
+function loadShared(){
+  try{
+    var raw = localStorage.getItem(SHARED_KEY);
+    if(raw){ var d = JSON.parse(raw); if(Array.isArray(d)) return d; }
+  }catch(e){}
+  return null;
+}
+async function loadSharedOrFetch(){
+  var d = loadShared();
+  if(d) return d;
+  try{
+    var r = await fetch('proyek-data.json');
+    d = await r.json();
+    if(Array.isArray(d)){ localStorage.setItem(SHARED_KEY, JSON.stringify(d)); return d; }
+  }catch(e){}
+  return [];
+}
+// Flatten Epic -> Feature -> Task/Bugs -> Subtask jadi kartu Board
+function flattenShared(data){
+  var out = [];
+  function walk(node, epicName){
+    if(!node) return;
+    var isEpic = !node.type || node.type === 'Epic';
+    var epic = isEpic ? (node.name || node.key || '') : (epicName || '');
+    if(!isEpic && node.key){
+      out.push({ key: node.key, title: node.name || node.key, type: node.type || 'Task',
+        status: node.status || 'To Do', pri: node.priority || 'M',
+        pic: node.pic || node.assignee || '', epic: epic, id: node.id || node.key });
+    }
+    (node.children || []).forEach(function(c){ walk(c, epic); });
+  }
+  (data || []).forEach(function(e){ walk(e, ''); });
+  return out;
+}
+function renderBoardFromShared(){
+  var data = loadShared();
+  if(!data) return;
+  // Hapus kartu yg berasal dari shared store (tandai data-shared), kartu baseline HTML dibiarkan
+  document.querySelectorAll('.card[data-shared="1"]').forEach(function(c){ c.remove(); });
+  flattenShared(data).forEach(function(it){
+    var col = COL_MAP[it.status] || 'todo';
+    var box = document.getElementById(col);
+    if(!box) return;
+    // Jangan duplikat kalau kartu dgn key yg sama sudah ada
+    if(document.querySelector('.card[data-issue-key="'+it.key+'"]')) return;
+    var d = document.createElement('div');
+    d.className = 'card'; d.draggable = true; d.dataset.pri = it.pri;
+    d.dataset.shared = '1'; d.setAttribute('data-issue-key', it.key);
+    d.setAttribute('ondragstart','drag(event)'); d.setAttribute('onclick','openDetail(this)');
+    d.innerHTML = '<div><span class="key">'+it.key+'</span> <span class="p '+it.pri+'">'+(it.pri==='H'?'High':it.pri==='L'?'Low':'Medium')+'</span></div><b>'+it.title.replace(/</g,'&lt;')+'</b><div class="meta">'+(it.type||'Task')+' • '+it.epic+(it.pic?' • PIC: '+it.pic:'')+'</div>'+(it.pic?'<div style="margin-top:8px"><span class="ava">'+it.pic[0]+'</span> '+it.pic+'</div>':'');
+    box.appendChild(d);
+  });
+  if(typeof updateCount === 'function') updateCount();
+}
+// Simpan 1 issue baru ke shared store (masuk Epic pertama / bikin Epic default)
+function saveIssueToShared(title, pri, pic, col){
+  var data = loadShared() || [];
+  if(!data.length){
+    data = [{ id:'E-DEFAULT', key:'DEFAULT-1', name:'Backlog Umum', status:'In Progress',
+      assignee: pic||'', date:'', startDate:'', dueDate:'', storyPoint:0, labels:'', sprint:'', pic: pic||'', description:'', children:[] }];
+  }
+  var epic = data[0];
+  var n = 0;
+  (function count(nodes){ (nodes||[]).forEach(function(x){ if(x.key) { var m = /-(\d+)$/.exec(x.key); if(m) n = Math.max(n, parseInt(m[1],10)); } count(x.children); }); })(data);
+  var key = 'SCRUM-' + (900 + n + 1);
+  var item = { id:key, key:key, name:title, type:'Task', status: STATUS_MAP[col] || 'To Do',
+    assignee: pic||'', date: new Date().toISOString().slice(0,10), startDate:'', dueDate:'',
+    storyPoint:0, labels:'', sprint: epic.name||'', pic: pic||'', description:'', children:[], priority: pri||'M' };
+  epic.children = epic.children || [];
+  epic.children.push(item);
+  localStorage.setItem(SHARED_KEY, JSON.stringify(data));
+  localStorage.setItem(SHARED_KEY+'_backup', JSON.stringify(data));
+  return item;
+}
+window.addEventListener('load', function(){ renderBoardFromShared(); });
+</script>
+
+</body>
 </html>

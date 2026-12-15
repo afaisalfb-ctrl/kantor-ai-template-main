@@ -156,22 +156,42 @@ function goScrum(){ window.location.href='scrum.html'; }
 
 <script>
 function updateSprintGoal(){
-  var extra=0;
-  try{ extra=JSON.parse(localStorage.getItem('kantor_new_issues')||'[]').length; }catch(e){}
-  fetch('laporan.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
-    var d=j.dashboard||j;
-    var _bsg=getBoardStats();
-    var total=_bsg.has ? _bsg.total : (d.total??70)+extra;
-    var done=_bsg.has ? _bsg.done : d.done??66;
-    var pct=total?Math.round(done/total*100):0;
-    var el=document.getElementById('sprintPct'); if(el) el.textContent=pct+'%';
-    var bar=document.getElementById('sprintBar'); if(bar) bar.style.width=pct+'%';
-    // Sprint 24: 1-14 Dec 2026
-    var end=new Date(2026,11,14); var today=new Date(); today.setHours(0,0,0,0);
-    var sisa=Math.max(0, Math.ceil((end-today)/86400000));
-    var days=document.getElementById('sprintDays');
-    if(days) days.textContent = sisa===0 ? 'Hari terakhir Sprint 24' : 'Tersisa '+sisa+' hari lagi untuk Sprint 24';
-  }).catch(function(){});
+  function calc(data){
+    if(!Array.isArray(data) || !data.length) return;
+    // Epic aktif = Project/CR yg In Progress, ambil yg paling baru (data[0] = paling baru krn unshift)
+    var epic = data.find(function(e){ return e.status === 'In Progress'; }) || data[0];
+    var tot = 0, done = 0;
+    function walk(n){
+      if(n !== epic){ tot++; if(n.status === 'Done') done++; }
+      (n.children || []).forEach(walk);
+    }
+    (epic.children || []).forEach(walk);
+    var pct = tot ? Math.round(done / tot * 100) : 0;
+    var el = document.getElementById('sprintPct'); if(el) el.textContent = pct + '%';
+    var bar = document.getElementById('sprintBar'); if(bar) bar.style.width = pct + '%';
+    // Nama sprint = nama Epic (Project/CR), sisa hari = End Date Epic - hari ini
+    var days = document.getElementById('sprintDays');
+    var label = epic.name || epic.key || 'Sprint';
+    var endStr = epic.dueDate || '';
+    if(days){
+      if(endStr){
+        var end = new Date(endStr + 'T00:00:00'); var today = new Date(); today.setHours(0,0,0,0);
+        var sisa = Math.ceil((end - today) / 86400000);
+        days.textContent = sisa <= 0 ? 'Hari terakhir ' + label : 'Tersisa ' + sisa + ' hari lagi untuk ' + label;
+      } else {
+        days.textContent = label;
+      }
+    }
+    // Ganti teks "Sprint 24" yg hardcode jadi nama Epic aktif
+    document.querySelectorAll('.sub, span').forEach(function(s){
+      if(s.textContent.indexOf('Sprint 24') !== -1) s.textContent = s.textContent.replace(/Sprint 24/g, label);
+    });
+  }
+  try{
+    var d = JSON.parse(localStorage.getItem('proyek_epics_v1') || 'null');
+    if(Array.isArray(d) && d.length){ calc(d); return; }
+  }catch(e){}
+  fetch('proyek-data.json', {cache:'no-store'}).then(function(r){ return r.json(); }).then(calc).catch(function(){});
 }
 updateSprintGoal();
 </script>
