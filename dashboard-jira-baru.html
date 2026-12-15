@@ -90,7 +90,7 @@ h3{margin:0;font-size:16px} .sub{font-size:12px;color:#8993a4}
 <div class="card"><h3>Velocity Tim</h3><div class="sub">5 Sprint Terakhir</div><div class="bars"><div class="bar" style="height:90px">42<div style="font-weight:400;font-size:11px;margin-top:auto">S20</div></div><div class="bar" style="height:120px">56<div style="font-weight:400;font-size:11px;margin-top:auto">S21</div></div><div class="bar" style="height:100px">48<div style="font-weight:400;font-size:11px;margin-top:auto">S22</div></div><div class="bar" style="height:140px">62<div style="font-weight:400;font-size:11px;margin-top:auto">S23</div></div><div class="bar" style="height:160px;background:linear-gradient(#c4b5fd,#7c3aed)">74<div style="font-weight:400;font-size:11px;margin-top:auto">S24</div></div></div></div>
 <div class="card"><h3>Distribusi Status</h3><div class="sub">Total Issue</div><div class="donut"></div><div style="text-align:center"><b style="font-size:28px" id="donutTotal">70</b><div class="sub">Total Issue</div></div><div class="legend"><div><span>🔵 To Do</span><b><span id="dTodo">1</span> • 1.4%</b></div><div><span>🟡 In Progress</span><b><span id="dProg">3</span> • 4.3%</b></div><div><span>🟢 Done</span><b><span id="dDone">66</span> • 94.3%</b></div></div>
 <div class="card"><h3>📊 Workload per Assignee</h3><div class="sub" id="wlSub">Sprint yang berjalan</div><div id="wlChart"></div></div>
-<div class="card"><h3>📈 Persentase per Epic</h3><div class="sub" id="epSub">Sprint yang berjalan — Epic = Project / CR</div><div id="epChart"></div></div>
+<div class="card"><h3>📈 Persentase per Epic (Semua)</h3><div class="sub" id="epSub">Sprint yang berjalan — Epic = Project / CR</div><div id="epChart"></div></div>
 </div>
 </div>
 <div class="grid3">
@@ -353,7 +353,7 @@ function renderBerandaCharts(){
     if(!running.length) running = [data[0]];
     var label = running.map(function(e){ return e.name || e.key; }).join(', ');
     var wl = document.getElementById('wlSub'); if(wl) wl.textContent = 'Sprint yang berjalan: ' + label;
-    var ep = document.getElementById('epSub'); if(ep) ep.textContent = 'Sprint yang berjalan: ' + label + ' — Epic = Project / CR';
+    var ep = document.getElementById('epSub'); if(ep) ep.textContent = 'Semua Epic — sama seperti menu Proyek (' + data.length + ' Epic)';
     // Kumpulkan semua Task/Bugs/Subtask di sprint berjalan (bukan node Epic-nya)
     var items = [];
     running.forEach(function(epic){
@@ -375,7 +375,7 @@ function renderBerandaCharts(){
     // Chart 2: Persentase per Epic (Done / total di Epic itu)
     var epBox = document.getElementById('epChart');
     if(epBox){
-      var rows2 = running.map(function(epic){
+      var rows2 = data.map(function(epic){
         var tot = 0, done = 0;
         function walk2(n){ tot++; if(n.status === 'Done') done++; (n.children || []).forEach(walk2); }
         (epic.children || []).forEach(walk2);
